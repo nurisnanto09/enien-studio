@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Layanan &amp; Produk | Enien Studio</title>
+    <meta name="description" content="Katalog paket jasa desain dan produk digital Enien Studio — Identitas Merek, UI/UX, Web Development, Packaging, Vektor, dan Template Digital.">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-white.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-black.png" media="(prefers-color-scheme: light)">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>if (localStorage.getItem('enien-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="enien-loader" id="enienLoader" aria-hidden="true">
+        <div class="enien-loader-inner">
+            <div class="enien-loader-mark">
+                <img src="img/Logo Putih.png" alt="Enien Studio" class="enien-loader-logo logo-dark">
+                <img src="img/Logo Hitam.png" alt="Enien Studio" class="enien-loader-logo logo-light">
+            </div>
+            <div class="enien-loader-brand"><span class="logo-bold">ENIEN</span> studio</div>
+            <div class="enien-loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle (Fixed Bottom-Left) -->
+    <div class="theme-toggle-wrapper" id="themeToggleWrapper">
+        <span class="theme-toggle-label" id="themeLabel">DARK_MODE</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light mode">
+            <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Site Badge (Fixed Right-Center) -->
+    <div class="site-badge" id="siteBadge">
+        <span class="badge-text">ENIEN.STD</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="Enien Studio">
+                <img src="img/Logo Putih.png" alt="Enien Studio" class="logo-img logo-dark">
+                <img src="img/Logo Hitam.png" alt="Enien Studio" class="logo-img logo-light">
+                <span class="logo-text"><span class="logo-bold">ENIEN</span> studio</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-item">Beranda</a></li>
+                <li><a href="proyek.html" class="nav-item">Proyek</a></li>
+                <li><a href="artikel.html" class="nav-item">Artikel</a></li>
+                <li><a href="katalog.html" class="nav-item active">Katalog</a></li>
+            </ul>
+            <a href="index.html#kolaborasi" class="nav-cta" id="navCta">Mulai Proyek</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-item">Beranda</a></li>
+            <li><a href="proyek.html" class="mobile-nav-item">Proyek</a></li>
+            <li><a href="artikel.html" class="mobile-nav-item">Artikel</a></li>
+            <li><a href="katalog.html" class="mobile-nav-item active">Katalog</a></li>
+            <li><a href="index.html#kolaborasi" class="mobile-nav-item cta-mobile">Mulai Proyek</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Katalog Section -->
+    <main class="kat-main">
+        <div class="kat-container">
+
+            <!-- Header -->
+            <header class="kat-header">
+                <div>
+                    <span class="section-label"><span class="label-num">[KATALOG]</span> Penawaran Studio</span>
+                    <h1 class="kat-title">Paket &amp; Aset <em>Digital</em></h1>
+                </div>
+                <p class="kat-subtitle">Pilih paket layanan desain atau aset digital siap pakai dengan rincian fitur, estimasi pengerjaan, dan pemesanan langsung.</p>
+            </header>
+
+            <!-- Controls: Category Tabs + Search -->
+            <div class="kat-controls">
+                <div class="kat-tabs" id="katTabs">
+                    <button type="button" class="kat-tab-btn active" data-cat="all">Semua Layanan</button>
+                    <button type="button" class="kat-tab-btn" data-cat="branding">Branding</button>
+                    <button type="button" class="kat-tab-btn" data-cat="ilustrasi-vektor">Ilustrasi / Vektor</button>
+                    <button type="button" class="kat-tab-btn" data-cat="web-dev">Development Website</button>
+                    <button type="button" class="kat-tab-btn" data-cat="olah-sosmed">Olah Sosmed</button>
+                    <button type="button" class="kat-tab-btn" data-cat="edit-video">Edit Video</button>
+                </div>
+                <div class="art-search-wrap">
+                    <svg class="art-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" class="art-search-input" id="katSearchInput" placeholder="Cari layanan atau paket...">
+                </div>
+            </div>
+
+            <!-- Katalog Grouped Sections -->
+            <div class="kat-sections" id="katSections"></div>
+
+            <!-- Empty State -->
+            <div class="be-empty" id="katEmptyState" style="margin-top: 24px;">
+                <h3>Layanan katalog tidak ditemukan</h3>
+                <p>Coba kata kunci lain atau pilih kategori "Semua Layanan".</p>
+                <button type="button" class="btn btn-primary" id="katResetBtn">Tampilkan Semua</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <a href="index.html" class="footer-logo">
+                    <img src="img/Logo Putih.png" alt="Enien Studio" class="footer-logo-img logo-dark">
+                    <img src="img/Logo Hitam.png" alt="Enien Studio" class="footer-logo-img logo-light">
+                    <span class="logo-text"><span class="logo-bold">ENIEN</span> studio</span>
+                </a>
+                <p class="footer-copy">© 2026 Enien Studio. All rights reserved.</p>
+            </div>
+            <div class="footer-center">
+                <ul class="footer-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="proyek.html">Proyek</a></li>
+                    <li><a href="artikel.html">Artikel</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://www.behance.net/enienstudio" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Dribbble" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order & Detail Modal -->
+    <div class="kat-modal" id="katModal" role="dialog" aria-modal="true" aria-labelledby="katModalTitle">
+        <div class="kat-dialog">
+            <div class="kat-dialog-head">
+                <div>
+                    <div class="be-modal-title" style="color: var(--text-primary);" id="katModalTitle">Detail &amp; Pemesanan</div>
+                    <div class="be-modal-sub" style="color: var(--text-secondary);" id="katModalSub">Enien Studio</div>
+                </div>
+                <button type="button" class="art-icon-btn" id="katModalClose" aria-label="Tutup">✕</button>
+            </div>
+            <div class="kat-dialog-body">
+                <div class="kat-order-summary">
+                    <img src="" alt="" id="katSummaryImg">
+                    <div>
+                        <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 4px;" id="katSummaryName">-</div>
+                        <div style="font-size: 0.9rem; font-weight: 800; color: var(--violet-400);" id="katSummaryPrice">-</div>
+                        <div style="font-size: 0.76rem; color: var(--text-tertiary); margin-top: 2px;" id="katSummaryMeta">-</div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="be-spec-label" style="color: var(--text-tertiary); margin-bottom: 8px;">Yang Anda Dapatkan:</span>
+                    <ul class="kat-features" id="katModalFeatures" style="margin-top: 0;"></ul>
+                </div>
+
+                <form id="katOrderForm" onsubmit="return false;">
+                    <div class="kat-form-grid">
+                        <div class="kat-field">
+                            <label for="katInputName">Nama Anda</label>
+                            <input type="text" id="katInputName" placeholder="Mis. Andi Pratama">
+                        </div>
+                        <div class="kat-field">
+                            <label for="katInputBrand">Nama Brand / Bisnis</label>
+                            <input type="text" id="katInputBrand" placeholder="Mis. Kopi Senja">
+                        </div>
+                        <div class="kat-field full">
+                            <label for="katInputNote">Catatan Singkat / Kebutuhan</label>
+                            <textarea id="katInputNote" rows="2" placeholder="Ceritakan konsep, referensi warna, atau target waktu Anda..."></textarea>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="kat-order-btns">
+                    <button type="button" class="btn btn-primary" id="katSendWa">Pesan via WhatsApp</button>
+                    <button type="button" class="btn btn-outline" id="katSendEmail">Kirim via Email</button>
+                    <button type="button" class="kat-btn-detail" id="katCopyMsg" style="flex: 0 0 auto; padding: 12px 18px;">Salin Format</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="be-toast" id="katToast">Format pesanan disalin!</div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // ─── Theme Toggle (Synced) ───
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeLabel = document.getElementById('themeLabel');
+        const htmlEl = document.documentElement;
+
+        const savedTheme = localStorage.getItem('enien-theme') || 'dark';
+        if (savedTheme === 'light') {
+            htmlEl.setAttribute('data-theme', 'light');
+            themeLabel.textContent = 'LIGHT_MODE';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlEl.getAttribute('data-theme') === 'light') {
+                htmlEl.removeAttribute('data-theme');
+                themeLabel.textContent = 'DARK_MODE';
+                localStorage.setItem('enien-theme', 'dark');
+            } else {
+                htmlEl.setAttribute('data-theme', 'light');
+                themeLabel.textContent = 'LIGHT_MODE';
+                localStorage.setItem('enien-theme', 'light');
+            }
+        });
+
+        // ─── Mobile Menu ───
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const body = document.body;
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
+
+        // ─── Kategori Terpisah Katalog ───
+        const CATEGORIES = [
+            {
+                id: 'branding',
+                num: '[01]',
+                title: 'Branding &amp; <em>Identitas Visual</em>',
+                desc: 'Perancangan logo, sistem warna, panduan brand, dan kemasan produk agar bisnis tampil kuat dan konsisten.'
+            },
+            {
+                id: 'ilustrasi-vektor',
+                num: '[02]',
+                title: 'Ilustrasi &amp; <em>Vektor</em>',
+                desc: 'Karya vektor presisi tinggi, karakter maskot, line-art, serta aset grafis untuk cetak maupun merchandise.'
+            },
+            {
+                id: 'web-dev',
+                num: '[03]',
+                title: 'Development <em>Website</em>',
+                desc: 'Desain antarmuka UI/UX hingga pengkodean website responsif berkarakter yang cepat dan mudah diakses.'
+            },
+            {
+                id: 'olah-sosmed',
+                num: '[04]',
+                title: 'Olah <em>Sosial Media</em>',
+                desc: 'Produksi konten visual feed, carousel, story, dan penataan estetika akun Instagram atau TikTok bisnis.'
+            },
+            {
+                id: 'edit-video',
+                num: '[05]',
+                title: 'Edit <em>Video</em>',
+                desc: 'Penyuntingan video Reels, TikTok, Shorts, hingga video profil dengan pacing dinamis dan motion graphics.'
+            }
+        ];
+
+        // ─── Katalog Data (Paket Layanan per Kategori) ───
+        const CATALOG = [
+            // 01. Branding
+            {
+                id: 'paket-brand-identity',
+                category: 'branding',
+                categoryLabel: 'Branding',
+                badge: 'Terpopuler',
+                popular: true,
+                name: 'Paket Identitas Merek & Logo',
+                prefix: 'Mulai',
+                price: 'Rp 1.500.000',
+                eta: '5–7 Hari Kerja',
+                format: 'File Master CDR/AI, SVG, PNG, Brand Guide PDF',
+                image: 'img/project_brand.png',
+                desc: 'Perancangan wajah visual bisnis secara menyeluruh agar terlihat profesional, mudah diingat, dan siap pakai di semua media.',
+                features: [
+                    '3 konsep alternatif logo utama + filosofi',
+                    'Panduan warna, tipografi & grid logo (Brand Guidelines)',
+                    'Desain kartu nama & kop surat siap cetak',
+                    'Revisi hingga 3× + file master lengkap (AI/CDR/SVG/PNG)'
+                ]
+            },
+            {
+                id: 'paket-packaging',
+                category: 'branding',
+                categoryLabel: 'Branding',
+                badge: 'Siap Cetak',
+                popular: false,
+                name: 'Desain Kemasan & Label Produk',
+                prefix: 'Mulai',
+                price: 'Rp 950.000',
+                eta: '4–6 Hari Kerja',
+                format: 'PDF Print-Ready CMYK, AI/CDR + 3D Mockup',
+                image: 'img/project_packaging.jpg',
+                desc: 'Desain kemasan pouch, dus, botol, atau label produk F&B dan lifestyle yang menonjolkan nilai jual di rak maupun katalog.',
+                features: [
+                    'Tata letak kemasan depan, belakang & informasi produk',
+                    'File CMYK siap naik cetak ke percetakan',
+                    '2 render mockup 3D realistis untuk promosi',
+                    'Penyesuaian ukuran dieline kemasan'
+                ]
+            },
+
+            // 02. Ilustrasi / Vektor
+            {
+                id: 'paket-vektor-ilustrasi',
+                category: 'ilustrasi-vektor',
+                categoryLabel: 'Ilustrasi / Vektor',
+                badge: 'File Master CDR/AI',
+                popular: true,
+                name: 'Ilustrasi Vektor & Maskot Kustom',
+                prefix: 'Mulai',
+                price: 'Rp 650.000',
+                eta: '3–5 Hari Kerja',
+                format: 'CDR, AI, EPS, SVG & PNG Resolusi Tinggi',
+                image: 'img/project_eco.png',
+                desc: 'Pembuatan ilustrasi vektor tajam, maskot brand, atau aset merchandise/sablon dengan detail presisi tinggi.',
+                features: [
+                    'Garis vektor murni tajam di segala ukuran cetak',
+                    'Cocok untuk merchandise, kaos, stiker, maupun aset web',
+                    'Gratis variasi warna (Hitam, Putih, Full Color)',
+                    'Hak penggunaan komersial penuh untuk brand Anda'
+                ]
+            },
+            {
+                id: 'paket-key-visual-3d',
+                category: 'ilustrasi-vektor',
+                categoryLabel: 'Ilustrasi / Vektor',
+                badge: 'Custom Artwork',
+                popular: false,
+                name: 'Ilustrasi Key Visual & Poster Karya',
+                prefix: 'Mulai',
+                price: 'Rp 800.000',
+                eta: '4–6 Hari Kerja',
+                format: 'PSD/AI Layered + PNG/PDF Resolusi 4K',
+                image: 'img/project_vector3d.jpg',
+                desc: 'Karya ilustrasi tematik bergaya modern, 3D stylized, atau line-art untuk kebutuhan cover, event, maupun kampanye visual.',
+                features: [
+                    'Sketsa konsep awal sebelum proses pewarnaan final',
+                    'Resolusi cetak besar hingga ukuran A2 / 300 DPI',
+                    'File terpisah layer agar mudah diadaptasi ulang',
+                    'Revisi minor warna & komposisi hingga sesuai'
+                ]
+            },
+
+            // 03. Development Website
+            {
+                id: 'paket-web-dev',
+                category: 'web-dev',
+                categoryLabel: 'Development Website',
+                badge: 'Best Value',
+                popular: true,
+                name: 'Website Studio & Company Profile Kustom',
+                prefix: 'Mulai',
+                price: 'Rp 2.800.000',
+                eta: '10–14 Hari Kerja',
+                format: 'Custom HTML/CSS/JS, Responsif + Dark/Light Mode',
+                image: 'img/project_web.png',
+                desc: 'Pembuatan website kustom berkarakter (multi-halaman atau portofolio interaktif) dengan animasi halus dan performa cepat.',
+                features: [
+                    'Desain UI eksklusif (bukan template pasaran)',
+                    'Responsif penuh di Desktop, Tablet, & Smartphone',
+                    'Optimasi kecepatan muat & struktur SEO dasar',
+                    'Garansi penyesuaian & panduan pengelolaan kode'
+                ]
+            },
+            {
+                id: 'paket-uiux-landing',
+                category: 'web-dev',
+                categoryLabel: 'Development Website',
+                badge: 'Cepat Tayang',
+                popular: false,
+                name: 'Landing Page Konversi & UI/UX Figma',
+                prefix: 'Mulai',
+                price: 'Rp 1.450.000',
+                eta: '5–7 Hari Kerja',
+                format: 'Figma Design System + Live Landing Page',
+                image: 'img/project_uiux.png',
+                desc: 'Halaman penawaran satu halaman yang fokus pada kejelasan produk, tombol aksi WhatsApp/order, dan tampilan profesional.',
+                features: [
+                    'Copywriting struktur hero, keunggulan, & FAQ',
+                    'Integrasi tombol langsung ke WhatsApp / formulir kontak',
+                    'Sudah termasuk file desain Figma yang rapi',
+                    'Cocok untuk peluncuran produk atau jasa baru'
+                ]
+            },
+
+            // 04. Olah Sosmed
+            {
+                id: 'paket-sosmed-bulanan',
+                category: 'olah-sosmed',
+                categoryLabel: 'Olah Sosmed',
+                badge: 'Favorit UMKM',
+                popular: true,
+                name: 'Paket Desain Feed & Story Bulanan (15 Konten)',
+                prefix: 'Mulai',
+                price: 'Rp 1.100.000',
+                eta: 'Produksi per Minggu',
+                format: '15 Desain Feed/Carousel + 10 Story Siap Upload',
+                image: 'img/project_poster.jpg',
+                desc: 'Pengelolaan visual akun Instagram agar terlihat rapi, seragam dengan identitas brand, dan rutin tayang tanpa pusing desain.',
+                features: [
+                    '15 konten feed (termasuk desain carousel edukasi/promo)',
+                    '10 desain Instagram Story interaktif',
+                    'Riset ide pilar konten & arahan caption singkat',
+                    'Grid preview feed sebelum jadwal upload'
+                ]
+            },
+            {
+                id: 'paket-sosmed-template',
+                category: 'olah-sosmed',
+                categoryLabel: 'Olah Sosmed',
+                badge: 'Template + Setup',
+                popular: false,
+                name: 'Revamp Profil & Kit Template Sosmed',
+                prefix: 'Mulai',
+                price: 'Rp 600.000',
+                eta: '3–4 Hari Kerja',
+                format: '12 Master Template Figma/Canva + Highlight Covers',
+                image: 'img/project_dashboard.png',
+                desc: 'Penataan ulang tampilan awal Instagram/TikTok lengkap dengan template siap edit sendiri untuk tim internal Anda.',
+                features: [
+                    '12 template feed & story sesuai palet warna brand',
+                    '6 ikon highlight cover & optimasi bio profil',
+                    'Panduan singkat pemakaian font & komposisi',
+                    'Mudah diedit ulang oleh admin toko'
+                ]
+            },
+
+            // 05. Edit Video
+            {
+                id: 'paket-video-reels',
+                category: 'edit-video',
+                categoryLabel: 'Edit Video',
+                badge: 'Reels & TikTok',
+                popular: true,
+                name: 'Edit Video Reels / TikTok / Shorts (Paket 5 Video)',
+                prefix: 'Mulai',
+                price: 'Rp 750.000',
+                eta: '3–5 Hari Kerja',
+                format: 'MP4 9:16 Vertical (1080×1920), 60fps',
+                image: 'img/about_studio.png',
+                desc: 'Penyuntingan video vertikal pendek dengan potongan cepat (pacing rapi), subtitle dinamis, sound design, dan color grading.',
+                features: [
+                    '5 video pendek durasi hingga 60 detik per video',
+                    'Dynamic subtitle / caption animasi penahan retensi',
+                    'Sound effect, BGM bebas hak cipta & transisi halus',
+                    'Revisi minor timing & teks hingga 2× per video'
+                ]
+            },
+            {
+                id: 'paket-video-promo',
+                category: 'edit-video',
+                categoryLabel: 'Edit Video',
+                badge: 'Motion + Grading',
+                popular: false,
+                name: 'Video Company Profile / Motion Promo',
+                prefix: 'Mulai',
+                price: 'Rp 1.600.000',
+                eta: '6–9 Hari Kerja',
+                format: 'MP4 16:9 / 9:16 Full HD + Audio Mastering',
+                image: 'img/project_brand.png',
+                desc: 'Edit video promosi berdurasi 1–3 menit untuk presentasi bisnis, launch produk, atau highlight acara dengan motion grafis.',
+                features: [
+                    'Penggabungan footage + animasi teks & logo motion',
+                    'Color grading konsisten agar visual lebih sinematik',
+                    'Mixing audio voice-over & musik latar profesional',
+                    'Gratis versi rasio horizontal & vertikal'
+                ]
+            }
+        ];
+
+        const CHECK_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+        let activeCat = 'all';
+        let searchQuery = '';
+        let selectedItem = null;
+
+        const sectionsEl = document.getElementById('katSections');
+        const emptyEl = document.getElementById('katEmptyState');
+        const tabBtns = document.querySelectorAll('.kat-tab-btn');
+        const searchInput = document.getElementById('katSearchInput');
+        const resetBtn = document.getElementById('katResetBtn');
+
+        // Modal Elements
+        const modalEl = document.getElementById('katModal');
+        const modalCloseBtn = document.getElementById('katModalClose');
+        const modalTitleEl = document.getElementById('katModalTitle');
+        const modalSubEl = document.getElementById('katModalSub');
+        const summaryImg = document.getElementById('katSummaryImg');
+        const summaryName = document.getElementById('katSummaryName');
+        const summaryPrice = document.getElementById('katSummaryPrice');
+        const summaryMeta = document.getElementById('katSummaryMeta');
+        const modalFeatures = document.getElementById('katModalFeatures');
+        const inputName = document.getElementById('katInputName');
+        const inputBrand = document.getElementById('katInputBrand');
+        const inputNote = document.getElementById('katInputNote');
+        const sendWaBtn = document.getElementById('katSendWa');
+        const sendEmailBtn = document.getElementById('katSendEmail');
+        const copyMsgBtn = document.getElementById('katCopyMsg');
+        const toastEl = document.getElementById('katToast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        }
+
+        function getFilteredCatalog() {
+            const q = searchQuery.trim().toLowerCase();
+            return CATALOG.filter(item => {
+                const matchCat = activeCat === 'all' || item.category === activeCat;
+                const matchQuery = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.desc.toLowerCase().includes(q) ||
+                    item.categoryLabel.toLowerCase().includes(q) ||
+                    item.features.some(f => f.toLowerCase().includes(q));
+                return matchCat && matchQuery;
+            });
+        }
+
+        function buildCardHtml(item) {
+            return `
+                <article class="kat-card ${item.popular ? 'is-popular' : ''}">
+                    <div class="kat-thumb">
+                        <img src="${item.image}" alt="${item.name}" loading="lazy">
+                        <div class="kat-thumb-badges">
+                            <span class="kat-badge">${item.categoryLabel}</span>
+                            <span class="kat-badge ${item.popular ? 'kat-badge-highlight' : ''}">${item.badge}</span>
+                        </div>
+                    </div>
+                    <div class="kat-body">
+                        <div class="kat-card-top">
+                            <h3 class="kat-name">${item.name}</h3>
+                            <span class="kat-eta">${item.eta}</span>
+                        </div>
+                        <div class="kat-price-row">
+                            <span class="kat-price-prefix">${item.prefix}</span>
+                            <span class="kat-price">${item.price}</span>
+                        </div>
+                        <p class="kat-desc">${item.desc}</p>
+                        <ul class="kat-features">
+                            ${item.features.slice(0, 3).map(f => `<li>${CHECK_ICON}<span>${f}</span></li>`).join('')}
+                        </ul>
+                        <div class="kat-actions">
+                            <button type="button" class="kat-btn-detail" data-id="${item.id}">Detail Paket</button>
+                            <button type="button" class="kat-btn-order" data-id="${item.id}">Pesan Sekarang →</button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderCatalog() {
+            const filtered = getFilteredCatalog();
+            sectionsEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyEl.classList.add('visible');
+                return;
+            }
+            emptyEl.classList.remove('visible');
+
+            CATEGORIES.forEach(cat => {
+                const itemsInCat = filtered.filter(item => item.category === cat.id);
+                if (itemsInCat.length === 0) return;
+
+                const sectionBlock = document.createElement('section');
+                sectionBlock.className = 'kat-section-block';
+                sectionBlock.id = `kat-sec-${cat.id}`;
+                sectionBlock.innerHTML = `
+                    <div class="kat-section-head">
+                        <div>
+                            <span class="section-label"><span class="label-num">${cat.num}</span> ${cat.id === 'branding' ? 'Identitas' : cat.id === 'ilustrasi-vektor' ? 'Karya Grafis' : cat.id === 'web-dev' ? 'Digital Product' : cat.id === 'olah-sosmed' ? 'Social Media' : 'Audio Visual'}</span>
+                            <h2 class="kat-section-title">${cat.title}</h2>
+                            <p class="kat-section-desc">${cat.desc}</p>
+                        </div>
+                        <span class="kat-section-count">${itemsInCat.length} Paket Layanan</span>
+                    </div>
+                    <div class="kat-grid">
+                        ${itemsInCat.map(buildCardHtml).join('')}
+                    </div>
+                `;
+                sectionsEl.appendChild(sectionBlock);
+            });
+        }
+
+        function openOrderModal(itemId) {
+            selectedItem = CATALOG.find(c => c.id === itemId);
+            if (!selectedItem) return;
+
+            modalTitleEl.textContent = selectedItem.name;
+            modalSubEl.textContent = `${selectedItem.categoryLabel} · ${selectedItem.eta}`;
+            summaryImg.src = selectedItem.image;
+            summaryImg.alt = selectedItem.name;
+            summaryName.textContent = selectedItem.name;
+            summaryPrice.textContent = `${selectedItem.prefix} ${selectedItem.price}`;
+            summaryMeta.textContent = selectedItem.format;
+            modalFeatures.innerHTML = selectedItem.features
+                .map(f => `<li>${CHECK_ICON}<span>${f}</span></li>`)
+                .join('');
+
+            modalEl.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            modalEl.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function buildOrderMessage() {
+            const nama = inputName.value.trim() || '-';
+            const brand = inputBrand.value.trim() || '-';
+            const note = inputNote.value.trim() || '-';
+            return `Halo Enien Studio, saya tertarik memesan dari Katalog:\n` +
+                `• Item: ${selectedItem.name} (${selectedItem.prefix} ${selectedItem.price})\n` +
+                `• Nama: ${nama}\n` +
+                `• Brand/Bisnis: ${brand}\n` +
+                `• Catatan: ${note}`;
+        }
+
+        sectionsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-id]');
+            if (btn) {
+                openOrderModal(btn.getAttribute('data-id'));
+            }
+        });
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCat = btn.getAttribute('data-cat');
+                renderCatalog();
+            });
+        });
+
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value;
+            renderCatalog();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            activeCat = 'all';
+            tabBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === 'all'));
+            renderCatalog();
+        });
+
+        sendWaBtn.addEventListener('click', () => {
+            if (!selectedItem) return;
+            const msg = encodeURIComponent(buildOrderMessage());
+            window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank', 'noopener,noreferrer');
+        });
+
+        sendEmailBtn.addEventListener('click', () => {
+            if (!selectedItem) return;
+            const subject = encodeURIComponent(`Pemesanan Katalog: ${selectedItem.name}`);
+            const body = encodeURIComponent(buildOrderMessage());
+            window.location.href = `mailto:hello@enienstudio.com?subject=${subject}&body=${body}`;
+        });
+
+        copyMsgBtn.addEventListener('click', () => {
+            if (!selectedItem) return;
+            const msg = buildOrderMessage();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msg).catch(() => {});
+            }
+            showToast('Format pesanan disalin!');
+        });
+
+        modalCloseBtn.addEventListener('click', closeOrderModal);
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeOrderModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalEl.classList.contains('open')) closeOrderModal();
+        });
+
+        renderCatalog();
+    });
+    (function () {
+        const loaderEl = document.getElementById('enienLoader');
+        if (!loaderEl) return;
+        let closed = false;
+        const hideLoader = () => {
+            if (closed) return;
+            closed = true;
+            loaderEl.classList.add('is-done');
+        };
+        if (document.readyState === 'complete') {
+            setTimeout(hideLoader, 450);
+        } else {
+            window.addEventListener('load', () => setTimeout(hideLoader, 450), { once: true });
+        }
+        setTimeout(hideLoader, 1400);
+    })();
+    </script>
+</body>
+</html>

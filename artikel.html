@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel &amp; Tutorial Desain | Enien Studio</title>
+    <meta name="description" content="Blog tutorial desain Enien Studio — panduan langkah demi langkah cara membuat berbagai efek grafis, tekstur, vektor, dan UI/UX untuk belajar bersama.">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-white.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-black.png" media="(prefers-color-scheme: light)">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>if (localStorage.getItem('enien-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="enien-loader" id="enienLoader" aria-hidden="true">
+        <div class="enien-loader-inner">
+            <div class="enien-loader-mark">
+                <img src="img/Logo Putih.png" alt="Enien Studio" class="enien-loader-logo logo-dark">
+                <img src="img/Logo Hitam.png" alt="Enien Studio" class="enien-loader-logo logo-light">
+            </div>
+            <div class="enien-loader-brand"><span class="logo-bold">ENIEN</span> studio</div>
+            <div class="enien-loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle (Fixed Bottom-Left) -->
+    <div class="theme-toggle-wrapper" id="themeToggleWrapper">
+        <span class="theme-toggle-label" id="themeLabel">DARK_MODE</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light mode">
+            <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Site Badge (Fixed Right-Center) -->
+    <div class="site-badge" id="siteBadge">
+        <span class="badge-text">ENIEN.STD</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="Enien Studio">
+                <img src="img/Logo Putih.png" alt="Enien Studio" class="logo-img logo-dark">
+                <img src="img/Logo Hitam.png" alt="Enien Studio" class="logo-img logo-light">
+                <span class="logo-text"><span class="logo-bold">ENIEN</span> studio</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-item">Beranda</a></li>
+                <li><a href="proyek.html" class="nav-item">Proyek</a></li>
+                <li><a href="artikel.html" class="nav-item active">Artikel</a></li>
+                <li><a href="katalog.html" class="nav-item">Katalog</a></li>
+            </ul>
+            <a href="index.html#kolaborasi" class="nav-cta" id="navCta">Mulai Proyek</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-item">Beranda</a></li>
+            <li><a href="proyek.html" class="mobile-nav-item">Proyek</a></li>
+            <li><a href="artikel.html" class="mobile-nav-item active">Artikel</a></li>
+            <li><a href="katalog.html" class="mobile-nav-item">Katalog</a></li>
+            <li><a href="index.html#kolaborasi" class="mobile-nav-item cta-mobile">Mulai Proyek</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Blog & Tutorial Directory -->
+    <main class="art-main">
+        <div class="art-container">
+
+            <!-- Page Header -->
+            <header class="art-header">
+                <div>
+                    <span class="section-label"><span class="label-num">[04]</span> Catatan &amp; Tutorial Desain</span>
+                    <h1 class="art-title">Belajar Efek <em>Visual</em></h1>
+                </div>
+                <p class="art-mission">Berbagi catatan langkah demi langkah cara membuat berbagai efek grafis, tekstur, vektor, dan UI — karena ilmu desain paling nikmat saat dibagikan.</p>
+            </header>
+
+            <!-- Controls: Category Tabs & Live Search -->
+            <div class="art-controls">
+                <div class="art-tabs" id="artTabs">
+                    <button type="button" class="art-tab-btn active" data-cat="all">Semua Tutorial</button>
+                    <button type="button" class="art-tab-btn" data-cat="efek-teks">Efek Teks</button>
+                    <button type="button" class="art-tab-btn" data-cat="tekstur">Tekstur &amp; Print</button>
+                    <button type="button" class="art-tab-btn" data-cat="ui-web">UI/UX &amp; Web</button>
+                    <button type="button" class="art-tab-btn" data-cat="vektor">Vektor &amp; Outline</button>
+                    <button type="button" class="art-tab-btn" data-cat="saved">Tersimpan</button>
+                </div>
+                <div class="art-search-wrap">
+                    <svg class="art-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" class="art-search-input" id="artSearchInput" placeholder="Cari tutorial efek atau tools...">
+                </div>
+            </div>
+
+            <!-- News / Editorial Split Layout -->
+            <div class="art-layout">
+                <div class="art-feed-col">
+                    <div class="art-grid" id="artGrid"></div>
+
+                    <!-- Empty State -->
+                    <div class="be-empty" id="artEmptyState" style="margin-top: 24px;">
+                        <h3>Tutorial tidak ditemukan</h3>
+                        <p>Coba kata kunci lain atau pilih kategori "Semua Tutorial".</p>
+                        <button type="button" class="btn btn-primary" id="artResetBtn">Tampilkan Semua</button>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Sidebar -->
+                <aside class="art-sidebar" aria-label="Navigasi topik dan panduan">
+                    <div class="art-side-box">
+                        <h2 class="art-side-title">Topik Tutorial</h2>
+                        <div class="art-topic-list" id="artTopicList">
+                            <button type="button" class="art-topic-btn active" data-cat="all">
+                                <span>Semua Tutorial</span>
+                                <span class="art-topic-count" data-count-cat="all">0</span>
+                            </button>
+                            <button type="button" class="art-topic-btn" data-cat="efek-teks">
+                                <span>Efek Teks</span>
+                                <span class="art-topic-count" data-count-cat="efek-teks">0</span>
+                            </button>
+                            <button type="button" class="art-topic-btn" data-cat="tekstur">
+                                <span>Tekstur &amp; Print</span>
+                                <span class="art-topic-count" data-count-cat="tekstur">0</span>
+                            </button>
+                            <button type="button" class="art-topic-btn" data-cat="ui-web">
+                                <span>UI/UX &amp; Web</span>
+                                <span class="art-topic-count" data-count-cat="ui-web">0</span>
+                            </button>
+                            <button type="button" class="art-topic-btn" data-cat="vektor">
+                                <span>Vektor &amp; Outline</span>
+                                <span class="art-topic-count" data-count-cat="vektor">0</span>
+                            </button>
+                            <button type="button" class="art-topic-btn" data-cat="saved">
+                                <span>Tersimpan</span>
+                                <span class="art-topic-count" data-count-cat="saved">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="art-side-box">
+                        <h2 class="art-side-title">Tingkat Kesulitan</h2>
+                        <div class="art-level-pills" id="artLevelPills">
+                            <button type="button" class="art-level-btn active" data-level="all">Semua Level</button>
+                            <button type="button" class="art-level-btn" data-level="Pemula">Pemula</button>
+                            <button type="button" class="art-level-btn" data-level="Menengah">Menengah</button>
+                        </div>
+                    </div>
+
+                    <div class="art-side-box">
+                        <h2 class="art-side-title">Catatan Studio</h2>
+                        <p class="art-side-note">Setiap artikel dilengkapi preview efek visual langsung dan tombol salin parameter (hex warna, ukuran, &amp; blend mode) untuk dipraktikkan ulang di tools pilihan Anda.</p>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <a href="index.html" class="footer-logo">
+                    <img src="img/Logo Putih.png" alt="Enien Studio" class="footer-logo-img logo-dark">
+                    <img src="img/Logo Hitam.png" alt="Enien Studio" class="footer-logo-img logo-light">
+                    <span class="logo-text"><span class="logo-bold">ENIEN</span> studio</span>
+                </a>
+                <p class="footer-copy">© 2026 Enien Studio. All rights reserved.</p>
+            </div>
+            <div class="footer-center">
+                <ul class="footer-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="proyek.html">Proyek</a></li>
+                    <li><a href="artikel.html">Artikel</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://www.behance.net/enienstudio" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Dribbble" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tutorial Reader Modal -->
+    <div class="art-modal" id="artModal" role="dialog" aria-modal="true" aria-labelledby="artReaderTitle">
+        <article class="art-reader">
+            <div class="art-reader-top">
+                <div class="art-progress-track">
+                    <div class="art-progress-bar" id="artProgressBar"></div>
+                </div>
+                <div class="art-reader-bar">
+                    <div class="art-badge-row">
+                        <span class="art-pill" id="artReaderCat">Kategori</span>
+                        <span class="art-pill art-pill-muted" id="artReaderLevel">Pemula</span>
+                    </div>
+                    <div class="art-reader-actions">
+                        <button type="button" class="art-icon-btn" id="artReaderSave" aria-label="Simpan tutorial">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="art-icon-btn" id="artReaderPrev" aria-label="Tutorial sebelumnya">‹</button>
+                        <button type="button" class="art-icon-btn" id="artReaderNext" aria-label="Tutorial berikutnya">›</button>
+                        <button type="button" class="art-icon-btn" id="artReaderClose" aria-label="Tutup artikel">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-reader-hero" id="artReaderVisual"></div>
+
+            <div class="art-reader-content">
+                <h2 class="art-reader-title" id="artReaderTitle">Judul Tutorial</h2>
+                <div class="art-reader-meta" id="artReaderMeta"></div>
+                <p class="art-reader-intro" id="artReaderIntro"></p>
+
+                <div class="art-steps" id="artReaderSteps"></div>
+
+                <div class="art-reader-foot">
+                    <span style="font-size: 0.85rem; color: var(--text-tertiary);">Semoga catatan efek ini bermanfaat untuk eksplorasi karyamu!</span>
+                    <button type="button" class="btn btn-outline" id="artShareBtn">Bagikan Tutorial</button>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Toast -->
+    <div class="be-toast" id="artToast">Disalin!</div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // ─── Theme Toggle (Synced) ───
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeLabel = document.getElementById('themeLabel');
+        const htmlEl = document.documentElement;
+
+        const savedTheme = localStorage.getItem('enien-theme') || 'dark';
+        if (savedTheme === 'light') {
+            htmlEl.setAttribute('data-theme', 'light');
+            themeLabel.textContent = 'LIGHT_MODE';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlEl.getAttribute('data-theme') === 'light') {
+                htmlEl.removeAttribute('data-theme');
+                themeLabel.textContent = 'DARK_MODE';
+                localStorage.setItem('enien-theme', 'dark');
+            } else {
+                htmlEl.setAttribute('data-theme', 'light');
+                themeLabel.textContent = 'LIGHT_MODE';
+                localStorage.setItem('enien-theme', 'light');
+            }
+        });
+
+        // ─── Mobile Menu ───
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const body = document.body;
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
+
+        // ─── Daftar Tutorial Efek Desain (Mudah Ditambah/Diedit) ───
+        const ARTICLES = [
+            {
+                id: 'efek-chrome-3d',
+                featured: true,
+                category: 'efek-teks',
+                categoryLabel: 'Efek Teks',
+                level: 'Menengah',
+                readTime: '6 menit baca',
+                tools: 'Photoshop / Illustrator',
+                date: '30 Nov 2026',
+                title: 'Cara Membuat Efek Teks Chrome Metalik 3D yang Tajam & Mengilap',
+                excerpt: 'Panduan lengkap menyusun kurva refleksi horizon, Bevel & Emboss, serta kilau spekular agar teks terlihat seperti logam krom sungguhan.',
+                intro: 'Efek teks chrome atau liquid metal kembali populer di poster musik, sampul album, hingga branding modern. Rahasianya bukan sekadar warna abu-abu, melainkan garis cakrawala (horizon line) yang tajam antara terang di atas dan gelap di bagian tengah.',
+                visualHtml: '<div class="fx-demo fx-chrome"><span class="fx-chrome-text">CHROME</span></div>',
+                steps: [
+                    {
+                        title: 'Siapkan Teks Tebal & Bentuk Garis Cakrawala',
+                        text: 'Gunakan font display tebal atau serif berkarakter. Di Photoshop, ubah teks menjadi Smart Object agar efek tetap bisa diedit kapan saja tanpa merusak huruf asli.',
+                        param: 'Font: Syne / Unbounded 800  |  Convert to Smart Object'
+                    },
+                    {
+                        title: 'Terapkan Gradient Overlay Berpola Horizon',
+                        text: 'Kunci kilau metalik ada pada transisi mendadak dari putih-perak ke gelap di tengah (50%), lalu memantul terang lagi di bawah. Gunakan sudut 90 derajat.',
+                        param: 'Gradient: #FFFFFF (0%) → #C4B5FD (30%) → #1E1B2E (50%) → #E4E4E7 (75%) → #52525B (100%)'
+                    },
+                    {
+                        title: 'Tambahkan Bevel & Emboss untuk Kedalaman 3D',
+                        text: 'Aktifkan Bevel & Emboss dengan teknik Chisel Hard agar tepi logam terasa tajam. Naikkan Gloss Contour ke bentuk kurva bergelombang (Ring / Double Ring).',
+                        param: 'Style: Inner Bevel | Technique: Chisel Hard | Depth: 250% | Size: 18px'
+                    },
+                    {
+                        title: 'Finishing Outer Glow & Bintang Kilau',
+                        text: 'Tambahkan Outer Glow ungu lembut di belakang teks dan letakkan 2–3 titik kilau lens flare di sudut paling terang untuk memperkuat kesan refleksi cahaya.',
+                        param: 'Outer Glow: #8B5CF6 | Blend: Screen | Opacity: 45% | Size: 35px'
+                    }
+                ]
+            },
+            {
+                id: 'efek-halftone-riso',
+                category: 'tekstur',
+                categoryLabel: 'Tekstur & Print',
+                level: 'Pemula',
+                readTime: '4 menit baca',
+                tools: 'Photoshop / CorelDRAW',
+                date: '28 Nov 2026',
+                title: 'Membuat Efek Halftone & Risograph Retro ala Poster Majalah',
+                excerpt: 'Ubah objek polos atau foto menjadi susunan titik-titik cetak klasik yang berkarakter hanya dalam 4 langkah sederhana.',
+                intro: 'Efek halftone meniru cara mesin cetak offset dan risograph membentuk gradasi memakai ukuran titik tinta. Sangat efektif untuk memberi nuansa indie, poster acara, maupun desain kaos.',
+                visualHtml: '<div class="fx-demo fx-halftone"><div class="fx-halftone-badge">HALFTONE</div></div>',
+                steps: [
+                    {
+                        title: 'Ubah Layer Objek ke Grayscale atau Gradient Hitam-Putih',
+                        text: 'Pastikan objek atau foto punya kontras gelap-terang yang jelas. Area paling gelap akan menghasilkan titik besar, sedangkan area terang menghasilkan titik kecil.',
+                        param: 'Image → Adjustments → Gradient Map (Black #000000 to White #FFFFFF)'
+                    },
+                    {
+                        title: 'Terapkan Filter Color Halftone / Bitmap Pattern',
+                        text: 'Masuk ke menu Filter → Pixelate → Color Halftone. Samakan semua sudut Channel (1–4) ke angka 45 derajat agar pola titik tersusun rapi monokrom, tidak berantakan.',
+                        param: 'Filter → Pixelate → Color Halftone | Max Radius: 8px | All Channels: 45°'
+                    },
+                    {
+                        title: 'Warnai Titik dengan Blend Mode Multiply / Screen',
+                        text: 'Letakkan layer warna solid (misalnya ungu #8B5CF6) di atasnya dengan Clipping Mask, atau ubah layer halftone ke Screen di atas latar gelap.',
+                        param: 'Blend Mode: Screen (latar gelap) / Multiply (kertas terang)'
+                    },
+                    {
+                        title: 'Tambahkan Sedikit Offset untuk Kesan Risograph',
+                        text: 'Duplikat layer halftone, beri warna kontras kedua, lalu geser 3–4 piksel ke kanan bawah supaya muncul efek misregister khas cetakan manual.',
+                        param: 'Offset Duplikat: X +3px, Y +3px | Opacity: 85%'
+                    }
+                ]
+            },
+            {
+                id: 'efek-outline-glow',
+                category: 'vektor',
+                categoryLabel: 'Vektor & Outline',
+                level: 'Menengah',
+                readTime: '5 menit baca',
+                tools: 'Illustrator / CorelDRAW / CSS',
+                date: '25 Nov 2026',
+                title: 'Efek Outline Vektor Bersih & Gelombang Energi untuk Web Hero',
+                excerpt: 'Cara men-trace ilustrasi tangan/objek menjadi outline bersih tanpa background dan memadukannya dengan gelombang cahaya CSS.',
+                intro: 'Ilustrasi garis outline hitam-putih sangat fleksibel dipakai di website karena ringan, tajam, dan mudah dibalik warnanya antara Dark Mode dan Light Mode.',
+                visualHtml: '<div class="fx-demo fx-outline"><img src="img/hands_outline_wide.png" alt="Outline Hands"></div>',
+                steps: [
+                    {
+                        title: 'Tracing Garis Luar dengan Ketebalan Konsisten',
+                        text: 'Gunakan Pen Tool / Bezier di CorelDRAW atau Illustrator untuk menggambar kontur utama. Gunakan ketebalan garis seragam (2pt–3pt) untuk tepi luar dan garis lebih tipis (1pt) untuk detail lipatan dalam.',
+                        param: 'Outer Stroke: 2.5pt Round Cap | Inner Detail: 1pt | Warna: #FFFFFF'
+                    },
+                    {
+                        title: 'Ekspor sebagai PNG Transparan atau SVG',
+                        text: 'Pastikan latar belakang benar-benar kosong (Alpha = 0) saat ekspor PNG, sehingga gambar bisa langsung menempel di atas gradient maupun pola dot website.',
+                        param: 'Export: PNG 32-bit Transparent (RGB + Alpha) atau SVG Clean'
+                    },
+                    {
+                        title: 'Tambahkan Pendaran Cahaya & Mode Invert Otomatis',
+                        text: 'Di CSS, pakai drop-shadow berlapis untuk memberi pendaran lembut, serta filter: invert(1) saat halaman berada di Light Mode agar garis putih otomatis jadi hitam.',
+                        param: 'filter: drop-shadow(0 0 20px rgba(255,255,255,0.25)) drop-shadow(0 0 50px rgba(139,92,246,0.4));'
+                    }
+                ]
+            },
+            {
+                id: 'efek-glassmorphism',
+                category: 'ui-web',
+                categoryLabel: 'UI/UX & Web',
+                level: 'Pemula',
+                readTime: '4 menit baca',
+                tools: 'Figma / CSS',
+                date: '21 Nov 2026',
+                title: 'Resep Efek Glassmorphism & Frosted Card yang Tidak Bikin Teks Buram',
+                excerpt: 'Rumus cepat mengatur blur, transparansi latar, dan border tipis agar komponen kaca terlihat modern dan tetap mudah dibaca.',
+                intro: 'Banyak pemula membuat efek kaca terlalu transparan sehingga teks di dalamnya bertabrakan dengan background. Kuncinya ada pada keseimbangan opacity latar dan garis tepi cahaya (highlight border).',
+                visualHtml: '<div class="fx-demo fx-glass"><div class="fx-glass-orb1"></div><div class="fx-glass-orb2"></div><div class="fx-glass-card">FROSTED GLASS UI</div></div>',
+                steps: [
+                    {
+                        title: 'Siapkan Objek Berwarna di Belakang Kartu',
+                        text: 'Efek kaca baru terlihat jika ada objek atau gradasi warna di belakangnya. Letakkan 1–2 lingkaran cahaya lembut di belakang kartu sebagai sumber bias warna.',
+                        param: 'Background Layer: Radial / Mesh Gradient (#8B5CF6 & #EC4899)'
+                    },
+                    {
+                        title: 'Atur Fill Semi-Transparan & Background Blur',
+                        text: 'Di Figma gunakan Fill putih 10–18% dengan Background Blur 16–24. Di CSS gunakan properti backdrop-filter: blur().',
+                        param: 'background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(16px);'
+                    },
+                    {
+                        title: 'Tambahkan Border 1px Semi-Transparan',
+                        text: 'Garis tepi tipis putih (opacity 20–30%) memberikan ilusi ketebalan tepi kaca yang menangkap cahaya dari atas.',
+                        param: 'border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 12px 30px rgba(0,0,0,0.25);'
+                    }
+                ]
+            },
+            {
+                id: 'efek-film-noise',
+                category: 'tekstur',
+                categoryLabel: 'Tekstur & Print',
+                level: 'Pemula',
+                readTime: '3 menit baca',
+                tools: 'Photoshop / SVG CSS',
+                date: '18 Nov 2026',
+                title: 'Menambahkan Efek Film-Grain Noise Matte di Poster & Background Web',
+                excerpt: 'Menghilangkan kesan datar (flat) pada gradasi warna gelap dengan tekstur noise analog yang tajam dan ringan.',
+                intro: 'Gradasi digital murni sering kali terlihat terlalu licin atau mengalami color banding. Menambahkan sedikit film grain membuat warna gelap terasa lebih taktil, hangat, dan sinematik.',
+                visualHtml: '<div class="fx-demo fx-noise"><span class="fx-noise-label">Matte Film Grain</span></div>',
+                steps: [
+                    {
+                        title: 'Buat Layer Abu-Abu Netral 50% (Di Photoshop)',
+                        text: 'Buat layer baru di posisi paling atas, isi dengan warna abu-abu netral (#808080), lalu ubah menjadi Smart Object.',
+                        param: 'Fill: 50% Gray (#808080) | Blend Mode: Overlay / Soft Light'
+                    },
+                    {
+                        title: 'Tambahkan Filter Add Noise Monochromatic',
+                        text: 'Pilih Filter → Noise → Add Noise. Centang Monochromatic agar butiran hanya hitam-putih (tidak muncul bintik warna RGB), lalu atur Amount antara 5%–10%.',
+                        param: 'Distribution: Gaussian | Amount: 7% | Monochromatic: ON'
+                    },
+                    {
+                        title: 'Versi Ringan untuk Background Website (SVG Turbulence)',
+                        text: 'Untuk web, gunakan SVG filter feTurbulence sebagai data-URI yang diulang (repeat) ukuran 165px supaya tetap tajam tanpa membebani file gambar.',
+                        param: 'background-size: 165px 165px; opacity: 0.08; filter: contrast(155%);'
+                    }
+                ]
+            },
+            {
+                id: 'efek-duotone-poster',
+                category: 'efek-teks',
+                categoryLabel: 'Efek Teks',
+                level: 'Pemula',
+                readTime: '4 menit baca',
+                tools: 'Photoshop / CorelDRAW',
+                date: '14 Nov 2026',
+                title: 'Efek Duotone & Gradient Map Kontras Tinggi ala Poster Musik',
+                excerpt: 'Cara memetakan bayangan dan sorotan foto ke dua warna kontras agar visual kampanye tampak seragam dan ikonik.',
+                intro: 'Teknik Duotone sangat membantu saat Anda punya beberapa foto dengan pencahayaan berbeda-beda namun ingin semuanya menyatu dalam satu palet warna brand.',
+                visualHtml: '<div class="fx-demo fx-duotone"><div class="fx-duotone-box">DUOTONE</div></div>',
+                steps: [
+                    {
+                        title: 'Tingkatkan Kontras Foto Terlebih Dahulu',
+                        text: 'Tambahkan Adjustment Layer Curves atau Levels di bawah Gradient Map agar bagian gelap benar-benar pekat dan highlight tampak tegas.',
+                        param: 'Curves: Bentuk kurva "S" halus untuk menaikkan kontras shadow & highlight'
+                    },
+                    {
+                        title: 'Pasang Gradient Map 2 Warna',
+                        text: 'Pilih Adjustment Layer → Gradient Map. Tetapkan warna gelap pekat (#2E1065) di titik kiri (Shadow) dan warna cerah (#F472B6 atau #A78BFA) di titik kanan (Highlight).',
+                        param: 'Shadow (0%): #2E1065  |  Midtone (55%): #8B5CF6  |  Highlight (100%): #F472B6'
+                    },
+                    {
+                        title: 'Padukan Tipografi Tegas dengan Blend Mode',
+                        text: 'Letakkan teks putih tebal di atas visual duotone, atau coba blend mode Overlay / Difference pada sebagian kata untuk menciptakan interaksi visual.',
+                        param: 'Tipografi: Bold Sans-Serif | Letter-spacing: 2px–4px'
+                    }
+                ]
+            }
+        ];
+
+        // Persistence for saved tutorials
+        let savedIds = JSON.parse(localStorage.getItem('enien-saved-articles') || '[]');
+        let activeCat = 'all';
+        let activeLevel = 'all';
+        let searchQuery = '';
+        let currentList = [];
+        let activeModalIdx = 0;
+
+        const gridEl = document.getElementById('artGrid');
+        const emptyEl = document.getElementById('artEmptyState');
+        const tabBtns = document.querySelectorAll('.art-tab-btn');
+        const topicBtns = document.querySelectorAll('.art-topic-btn');
+        const levelBtns = document.querySelectorAll('.art-level-btn');
+        const searchInput = document.getElementById('artSearchInput');
+        const resetBtn = document.getElementById('artResetBtn');
+
+        // Reader modal elements
+        const modalEl = document.getElementById('artModal');
+        const progressBar = document.getElementById('artProgressBar');
+        const readerCat = document.getElementById('artReaderCat');
+        const readerLevel = document.getElementById('artReaderLevel');
+        const readerVisual = document.getElementById('artReaderVisual');
+        const readerTitle = document.getElementById('artReaderTitle');
+        const readerMeta = document.getElementById('artReaderMeta');
+        const readerIntro = document.getElementById('artReaderIntro');
+        const readerSteps = document.getElementById('artReaderSteps');
+        const readerSaveBtn = document.getElementById('artReaderSave');
+        const readerPrevBtn = document.getElementById('artReaderPrev');
+        const readerNextBtn = document.getElementById('artReaderNext');
+        const readerCloseBtn = document.getElementById('artReaderClose');
+        const shareBtn = document.getElementById('artShareBtn');
+        const toastEl = document.getElementById('artToast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        }
+
+        function toggleSave(id) {
+            if (savedIds.includes(id)) {
+                savedIds = savedIds.filter(x => x !== id);
+                showToast('Dihapus dari tutorial tersimpan');
+            } else {
+                savedIds.push(id);
+                showToast('Tutorial disimpan!');
+            }
+            localStorage.setItem('enien-saved-articles', JSON.stringify(savedIds));
+            renderGrid();
+            if (modalEl.classList.contains('open') && currentList[activeModalIdx]) {
+                syncReaderSave(currentList[activeModalIdx].id);
+            }
+        }
+
+        function syncReaderSave(id) {
+            const isSaved = savedIds.includes(id);
+            readerSaveBtn.classList.toggle('active', isSaved);
+            const svg = readerSaveBtn.querySelector('svg');
+            if (svg) svg.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+        }
+
+        function updateSidebarCounts() {
+            document.querySelectorAll('[data-count-cat]').forEach(el => {
+                const cat = el.getAttribute('data-count-cat');
+                if (cat === 'all') {
+                    el.textContent = ARTICLES.length;
+                } else if (cat === 'saved') {
+                    el.textContent = savedIds.length;
+                } else {
+                    el.textContent = ARTICLES.filter(a => a.category === cat).length;
+                }
+            });
+        }
+
+        function setCategoryFilter(cat) {
+            activeCat = cat;
+            tabBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === cat));
+            topicBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === cat));
+            renderGrid();
+        }
+
+        function getFilteredArticles() {
+            const q = searchQuery.trim().toLowerCase();
+            return ARTICLES.filter(a => {
+                const matchCat =
+                    activeCat === 'all' ||
+                    (activeCat === 'saved' ? savedIds.includes(a.id) : a.category === activeCat);
+                const matchLevel = activeLevel === 'all' || a.level === activeLevel;
+                const matchQuery = !q ||
+                    a.title.toLowerCase().includes(q) ||
+                    a.excerpt.toLowerCase().includes(q) ||
+                    a.tools.toLowerCase().includes(q) ||
+                    a.categoryLabel.toLowerCase().includes(q);
+                return matchCat && matchLevel && matchQuery;
+            });
+        }
+
+        function renderGrid() {
+            updateSidebarCounts();
+            currentList = getFilteredArticles();
+            gridEl.innerHTML = '';
+
+            if (currentList.length === 0) {
+                emptyEl.classList.add('visible');
+                return;
+            }
+            emptyEl.classList.remove('visible');
+
+            currentList.forEach((a, idx) => {
+                const isSaved = savedIds.includes(a.id);
+                const card = document.createElement('article');
+                card.className = 'art-card';
+                card.innerHTML = `
+                    <div class="art-cover">
+                        ${a.visualHtml}
+                    </div>
+                    <div class="art-card-body">
+                        <div class="art-row-top">
+                            <div class="art-row-meta-top">
+                                <span class="art-pill">${a.categoryLabel}</span>
+                                <span class="art-time-meta">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    ${a.readTime}
+                                </span>
+                            </div>
+                            <button type="button" class="art-bookmark ${isSaved ? 'saved' : ''}" data-save-id="${a.id}" aria-label="Simpan tutorial">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <h3 class="art-card-title">${a.title}</h3>
+                        <p class="art-card-excerpt">${a.excerpt}</p>
+                        <div class="art-card-foot">
+                            <span class="art-meta-item">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Enien Studio
+                            </span>
+                            <span class="art-meta-item">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                ${a.level}
+                            </span>
+                            <span class="art-meta-item">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                ${a.tools}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', (e) => {
+                    const saveTrigger = e.target.closest('[data-save-id]');
+                    if (saveTrigger) {
+                        e.stopPropagation();
+                        toggleSave(saveTrigger.getAttribute('data-save-id'));
+                        return;
+                    }
+                    openReader(idx);
+                });
+                gridEl.appendChild(card);
+            });
+        }
+
+        function openReader(idx) {
+            if (idx < 0 || idx >= currentList.length) return;
+            activeModalIdx = idx;
+            const a = currentList[idx];
+
+            readerCat.textContent = a.categoryLabel;
+            readerLevel.textContent = a.level;
+            readerVisual.innerHTML = a.visualHtml;
+            readerTitle.textContent = a.title;
+            readerMeta.innerHTML = `
+                <span>Oleh <strong>Enien Studio</strong></span>
+                <span>·</span>
+                <span>Tools: <strong>${a.tools}</strong></span>
+                <span>·</span>
+                <span>${a.readTime}</span>
+                <span>·</span>
+                <span>${a.date}</span>
+            `;
+            readerIntro.textContent = a.intro;
+
+            readerSteps.innerHTML = a.steps.map((st, i) => `
+                <div class="art-step">
+                    <div class="art-step-head">
+                        <span class="art-step-num">LANGKAH 0${i + 1}</span>
+                        <h4 class="art-step-title">${st.title}</h4>
+                    </div>
+                    <p class="art-step-text">${st.text}</p>
+                    <div class="art-step-param">
+                        <span>${st.param}</span>
+                        <button type="button" class="art-copy-btn" data-copy="${st.param.replace(/"/g, '&quot;')}">Salin Parameter</button>
+                    </div>
+                </div>
+            `).join('');
+
+            syncReaderSave(a.id);
+            progressBar.style.width = '0%';
+            modalEl.classList.add('open');
+            modalEl.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReader() {
+            modalEl.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Reading progress bar inside modal
+        modalEl.addEventListener('scroll', () => {
+            const maxScroll = modalEl.scrollHeight - modalEl.clientHeight;
+            const pct = maxScroll > 0 ? Math.min(100, Math.round((modalEl.scrollTop / maxScroll) * 100)) : 0;
+            progressBar.style.width = pct + '%';
+        });
+
+        // Copy parameter button inside steps
+        readerSteps.addEventListener('click', (e) => {
+            const copyBtn = e.target.closest('[data-copy]');
+            if (!copyBtn) return;
+            const txt = copyBtn.getAttribute('data-copy');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).catch(() => {});
+            }
+            showToast('Parameter disalin!');
+        });
+
+        // Tab & sidebar topic filtering
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setCategoryFilter(btn.getAttribute('data-cat'));
+            });
+        });
+
+        topicBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setCategoryFilter(btn.getAttribute('data-cat'));
+            });
+        });
+
+        // Level filtering
+        levelBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeLevel = btn.getAttribute('data-level');
+                levelBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-level') === activeLevel));
+                renderGrid();
+            });
+        });
+
+        // Search input
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value;
+            renderGrid();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            activeLevel = 'all';
+            levelBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-level') === 'all'));
+            setCategoryFilter('all');
+        });
+
+        // Reader controls
+        readerSaveBtn.addEventListener('click', () => {
+            const a = currentList[activeModalIdx];
+            if (a) toggleSave(a.id);
+        });
+
+        readerPrevBtn.addEventListener('click', () => {
+            if (!currentList.length) return;
+            openReader((activeModalIdx - 1 + currentList.length) % currentList.length);
+        });
+
+        readerNextBtn.addEventListener('click', () => {
+            if (!currentList.length) return;
+            openReader((activeModalIdx + 1) % currentList.length);
+        });
+
+        shareBtn.addEventListener('click', () => {
+            const a = currentList[activeModalIdx];
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(window.location.href).catch(() => {});
+            }
+            showToast(a ? `Link "${a.title}" disalin!` : 'Link disalin!');
+        });
+
+        readerCloseBtn.addEventListener('click', closeReader);
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeReader();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!modalEl.classList.contains('open')) return;
+            if (e.key === 'Escape') closeReader();
+            if (e.key === 'ArrowLeft') readerPrevBtn.click();
+            if (e.key === 'ArrowRight') readerNextBtn.click();
+        });
+
+        // Initial render
+        renderGrid();
+    });
+    (function () {
+        const loaderEl = document.getElementById('enienLoader');
+        if (!loaderEl) return;
+        let closed = false;
+        const hideLoader = () => {
+            if (closed) return;
+            closed = true;
+            loaderEl.classList.add('is-done');
+        };
+        if (document.readyState === 'complete') {
+            setTimeout(hideLoader, 450);
+        } else {
+            window.addEventListener('load', () => setTimeout(hideLoader, 450), { once: true });
+        }
+        setTimeout(hideLoader, 1400);
+    })();
+    </script>
+</body>
+</html>
