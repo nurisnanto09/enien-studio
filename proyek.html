@@ -56,7 +56,7 @@
     </div>
 
     <!-- Navbar -->
-    <nav id="navbar" class="scrolled">
+    <nav id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo" aria-label="Enien Studio">
                 <img src="img/Logo Putih.png" alt="Enien Studio" class="logo-img logo-dark">
@@ -91,6 +91,16 @@
 
     <!-- Main Behance-Style Projects Gallery -->
     <main class="be-main">
+        <!-- Transisi Noise & Aurora Backdrop -->
+        <div class="subpage-bg-layer" aria-hidden="true">
+            <div class="hero-bg-spotlight"></div>
+            <div class="hero-bg-aurora">
+                <div class="aurora-orb subpage-orb-center"></div>
+            </div>
+            <div class="hero-bg-grid"></div>
+            <div class="hero-bg-noise"></div>
+        </div>
+
         <div class="be-container">
 
             <!-- Page Header -->
@@ -291,6 +301,7 @@
         <div class="be-toast" id="beToast">Link proyek disalin!</div>
     </div>
 
+    <script src="enien-cms.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', () => {
 
@@ -336,241 +347,20 @@
             });
         });
 
-        // ─── Portfolio Projects Data (Rich Behance Vertical Case Studies) ───
-        const PROJECTS = [
-            {
-                id: 'kohi-roastery',
-                title: 'Kōhī Roastery — Luxury Packaging',
-                shortTitle: 'Kōhī Roastery Packaging',
-                client: 'Kōhī Artisan Coffee & Tea',
-                category: 'packaging',
-                categoryLabel: 'Packaging',
-                tags: ['Packaging', 'Branding', 'Gold Foil', 'Print Design'],
-                tools: 'Illustrator · Blender · Photoshop',
-                year: 2026,
-                likes: 842,
-                views: 11400,
-                featuredRank: 1,
-                image: 'img/project_packaging.jpg',
-                extraImage: 'img/project_brand.png',
-                desc: 'Perancangan sistem kemasan premium untuk lini kopi single-origin dan teh sencha Jepang. Menggabungkan kertas bertekstur emerald matte dengan tipografi minimalis dan foil emas untuk menonjolkan karakter artisan.',
-                headline: 'Material Taktil & Kemewahan Minimalis',
-                highlights: [
-                    { title: 'Identitas Kemasan Terpadu', text: 'Setiap varian pouch kopi dan boks teh dirancang dalam satu bahasa visual seragam dengan hierarki tipografi yang mudah dibaca di rak display.' },
-                    { title: 'Kontras Foil Emas & Matte', text: 'Penggunaan kertas deep emerald dan krem bertekstur menciptakan pantulan hangat saat dipadukan dengan hot-stamp gold foil.' },
-                    { title: 'Detail Informasi Asal Biji', text: 'Blok spesifikasi asal daerah, tingkat sangrai, dan berat bersih ditata rapi menyerupai label arsip botani.' }
-                ],
-                palette: [
-                    { name: 'Emerald Matte', hex: '#1B4D3E' },
-                    { name: 'Warm Cream', hex: '#EAE2D0' },
-                    { name: 'Artisan Gold', hex: '#C8A96A' },
-                    { name: 'Charcoal Stone', hex: '#232325' }
-                ]
-            },
-            {
-                id: 'typo-form-26',
-                title: 'TYPO / FORM 26 — Exhibition Posters',
-                shortTitle: 'TYPO / FORM 26 Posters',
-                client: 'Eksplorasi Tipografi Enien',
-                category: 'graphic',
-                categoryLabel: 'Graphic & Poster',
-                tags: ['Typography', 'Swiss Grid', 'Poster Series', 'Editorial'],
-                tools: 'InDesign · Illustrator · Figma',
-                year: 2026,
-                likes: 961,
-                views: 14200,
-                featuredRank: 2,
-                image: 'img/project_poster.jpg',
-                extraImage: 'img/project_vector3d.jpg',
-                desc: 'Seri poster pameran desain bergaya Swiss brutalist dengan sistem grid ketat, kontras tipografi tinggi, serta aksen ungu elektrik khas Enien Studio untuk eksplorasi ritme dan komposisi.',
-                headline: 'Eksplorasi Grid Swiss & Ritme Tipografi',
-                highlights: [
-                    { title: 'Struktur Grid Modular', text: 'Setiap poster dibangun di atas matriks kolom asimetris agar ukuran huruf besar tetap selaras dengan mikro-tipografi di sudut bidang.' },
-                    { title: 'Aksen Ungu Elektrik', text: 'Di tengah dominasi hitam-putih monokrom, blok geometri ungu (#7C3AED) berfungsi sebagai jangkar fokus mata.' },
-                    { title: 'Seri Tiga Panel Galeri', text: 'Dirancang berkesinambungan untuk ditampilkan berdampingan dalam pameran arsitektur dan seni grafis kontemporer.' }
-                ],
-                palette: [
-                    { name: 'Gallery Black', hex: '#0D0D10' },
-                    { name: 'Swiss White', hex: '#F4F4F6' },
-                    { name: 'Electric Violet', hex: '#7C3AED' },
-                    { name: 'Concrete Slate', hex: '#2E2E34' }
-                ]
-            },
-            {
-                id: 'zenith-finance',
-                title: 'Zenith Finance — Mobile App UI/UX',
-                shortTitle: 'Zenith Finance App',
-                client: 'Zenith FinTech',
-                category: 'uiux',
-                categoryLabel: 'UI/UX Design',
-                tags: ['Mobile App', 'UI/UX Design', 'Fintech', 'Design System'],
-                tools: 'Figma · ProtoPie · Design Tokens',
-                year: 2026,
-                likes: 734,
-                views: 9800,
-                featuredRank: 3,
-                image: 'img/project_uiux.png',
-                extraImage: 'img/project_dashboard.png',
-                desc: 'Desain antarmuka aplikasi manajemen portofolio aset dan keuangan digital dengan fokus pada kejelasan visualisasi grafik, kartu saldo ringkas, dan alur transaksi cepat.',
-                headline: 'Antarmuka Finansial Bersih & Intuitif',
-                highlights: [
-                    { title: 'Ringkasan Portofolio Instan', text: 'Layar utama langsung menyajikan total saldo, tren profit/loss harian, serta tombol aksi cepat Send, Add, dan History dalam jangkauan ibu jari.' },
-                    { title: 'Alokasi Aset Visual', text: 'Diagram donat dan grafik garis interaktif memecah data Kripto, Saham, dan ETF menjadi informasi yang mudah dicerna.' },
-                    { title: 'Arsitektur Komponen Skalabel', text: 'Dibangun menggunakan design system berbasis token warna hangat dan kontras tinggi untuk meminimalkan kelelahan mata.' }
-                ],
-                palette: [
-                    { name: 'Amber Gold', hex: '#D99B26' },
-                    { name: 'Pure Surface', hex: '#FFFFFF' },
-                    { name: 'Obsidian Ink', hex: '#141418' },
-                    { name: 'Soft Sand', hex: '#F5EFE2' }
-                ]
-            },
-            {
-                id: 'orbital-chrome',
-                title: 'Orbital Chrome — 3D & Vector Art',
-                shortTitle: 'Orbital Chrome 3D',
-                client: 'Enien Visual Lab',
-                category: 'vector',
-                categoryLabel: '3D & Vektor',
-                tags: ['3D Art', 'Vektor', 'Iridescent', 'Art Direction'],
-                tools: 'Blender · Illustrator · After Effects',
-                year: 2026,
-                likes: 1120,
-                views: 16500,
-                featuredRank: 4,
-                image: 'img/project_vector3d.jpg',
-                extraImage: 'img/project_poster.jpg',
-                desc: 'Eksplorasi objek 3D geometris berbahan krom iridesen dan obsidian matte yang dipadukan dengan garis vektor orbital presisi sebagai aset visual identitas futuristik.',
-                headline: 'Sintesis Material Krom & Garis Vektor',
-                highlights: [
-                    { title: 'Kontras Krom & Obsidian', text: 'Menggabungkan refleksi metalik iridesen yang dinamis dengan permukaan matte gelap guna mempertegas kedalaman bentuk cincin.' },
-                    { title: 'Garis Orbit Presisi', text: 'Lintasan vektor tipis mengelilingi inti 3D sebagai simbol pertemuan antara presisi matematika dan ekspresi seni digital.' },
-                    { title: 'Siap Lintas Media', text: 'Di-render pada resolusi tinggi untuk kebutuhan key visual pameran, hero website, hingga animasi motion bumper.' }
-                ],
-                palette: [
-                    { name: 'Deep Violet', hex: '#2D1458' },
-                    { name: 'Chrome Lilac', hex: '#C4B5FD' },
-                    { name: 'Obsidian Core', hex: '#121218' },
-                    { name: 'Neon Iris', hex: '#8B5CF6' }
-                ]
-            },
-            {
-                id: 'velvet-core',
-                title: 'Velvet & Core — Brand Identity',
-                shortTitle: 'Velvet & Core Identity',
-                client: 'Velvet & Core Consultants',
-                category: 'branding',
-                categoryLabel: 'Branding',
-                tags: ['Branding', 'Monogram Logo', 'Stationery', 'Visual Identity'],
-                tools: 'Illustrator · InDesign · Mockup Studio',
-                year: 2025,
-                likes: 618,
-                views: 7500,
-                featuredRank: 5,
-                image: 'img/project_brand.png',
-                extraImage: 'img/project_packaging.jpg',
-                desc: 'Identitas visual korporat bergaya editorial klasik untuk firma konsultan strategis. Mencakup perancangan monogram V&C, sistem kartu nama foil ungu-emas, dan panduan tata letak dokumen resmi.',
-                headline: 'Wibawa Klasik dalam Balutan Monogram Modern',
-                highlights: [
-                    { title: 'Monogram V&C Geometris', text: 'Penggabungan huruf V dan C yang saling bertaut menciptakan tanda merek berkarakter kuat bahkan pada ukuran stempel kecil.' },
-                    { title: 'Sistem Stationery Lengkap', text: 'Mencakup kop surat editorial, amplop hitam embossed, hingga kartu nama berlapis tepi foil ungu.' },
-                    { title: 'Tipografi Serif Editorial', text: 'Pemilihan serif klasik bertulang tegas memberi kesan kredibel, mapan, dan berkelas internasional.' }
-                ],
-                palette: [
-                    { name: 'Velvet Plum', hex: '#3B1E4A' },
-                    { name: 'Ivory Paper', hex: '#EBEAE4' },
-                    { name: 'Champagne Foil', hex: '#BFA17A' },
-                    { name: 'Noir Matte', hex: '#1A191D' }
-                ]
-            },
-            {
-                id: 'nexus-ultra',
-                title: 'Nexus Ultra — Web Landing Page',
-                shortTitle: 'Nexus Ultra Web',
-                client: 'Nexus Hardware',
-                category: 'web',
-                categoryLabel: 'Web Development',
-                tags: ['Web Development', 'UI/UX Design', 'Landing Page', 'Responsive'],
-                tools: 'Figma · HTML5 · CSS3 · GSAP',
-                year: 2025,
-                likes: 549,
-                views: 6900,
-                featuredRank: 6,
-                image: 'img/project_web.png',
-                extraImage: 'img/project_dashboard.png',
-                desc: 'Perancangan sekaligus pengembangan website peluncuran produk hardware mekanik modern dengan atmosfer gelap elegan, hierarki tipografi tajam, dan performa ringan.',
-                headline: 'Presentasi Produk Hardware Berperforma Tinggi',
-                highlights: [
-                    { title: 'Hero Fokus Produk', text: 'Visual keyboard mekanik RGB ditempatkan di pusat layar gelap agar detail keycaps dan pencahayaan langsung mencuri perhatian.' },
-                    { title: 'Micro-Interaction Halus', text: 'Setiap bagian fitur Performance, Design, dan Connectivity merespons scroll secara progresif tanpa membebani kecepatan muat.' },
-                    { title: 'Konversi CTA Jelas', text: 'Tombol aksen cyan berkarakter ditempatkan strategis di navbar dan area hero untuk memandu pengunjung ke halaman pemesanan.' }
-                ],
-                palette: [
-                    { name: 'Deep Carbon', hex: '#101418' },
-                    { name: 'Cyber Cyan', hex: '#14B8A6' },
-                    { name: 'Crisp White', hex: '#F8FAFC' },
-                    { name: 'Slate Mist', hex: '#64748B' }
-                ]
-            },
-            {
-                id: 'veridian-eco',
-                title: 'Veridian — Eco-Conscious Identity',
-                shortTitle: 'Veridian Eco Identity',
-                client: 'Veridian Green',
-                category: 'branding',
-                categoryLabel: 'Branding',
-                tags: ['Branding', 'Vektor', 'Ilustrasi Organik', 'Color System'],
-                tools: 'Illustrator · Figma · Brand Book',
-                year: 2025,
-                likes: 685,
-                views: 8300,
-                featuredRank: 7,
-                image: 'img/project_eco.png',
-                extraImage: 'img/project_packaging.jpg',
-                desc: 'Identitas merek berkelanjutan yang memadukan ilustrasi vektor geometris organik dan sistem palet warna alam (Emerald, Lime, Forest, Teal) untuk kampanye ramah lingkungan.',
-                headline: 'Harmoni Vektor Geometris & Ekologi Modern',
-                highlights: [
-                    { title: 'Ilustrasi Vektor Modular', text: 'Bentuk dedaunan, aliran air, dan lingkaran kosentris disusun dengan ketebalan garis konsisten agar mudah diadaptasi ke berbagai ukuran.' },
-                    { title: 'Palet Warna Ekosistem', text: 'Kombinasi lima spektrum hijau-biru menggambarkan pertumbuhan, energi terbarukan, dan keseimbangan alam.' },
-                    { title: 'Identitas Kampanye Fleksibel', text: 'Pola utama dapat dipecah menjadi elemen grafis pendukung untuk kemasan, media sosial, dan laporan keberlanjutan.' }
-                ],
-                palette: [
-                    { name: 'Emerald', hex: '#059669' },
-                    { name: 'Lime Leaf', hex: '#A3E635' },
-                    { name: 'Forest Deep', hex: '#14532D' },
-                    { name: 'Teal Stream', hex: '#0D9488' }
-                ]
-            },
-            {
-                id: 'vitality-os',
-                title: 'Vitality OS — Health Analytics UI',
-                shortTitle: 'Vitality Dashboard UI',
-                client: 'Vitality MedTech',
-                category: 'web',
-                categoryLabel: 'Web Development',
-                tags: ['Web App', 'Dashboard UI', 'Data Viz', 'UI/UX Design'],
-                tools: 'Figma · React · D3.js',
-                year: 2025,
-                likes: 590,
-                views: 7200,
-                featuredRank: 8,
-                image: 'img/project_dashboard.png',
-                extraImage: 'img/project_uiux.png',
-                desc: 'Dashboard pemantauan biometrik dan analitik kesehatan real-time untuk tenaga medis, dirancang agar metrik tren detak jantung, tidur, dan nutrisi mudah dibaca dalam satu layar lebar.',
-                headline: 'Visualisasi Data Biometrik Real-Time',
-                highlights: [
-                    { title: 'Hierarki Informasi Medis', text: 'Skor status optimal, detak jantung, SpO2, dan siklus tidur dikelompokkan dalam kartu modular berbatas tegas.' },
-                    { title: 'Kontras Tinggi Mode Gelap', text: 'Latar biru-gelap dipadukan dengan aksen magenta dan cyan agar grafik tren 7 hari tetap nyaman dipantau berjam-jam.' },
-                    { title: 'Sistem Peringatan Cerdas', text: 'Panel Recent Alerts menyorot perubahan kondisi pasien secara langsung tanpa mengganggu pembacaan grafik utama.' }
-                ],
-                palette: [
-                    { name: 'Midnight Navy', hex: '#0B1324' },
-                    { name: 'Vital Magenta', hex: '#EC4899' },
-                    { name: 'Bio Teal', hex: '#2DD4BF' },
-                    { name: 'Panel Slate', hex: '#162238' }
-                ]
+        // ─── Navbar scroll effect ───
+        const navbar = document.getElementById('navbar');
+        const syncNavbarScroll = () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
             }
-        ];
+        };
+        syncNavbarScroll();
+        window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+
+        // ─── Portfolio Projects Data (Diambil dari EnienCMS / GAS) ───
+        let PROJECTS = EnienCMS.getCachedProjects();
 
         // Persistence for liked & saved projects
         let likedIds = JSON.parse(localStorage.getItem('enien-liked-projects') || '[]');
@@ -775,32 +565,34 @@
         }
 
         function buildCaseStudyCanvas(p) {
-            const swatchesHtml = p.palette.map(sw => `
+            const swatchesHtml = (p.palette || []).map(sw => `
                 <div class="be-swatch">
-                    <div class="be-swatch-color" style="background: ${sw.hex};"></div>
+                    <div class="be-swatch-color" style="background: ${EnienCMS.escapeHtml(sw.hex)};"></div>
                     <div class="be-swatch-info">
-                        <span class="be-swatch-name">${sw.name}</span>
-                        <span class="be-swatch-hex">${sw.hex}</span>
+                        <span class="be-swatch-name">${EnienCMS.escapeHtml(sw.name)}</span>
+                        <span class="be-swatch-hex">${EnienCMS.escapeHtml(sw.hex)}</span>
                     </div>
                 </div>
             `).join('');
 
-            const highlightsHtml = p.highlights.map((h, i) => `
+            const highlightsHtml = (p.highlights || []).map((h, i) => `
                 <div class="be-num-item">
                     <span class="be-num-outline">0${i + 1}</span>
                     <div>
-                        <strong>${h.title}</strong>
-                        <p>${h.text}</p>
+                        <strong>${EnienCMS.escapeHtml(h.title)}</strong>
+                        <p>${EnienCMS.escapeHtml(h.text)}</p>
                     </div>
                 </div>
             `).join('');
 
-            const tagsHtml = p.tags.map(t => `<span class="be-tag">${t}</span>`).join('');
+            const tagsHtml = (p.tags || []).map(t => `<span class="be-tag">${EnienCMS.escapeHtml(t)}</span>`).join('');
+            const mainImg = EnienCMS.sanitizeUrl(p.image) || 'img/project_brand.png';
+            const compImg = EnienCMS.sanitizeUrl(p.extraImage) || mainImg;
 
             return `
                 <!-- Slide 1: Full-Bleed Hero Visual -->
                 <div class="be-slide-cover">
-                    <img src="${p.image}" alt="${p.title}">
+                    <img src="${mainImg}" alt="${EnienCMS.escapeHtml(p.title)}">
                 </div>
 
                 <!-- Slide 2: Numbered Highlights 01 02 03 + Right Zoom Detail Card -->
@@ -809,7 +601,7 @@
                         ${highlightsHtml}
                     </div>
                     <div class="be-detail-card">
-                        <img src="${p.image}" alt="${p.shortTitle} detail zoom">
+                        <img src="${mainImg}" alt="${EnienCMS.escapeHtml(p.shortTitle)} detail zoom">
                     </div>
                 </section>
 
@@ -819,40 +611,40 @@
                         <span class="be-sec-marker">
                             <span class="be-dot-red"></span>
                             <span class="be-dot-gray"></span>
-                            ${p.categoryLabel}
+                            ${EnienCMS.escapeHtml(p.categoryLabel)}
                         </span>
                         <span class="be-sec-index">02</span>
                     </div>
                     <div class="be-sec-grid">
-                        <h2 class="be-sec-headline">${p.headline}</h2>
-                        <p class="be-sec-copy">${p.desc}</p>
+                        <h2 class="be-sec-headline">${EnienCMS.escapeHtml(p.headline)}</h2>
+                        <p class="be-sec-copy">${EnienCMS.escapeHtml(p.desc)}</p>
                     </div>
                 </section>
 
                 <!-- Slide 4: Full-Width Showcase Banner #2 -->
                 <div class="be-slide-full">
-                    <img src="${p.image}" alt="${p.shortTitle} full showcase">
+                    <img src="${mainImg}" alt="${EnienCMS.escapeHtml(p.shortTitle)} full showcase">
                 </div>
 
                 <!-- Slide 5: Multi-Angle Close-Up Gallery Stack (2 Kolom + Full Showcase) -->
                 <section class="be-slide-gallery">
                     <div class="be-gal-row-2">
                         <div class="be-gal-frame zoom-tl">
-                            <img src="${p.image}" alt="Detail kiri atas">
+                            <img src="${mainImg}" alt="Detail kiri atas">
                             <span class="be-gal-caption">Detail Komposisi 01</span>
                         </div>
                         <div class="be-gal-frame zoom-br">
-                            <img src="${p.image}" alt="Detail kanan bawah">
+                            <img src="${mainImg}" alt="Detail kanan bawah">
                             <span class="be-gal-caption">Detail Tekstur &amp; Elemen 02</span>
                         </div>
                     </div>
                     <div class="be-gal-row-2">
                         <div class="be-gal-frame zoom-center">
-                            <img src="${p.image}" alt="Fokus tengah">
+                            <img src="${mainImg}" alt="Fokus tengah">
                             <span class="be-gal-caption">Fokus Utama Karya</span>
                         </div>
                         <div class="be-gal-frame">
-                            <img src="${p.extraImage}" alt="Referensi visual pendamping">
+                            <img src="${compImg}" alt="Referensi visual pendamping">
                             <span class="be-gal-caption">Eksplorasi Gaya Terkait</span>
                         </div>
                     </div>
@@ -860,7 +652,7 @@
 
                 <!-- Slide 6: Full-Width Companion Showcase -->
                 <div class="be-slide-full crop-right">
-                    <img src="${p.extraImage}" alt="Visual pendamping ${p.shortTitle}">
+                    <img src="${compImg}" alt="Visual pendamping ${EnienCMS.escapeHtml(p.shortTitle)}">
                 </div>
 
                 <!-- Slide 7: Color System, Tools & Specs -->
@@ -1061,8 +853,16 @@
             if (e.key === 'ArrowRight') modalNextBtn.click();
         });
 
-        // Initial render
+        // Initial render + Sinkronisasi dari GAS
         renderProjects();
+        EnienCMS.fetchProjects()
+            .then(res => {
+                if (res && res.source === 'gas' && Array.isArray(res.items) && res.items.length) {
+                    PROJECTS = res.items;
+                    renderProjects();
+                }
+            })
+            .catch(() => {});
     });
     (function () {
         const loaderEl = document.getElementById('enienLoader');

@@ -624,6 +624,69 @@ a {
     z-index: 0;
 }
 
+.hero-bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 46%,
+        rgba(5, 5, 7, 0.58) 76%,
+        #050506 100%
+    );
+    pointer-events: none;
+    z-index: 4;
+}
+
+[data-theme="light"] .hero-bg-layer::after {
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 48%,
+        rgba(226, 226, 232, 0.55) 76%,
+        #eaeaea 100%
+    );
+}
+
+/* Subpages Top Noise & Gradient Transition Backdrop */
+.subpage-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 42%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 42%, transparent 100%);
+}
+
+/* Soft Translucent Vignette Framing Half-Circle Violet Sun at Top Center (50% 0%) */
+.subpage-bg-layer .hero-bg-spotlight {
+    background:
+        radial-gradient(circle 340px at 50% 0%, rgba(139, 92, 246, 0.22) 0%, rgba(109, 40, 217, 0.1) 42%, rgba(7, 7, 10, 0.55) 72%, transparent 100%);
+}
+
+.subpage-bg-layer .hero-bg-aurora::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 68% at 50% 0%, transparent 22%, rgba(5, 5, 7, 0.42) 60%, rgba(5, 5, 7, 0.68) 100%);
+    pointer-events: none;
+}
+
+[data-theme="light"] .subpage-bg-layer .hero-bg-spotlight {
+    background:
+        radial-gradient(circle 340px at 50% 0%, rgba(139, 92, 246, 0.16) 0%, rgba(167, 139, 250, 0.08) 44%, rgba(228, 228, 234, 0.45) 74%, transparent 100%);
+}
+
+[data-theme="light"] .subpage-bg-layer .hero-bg-aurora::after {
+    background: radial-gradient(ellipse 50% 68% at 50% 0%, transparent 24%, rgba(226, 225, 233, 0.35) 62%, rgba(236, 236, 240, 0.55) 100%);
+}
+
 /* Pure Black Monochrome Gradient Spotlight */
 .hero-bg-spotlight {
     position: absolute;
@@ -667,18 +730,44 @@ a {
 .hero-bg-noise {
     position: absolute;
     inset: -50px;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-repeat: repeat;
-    background-size: 165px 165px;
-    opacity: 0.075;
-    filter: contrast(160%) brightness(95%);
+    background-size: 135px 135px;
+    opacity: 0.14;
+    filter: contrast(185%) brightness(100%);
     pointer-events: none;
 }
 
 [data-theme="light"] .hero-bg-noise {
-    opacity: 0.08;
-    filter: contrast(145%);
+    opacity: 0.15;
+    filter: contrast(175%);
     mix-blend-mode: multiply;
+}
+
+.subpage-bg-layer .hero-bg-noise {
+    background-size: 115px 115px;
+    opacity: 0.18;
+    filter: contrast(205%) brightness(105%);
+}
+
+[data-theme="light"] .subpage-bg-layer .hero-bg-noise {
+    opacity: 0.15;
+    filter: contrast(185%);
+}
+
+.subpage-orb-center {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(124, 58, 237, 0.14) 45%, transparent 72%);
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(68px);
+    animation: orbPulseCenter 8s ease-in-out infinite;
+}
+
+[data-theme="light"] .subpage-orb-center {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(167, 139, 250, 0.09) 45%, transparent 72%);
 }
 
 /* Flowing Violet / Purple Ambient Background Orbs (Main Hero Signature Glow) */
@@ -1339,7 +1428,7 @@ a {
 }
 
 .about-container {
-    max-width: 1300px;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
@@ -1533,7 +1622,7 @@ a.contact-info-item:hover .contact-info-icon {
 }
 
 .services-container {
-    max-width: 1300px;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
@@ -1643,7 +1732,7 @@ a.contact-info-item:hover .contact-info-icon {
 }
 
 .projects-container {
-    max-width: 1300px;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
@@ -1779,7 +1868,7 @@ a.contact-info-item:hover .contact-info-icon {
 }
 
 .testimonials-container {
-    max-width: 1300px;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
@@ -1869,7 +1958,7 @@ a.contact-info-item:hover .contact-info-icon {
 }
 
 .partners-container {
-    max-width: 1300px;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
@@ -2059,7 +2148,7 @@ footer {
 }
 
 .footer-container {
-    max-width: 1300px;
+    max-width: 1140px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -2436,12 +2525,15 @@ footer {
    PROYEK PAGE — BEHANCE-INSPIRED GALLERY
    ============================================ */
 .be-main {
+    position: relative;
     padding: 108px 5% 0;
     min-height: 100vh;
 }
 
 .be-container {
-    max-width: 1300px;
+    position: relative;
+    z-index: 2;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
@@ -3741,12 +3833,15 @@ footer {
    ARTIKEL & TUTORIAL BLOG PAGE (.art-*)
    ============================================ */
 .art-main {
+    position: relative;
     padding: 112px 5% 80px;
     min-height: 100vh;
 }
 
 .art-container {
-    max-width: 1300px;
+    position: relative;
+    z-index: 2;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
@@ -4628,12 +4723,15 @@ footer {
    KATALOG LAYANAN & ASET DIGITAL (.kat-*)
    ============================================ */
 .kat-main {
+    position: relative;
     padding: 112px 5% 90px;
     min-height: 100vh;
 }
 
 .kat-container {
-    max-width: 1300px;
+    position: relative;
+    z-index: 2;
+    max-width: 1140px;
     margin: 0 auto;
 }
 

@@ -56,7 +56,7 @@
     </div>
 
     <!-- Navbar -->
-    <nav id="navbar" class="scrolled">
+    <nav id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo" aria-label="Enien Studio">
                 <img src="img/Logo Putih.png" alt="Enien Studio" class="logo-img logo-dark">
@@ -91,6 +91,16 @@
 
     <!-- Main Katalog Section -->
     <main class="kat-main">
+        <!-- Transisi Noise & Aurora Backdrop -->
+        <div class="subpage-bg-layer" aria-hidden="true">
+            <div class="hero-bg-spotlight"></div>
+            <div class="hero-bg-aurora">
+                <div class="aurora-orb subpage-orb-center"></div>
+            </div>
+            <div class="hero-bg-grid"></div>
+            <div class="hero-bg-noise"></div>
+        </div>
+
         <div class="kat-container">
 
             <!-- Header -->
@@ -269,6 +279,18 @@
                 body.classList.remove('menu-open');
             });
         });
+
+        // ─── Navbar scroll effect ───
+        const navbar = document.getElementById('navbar');
+        const syncNavbarScroll = () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        };
+        syncNavbarScroll();
+        window.addEventListener('scroll', syncNavbarScroll, { passive: true });
 
         // ─── Kategori Terpisah Katalog ───
         const CATEGORIES = [
