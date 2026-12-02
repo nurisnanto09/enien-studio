@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Founder | Enien Studio</title>
+    <meta name="description" content="Profil Founder &amp; Creative Director Enien Studio — perjalanan berkarya, keahlian desain visual, UI/UX, pengembangan web, dan filosofi kreatif.">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-white.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-black.png" media="(prefers-color-scheme: light)">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>if (localStorage.getItem('enien-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="enien-loader" id="enienLoader" aria-hidden="true">
+        <div class="enien-loader-inner">
+            <div class="enien-loader-mark">
+                <img src="img/Logo Putih.png" alt="Enien Studio" class="enien-loader-logo logo-dark">
+                <img src="img/Logo Hitam.png" alt="Enien Studio" class="enien-loader-logo logo-light">
+            </div>
+            <div class="enien-loader-brand"><span class="logo-bold">ENIEN</span> studio</div>
+            <div class="enien-loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle (Fixed Bottom-Left) -->
+    <div class="theme-toggle-wrapper" id="themeToggleWrapper">
+        <span class="theme-toggle-label" id="themeLabel">DARK_MODE</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light mode">
+            <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Site Badge (Fixed Right-Center) -->
+    <div class="site-badge" id="siteBadge">
+        <span class="badge-text">ENIEN.STD</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="Enien Studio">
+                <img src="img/Logo Putih.png" alt="Enien Studio" class="logo-img logo-dark">
+                <img src="img/Logo Hitam.png" alt="Enien Studio" class="logo-img logo-light">
+                <span class="logo-text"><span class="logo-bold">ENIEN</span> studio</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-item active">Beranda</a></li>
+                <li><a href="proyek.html" class="nav-item">Proyek</a></li>
+                <li><a href="artikel.html" class="nav-item">Artikel</a></li>
+                <li><a href="katalog.html" class="nav-item">Katalog</a></li>
+            </ul>
+            <a href="index.html#kolaborasi" class="nav-cta" id="navCta">Mulai Proyek</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-item active">Beranda</a></li>
+            <li><a href="proyek.html" class="mobile-nav-item">Proyek</a></li>
+            <li><a href="artikel.html" class="mobile-nav-item">Artikel</a></li>
+            <li><a href="katalog.html" class="mobile-nav-item">Katalog</a></li>
+            <li><a href="index.html#kolaborasi" class="mobile-nav-item cta-mobile">Mulai Proyek</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Founder Profile -->
+    <main class="fnd-main">
+        <!-- Transisi Noise & Half-Sun Violet Backdrop -->
+        <div class="subpage-bg-layer" aria-hidden="true">
+            <div class="hero-bg-spotlight"></div>
+            <div class="hero-bg-aurora">
+                <div class="aurora-orb subpage-orb-center"></div>
+            </div>
+            <div class="hero-bg-grid"></div>
+            <div class="hero-bg-noise"></div>
+        </div>
+
+        <div class="fnd-container">
+            <!-- Header -->
+            <header class="fnd-header">
+                <div>
+                    <span class="section-label"><span class="label-num">[FOUNDER]</span> Di Balik Studio</span>
+                    <h1 class="be-page-title">Profil <em>Founder</em></h1>
+                </div>
+                <a href="index.html#tentang" class="btn btn-outline">← Kembali ke Beranda</a>
+            </header>
+
+            <!-- Profile Hero Card (Silakan ganti foto, nama, dan bio sesuai profil Anda) -->
+            <section class="fnd-hero-card">
+                <div class="fnd-photo-box">
+                    <!-- Ganti src dengan path foto profil Anda, misal: img/founder.jpg -->
+                    <img src="img/about_studio.png" alt="Founder Enien Studio">
+                    <div class="fnd-photo-badge">
+                        <span>ENIEN STUDIO</span>
+                        <span style="color: var(--violet-400);">FOUNDER</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="fnd-role-pill">Founder &amp; Creative Director</span>
+                    <!-- Ganti nama di bawah ini dengan nama lengkap / nama panggilan Anda -->
+                    <h2 class="fnd-name">Pendiri <em>Enien Studio</em></h2>
+                    <p class="fnd-bio">Berawal dari rasa ingin tahu dan kebiasaan belajar desain secara otodidak melalui artikel-artikel blog kreatif, saya mendirikan Enien Studio sebagai ruang di mana logika visual dan kebebasan berekspresi berjalan beriringan.</p>
+                    <p class="fnd-bio">Fokus utama saya mencakup perancangan identitas merek yang ikonik, eksplorasi ilustrasi vektor &amp; efek visual, pengembangan antarmuka web modern, hingga produksi konten sosial media dan video yang berkarakter.</p>
+
+                    <div class="fnd-meta-row">
+                        <div class="fnd-meta-item">
+                            <span class="fnd-meta-label">Berbasis di</span>
+                            <span class="fnd-meta-val">Yogyakarta, Indonesia</span>
+                        </div>
+                        <div class="fnd-meta-item">
+                            <span class="fnd-meta-label">Pengalaman</span>
+                            <span class="fnd-meta-val">3+ Tahun Berkarya</span>
+                        </div>
+                        <div class="fnd-meta-item">
+                            <span class="fnd-meta-label">Portofolio</span>
+                            <span class="fnd-meta-val">50+ Proyek Klien</span>
+                        </div>
+                        <div class="fnd-meta-item">
+                            <span class="fnd-meta-label">Kontak</span>
+                            <span class="fnd-meta-val">enien.project@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <div class="fnd-actions">
+                        <a href="proyek.html" class="btn btn-primary">Lihat Karya Saya →</a>
+                        <a href="artikel.html" class="btn btn-outline">Baca Catatan Tutorial</a>
+                        <a href="mailto:enien.project@gmail.com" class="btn btn-outline">Kirim Email</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Journey + Skills & Tools -->
+            <div class="fnd-sections-grid">
+                <section class="fnd-box">
+                    <h2 class="fnd-box-title">
+                        <span class="label-num">[01]</span> Perjalanan Berkarya
+                    </h2>
+                    <div class="fnd-timeline">
+                        <div class="fnd-tl-item">
+                            <span class="fnd-tl-year">AWAL</span>
+                            <div>
+                                <h3 class="fnd-tl-title">Belajar Desain Otodidak Lewat Blog</h3>
+                                <p class="fnd-tl-desc">Memulai dari membaca tutorial efek grafis, tipografi, dan eksperimen visual secara mandiri hingga memahami fondasi estetika dan komposisi.</p>
+                            </div>
+                        </div>
+                        <div class="fnd-tl-item">
+                            <span class="fnd-tl-year">TUMBUH</span>
+                            <div>
+                                <h3 class="fnd-tl-title">Menangani Proyek Branding &amp; Digital</h3>
+                                <p class="fnd-tl-desc">Menggarap logo, kemasan produk, desain antarmuka aplikasi, serta pembuatan website kustom untuk berbagai UMKM dan startup.</p>
+                            </div>
+                        </div>
+                        <div class="fnd-tl-item">
+                            <span class="fnd-tl-year">KINI</span>
+                            <div>
+                                <h3 class="fnd-tl-title">Enien Studio &amp; Berbagi Ilmu</h3>
+                                <p class="fnd-tl-desc">Membangun Enien Studio untuk membantu brand tampil berkarakter sekaligus menuliskan kembali tutorial efek visual agar bermanfaat bagi desainer lain.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="fnd-box">
+                    <h2 class="fnd-box-title">
+                        <span class="label-num">[02]</span> Keahlian &amp; Tools
+                    </h2>
+                    <div class="fnd-skills-wrap">
+                        <span class="fnd-skill-pill">Brand Identity</span>
+                        <span class="fnd-skill-pill">Ilustrasi &amp; Vektor</span>
+                        <span class="fnd-skill-pill">UI/UX Design</span>
+                        <span class="fnd-skill-pill">Web Development</span>
+                        <span class="fnd-skill-pill">Olah Sosmed</span>
+                        <span class="fnd-skill-pill">Video Editing</span>
+                        <span class="fnd-skill-pill">Figma</span>
+                        <span class="fnd-skill-pill">Adobe Illustrator</span>
+                        <span class="fnd-skill-pill">CorelDRAW</span>
+                        <span class="fnd-skill-pill">Photoshop</span>
+                        <span class="fnd-skill-pill">HTML / CSS / JS</span>
+                    </div>
+
+                    <div class="fnd-note-card">
+                        <strong>Visi Pribadi:</strong> Desain yang baik bukan cuma soal terlihat keren, tetapi mampu menyampaikan karakter, menyelesaikan masalah komunikasi visual, dan terus relevan dipakai jangka panjang.
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <a href="index.html" class="footer-logo">
+                    <img src="img/Logo Putih.png" alt="Enien Studio" class="footer-logo-img logo-dark">
+                    <img src="img/Logo Hitam.png" alt="Enien Studio" class="footer-logo-img logo-light">
+                    <span class="logo-text"><span class="logo-bold">ENIEN</span> studio</span>
+                </a>
+                <p class="footer-copy">© 2026 Enien Studio. All rights reserved.</p>
+            </div>
+            <div class="footer-center">
+                <ul class="footer-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="proyek.html">Proyek</a></li>
+                    <li><a href="artikel.html">Artikel</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/enien.std/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://www.behance.net/enienstudio" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Dribbble" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="social-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeLabel = document.getElementById('themeLabel');
+        const htmlEl = document.documentElement;
+
+        const savedTheme = localStorage.getItem('enien-theme') || 'dark';
+        if (savedTheme === 'light') {
+            htmlEl.setAttribute('data-theme', 'light');
+            themeLabel.textContent = 'LIGHT_MODE';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlEl.getAttribute('data-theme') === 'light') {
+                htmlEl.removeAttribute('data-theme');
+                themeLabel.textContent = 'DARK_MODE';
+                localStorage.setItem('enien-theme', 'dark');
+            } else {
+                htmlEl.setAttribute('data-theme', 'light');
+                themeLabel.textContent = 'LIGHT_MODE';
+                localStorage.setItem('enien-theme', 'light');
+            }
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const body = document.body;
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
+
+        const navbar = document.getElementById('navbar');
+        const syncNavbarScroll = () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        };
+        syncNavbarScroll();
+        window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+    });
+    (function () {
+        const loaderEl = document.getElementById('enienLoader');
+        if (!loaderEl) return;
+        let closed = false;
+        const hideLoader = () => {
+            if (closed) return;
+            closed = true;
+            loaderEl.classList.add('is-done');
+        };
+        if (document.readyState === 'complete') {
+            setTimeout(hideLoader, 450);
+        } else {
+            window.addEventListener('load', () => setTimeout(hideLoader, 450), { once: true });
+        }
+        setTimeout(hideLoader, 1400);
+    })();
+    </script>
+</body>
+</html>
