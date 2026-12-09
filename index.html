@@ -64,12 +64,12 @@
                 <span class="logo-text"><span class="logo-bold">ENIEN</span> studio</span>
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="nav-item active">Beranda</a></li>
-                <li><a href="proyek.html" class="nav-item">Proyek</a></li>
-                <li><a href="artikel.html" class="nav-item">Artikel</a></li>
-                <li><a href="katalog.html" class="nav-item">Katalog</a></li>
+                <li><a href="/" class="nav-item active">Beranda</a></li>
+                <li><a href="/proyek" class="nav-item">Proyek</a></li>
+                <li><a href="/artikel" class="nav-item">Artikel</a></li>
+                <li><a href="/katalog" class="nav-item">Katalog</a></li>
             </ul>
-            <a href="index.html#kolaborasi" class="nav-cta" id="navCta">Mulai Proyek</a>
+            <a href="/#kolaborasi" class="nav-cta" id="navCta">Mulai Proyek</a>
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
                 <span></span>
                 <span></span>
@@ -78,15 +78,85 @@
         </div>
     </nav>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu" id="mobileMenu">
-        <ul class="mobile-nav-links">
-            <li><a href="index.html" class="mobile-nav-item active">Beranda</a></li>
-            <li><a href="proyek.html" class="mobile-nav-item">Proyek</a></li>
-            <li><a href="artikel.html" class="mobile-nav-item">Artikel</a></li>
-            <li><a href="katalog.html" class="mobile-nav-item">Katalog</a></li>
-            <li><a href="index.html#kolaborasi" class="mobile-nav-item cta-mobile">Mulai Proyek</a></li>
-        </ul>
+    <!-- Mobile Side Drawer Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <aside class="mobile-drawer" role="dialog" aria-label="Navigasi Mobile">
+            <div class="mobile-drawer-header">
+                <div class="mobile-drawer-top">
+                    <div class="mobile-drawer-brand">
+                        <img src="img/Logo Putih.png" alt="Enien Studio" class="mobile-drawer-logo">
+                        <span class="mobile-drawer-brand-text"><strong>ENIEN</strong> studio</span>
+                    </div>
+                    <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Tutup menu">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <p class="mobile-drawer-tagline">Creative Digital Studio</p>
+            </div>
+            <ul class="mobile-nav-links">
+                <li>
+                    <a href="/" class="mobile-nav-item active">
+                        <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+                        <span class="mobile-nav-text">
+                            <span class="mobile-nav-title">Beranda</span>
+                            <span class="mobile-nav-sub">Profil utama &amp; layanan studio</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/proyek" class="mobile-nav-item">
+                        <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        <span class="mobile-nav-text">
+                            <span class="mobile-nav-title">Proyek</span>
+                            <span class="mobile-nav-sub">Portofolio karya &amp; studi kasus</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/artikel" class="mobile-nav-item">
+                        <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        <span class="mobile-nav-text">
+                            <span class="mobile-nav-title">Artikel</span>
+                            <span class="mobile-nav-sub">Tutorial desain &amp; wawasan kreatif</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/katalog" class="mobile-nav-item">
+                        <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        <span class="mobile-nav-text">
+                            <span class="mobile-nav-title">Katalog</span>
+                            <span class="mobile-nav-sub">Paket layanan &amp; estimasi harga</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/founder" class="mobile-nav-item">
+                        <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                        <span class="mobile-nav-text">
+                            <span class="mobile-nav-title">Founder</span>
+                            <span class="mobile-nav-sub">Cerita di balik Enien Studio</span>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/3d-studio" class="mobile-nav-item">
+                        <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><path d="M12 22V12"/><path d="M20.5 7L12 12 3.5 7"/></svg>
+                        <span class="mobile-nav-text">
+                            <span class="mobile-nav-title">3D Mockup Studio</span>
+                            <span class="mobile-nav-sub">Lab visualisasi mockup 3D</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+            <div class="mobile-drawer-bottom">
+                <a href="/#kolaborasi" class="mobile-drawer-cta">Mulai Proyek</a>
+                <div class="mobile-drawer-meta">
+                    <span>Enien Studio • Creative Digital</span>
+                    <span>v2.0</span>
+                </div>
+            </div>
+        </aside>
     </div>
 
     <!-- Hero Section -->
@@ -194,11 +264,17 @@
                         <p>Perpaduan unik antara desain kontemporer dan klasik kami diimbangi dengan perhatian luar biasa terhadap detail dan apresiasi terhadap konteks proyek. Setiap proyek unik dan memerlukan strategi berbeda, yang menghasilkan solusi yang tepat sasaran.</p>
                     </div>
                     <div class="about-founder-wrap">
-                        <a href="founder.html" class="btn btn-primary about-founder-btn" id="ourFounderBtn">
+                        <a href="/founder" class="btn btn-primary about-founder-btn" id="ourFounderBtn">
                             <span>Our Founder</span>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M5 12h14M12 5l7 7-7 7"/>
                             </svg>
+                        </a>
+                        <a href="/3d-studio" class="btn btn-outline about-founder-btn" id="interactive3dLabBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+                            </svg>
+                            <span>Buka Interactive 3D Lab</span>
                         </a>
                     </div>
                     <div class="about-contact-info">
@@ -378,7 +454,7 @@
                 </div>
             </div>
             <div class="projects-more">
-                <a href="proyek.html" class="btn btn-outline" id="projectsViewAll">
+                <a href="/proyek" class="btn btn-outline" id="projectsViewAll">
                     Selanjutnya
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -540,10 +616,10 @@
             </div>
             <div class="footer-center">
                 <ul class="footer-links">
-                    <li><a href="index.html">Beranda</a></li>
-                    <li><a href="proyek.html">Proyek</a></li>
-                    <li><a href="artikel.html">Artikel</a></li>
-                    <li><a href="katalog.html">Katalog</a></li>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/proyek">Proyek</a></li>
+                    <li><a href="/artikel">Artikel</a></li>
+                    <li><a href="/katalog">Katalog</a></li>
                 </ul>
             </div>
             <div class="footer-right">
@@ -636,21 +712,40 @@
         // ─── Hamburger Menu Toggle ───
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
+        const mobileDrawerClose = document.getElementById('mobileDrawerClose');
         const body = document.body;
 
+        const closeMobileMenu = () => {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            body.classList.remove('menu-open');
+        };
+
         hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            body.classList.toggle('menu-open');
+            const isOpen = mobileMenu.classList.toggle('active');
+            hamburger.classList.toggle('active', isOpen);
+            mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+            body.classList.toggle('menu-open', isOpen);
+        });
+
+        if (mobileDrawerClose) {
+            mobileDrawerClose.addEventListener('click', closeMobileMenu);
+        }
+
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) closeMobileMenu();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
         });
 
         // Close mobile menu on link click
-        document.querySelectorAll('.mobile-nav-item').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                mobileMenu.classList.remove('active');
-                body.classList.remove('menu-open');
-            });
+        document.querySelectorAll('.mobile-nav-item, .mobile-drawer-cta').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
         });
 
         // ─── Navbar scroll effect ───

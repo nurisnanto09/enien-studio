@@ -1,0 +1,3248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENIEN studio — Interactive 3D Lab &amp; Mockup</title>
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-white.png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-black.png" media="(prefers-color-scheme: light)" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Google Fonts: Inter & Playfair Display (Senada dengan Enien Studio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <script>
+    if (localStorage.getItem('enien-theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            enien: {
+              bg: '#0a0a0a',
+              panel: '#111111',
+              card: '#141414',
+              hover: '#1a1a1a',
+              violet: '#8b5cf6',
+              violetLight: '#a78bfa',
+              violetDark: '#7c3aed'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --enien-bg: #0a0a0a;
+      --enien-panel: #111111;
+      --enien-card: #141414;
+      --enien-card-hover: #1a1a1a;
+      --enien-border: rgba(255, 255, 255, 0.08);
+      --enien-border-strong: rgba(255, 255, 255, 0.14);
+      --enien-text: #ffffff;
+      --enien-text-muted: #999999;
+      --enien-text-dim: #666666;
+      --enien-violet: #8b5cf6;
+      --enien-violet-hover: #7c3aed;
+      --enien-violet-soft: rgba(139, 92, 246, 0.16);
+      --enien-glass: rgba(17, 17, 17, 0.86);
+    }
+
+    [data-theme="light"] {
+      --enien-bg: #f5f5f5;
+      --enien-panel: #ffffff;
+      --enien-card: #f2f2f4;
+      --enien-card-hover: #e7e7eb;
+      --enien-border: rgba(0, 0, 0, 0.09);
+      --enien-border-strong: rgba(0, 0, 0, 0.16);
+      --enien-text: #1a1a1a;
+      --enien-text-muted: #555555;
+      --enien-text-dim: #888888;
+      --enien-glass: rgba(255, 255, 255, 0.88);
+    }
+
+    body {
+      background-color: var(--enien-bg);
+      color: var(--enien-text);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .enien-panel {
+      background-color: var(--enien-panel);
+      border-color: var(--enien-border);
+    }
+
+    .enien-card {
+      background-color: var(--enien-card);
+      border-color: var(--enien-border);
+    }
+
+    .enien-glass {
+      background-color: var(--enien-glass);
+      border-color: var(--enien-border-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .enien-text-muted { color: var(--enien-text-muted); }
+    .enien-text-dim { color: var(--enien-text-dim); }
+
+    .logo-light { display: none; }
+    .logo-dark { display: block; }
+    [data-theme="light"] .logo-light { display: block; }
+    [data-theme="light"] .logo-dark { display: none; }
+
+    [data-theme="light"] .theme-icon-sun { display: block; }
+    [data-theme="light"] .theme-icon-moon { display: none; }
+    .theme-icon-sun { display: none; }
+    .theme-icon-moon { display: block; }
+
+    /* Light mode overrides for dark utility classes inside panel */
+    [data-theme="light"] .text-white { color: #1a1a1a !important; }
+    [data-theme="light"] .text-zinc-100,
+    [data-theme="light"] .text-zinc-200,
+    [data-theme="light"] .text-zinc-300 { color: #333333 !important; }
+    [data-theme="light"] .text-zinc-400 { color: #666666 !important; }
+    [data-theme="light"] .text-violet-300 { color: #6d28d9 !important; }
+    [data-theme="light"] .text-violet-400 { color: #7c3aed !important; }
+    [data-theme="light"] .bg-black\/25,
+    [data-theme="light"] .bg-black\/30 { background-color: rgba(0, 0, 0, 0.05) !important; }
+    [data-theme="light"] .bg-white\/5 { background-color: rgba(0, 0, 0, 0.04) !important; }
+    [data-theme="light"] .hover\:bg-white\/10:hover,
+    [data-theme="light"] .hover\:bg-white\/5:hover { background-color: rgba(0, 0, 0, 0.07) !important; }
+    [data-theme="light"] .border-white\/10,
+    [data-theme="light"] .border-white\/5 { border-color: rgba(0, 0, 0, 0.09) !important; }
+    [data-theme="light"] .active-violet-btn,
+    [data-theme="light"] .active-violet-btn span { color: #ffffff !important; }
+    [data-theme="light"] #btn-export-png,
+    [data-theme="light"] #btn-export-png span { color: #ffffff !important; }
+
+    /* Custom scrollbar elegan */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.5); }
+
+    /* Range slider kustom Enien Violet */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(139, 92, 246, 0.2);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #8b5cf6;
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(139, 92, 246, 0.55);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background-color: #a78bfa;
+    }
+
+    /* Latar papan catur saat mode Transparan aktif */
+    .checkerboard-bg {
+      background-color: #16161a;
+      background-image:
+        linear-gradient(45deg, #23232a 25%, transparent 25%),
+        linear-gradient(-45deg, #23232a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #23232a 75%),
+        linear-gradient(-45deg, transparent 75%, #23232a 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    /* Latar studio aurora Enien Studio */
+    .studio-gradient-bg {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.22) 0%, rgba(124, 58, 237, 0.08) 38%, transparent 65%),
+        radial-gradient(circle at 50% 45%, #191822 0%, #0e0e12 65%, #08080a 100%);
+    }
+
+    /* 2D Dieline panel interactive tile */
+    .dieline-tile {
+      position: relative;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    [data-theme="light"] .dieline-tile {
+      border-color: rgba(0, 0, 0, 0.22);
+    }
+    .dieline-tile:hover {
+      border-color: #a78bfa;
+      transform: translateY(-1px);
+    }
+    .dieline-tile.active {
+      border-style: solid;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35), 0 6px 16px rgba(139, 92, 246, 0.22);
+    }
+    .dieline-tile-badge {
+      position: relative;
+      z-index: 2;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      background: rgba(10, 10, 12, 0.72);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-hidden select-none">
+
+  <div class="relative flex flex-col lg:flex-row h-screen w-screen overflow-hidden">
+
+    <!-- ==========================================
+         VIEWPORT 3D UTAMA (KIRI / ATAS)
+         ========================================== -->
+    <main id="viewport-wrapper" class="relative flex-1 h-[50vh] lg:h-full w-full overflow-hidden transition-colors duration-300 studio-gradient-bg">
+
+      <!-- Canvas WebGL Three.js -->
+      <div id="canvas-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+      <!-- Header Mengambang (Branding Enien Studio) -->
+      <header class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-10 gap-2">
+        <div class="flex items-center gap-2 pointer-events-auto">
+          <a href="/" title="Kembali ke Beranda Enien Studio" class="enien-glass flex items-center gap-1.5 border hover:border-violet-500/60 text-zinc-200 px-3 py-2 rounded-full text-xs font-medium transition shadow-xl">
+            <svg class="w-4 h-4 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span class="hidden sm:inline">Kembali</span>
+          </a>
+
+          <div class="enien-glass flex items-center gap-2.5 border px-3.5 py-1.5 rounded-full shadow-xl">
+            <img src="img/Logo Putih.png" alt="Enien Studio" class="w-6 h-6 object-contain logo-dark" />
+            <img src="img/Logo Hitam.png" alt="Enien Studio" class="w-6 h-6 object-contain logo-light" />
+            <div class="flex items-center gap-2">
+              <div class="leading-tight">
+                <div class="text-xs sm:text-sm tracking-tight text-white">
+                  <span class="font-extrabold">ENIEN</span> <span class="font-normal">studio</span>
+                  <span class="font-serif italic text-violet-400 ml-1">3D Lab</span>
+                </div>
+              </div>
+              <span class="hidden md:inline-flex text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">[INTERACTIVE]</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Cepat -->
+        <div class="flex items-center gap-2 pointer-events-auto">
+          <button id="btn-theme-toggle" title="Ganti Mode Gelap / Terang" class="enien-glass flex items-center justify-center w-9 h-9 border hover:border-violet-500/60 text-zinc-300 rounded-full transition shadow-lg">
+            <svg class="w-4 h-4 theme-icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="w-4 h-4 theme-icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+
+          <button id="btn-auto-rotate" title="Putar Otomatis 360°" class="enien-glass flex items-center gap-1.5 border hover:border-violet-500/60 text-zinc-300 px-3 py-2 rounded-full text-xs font-medium transition shadow-lg">
+            <svg id="icon-rotate" class="w-4 h-4 text-zinc-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden md:inline">Putar 360°</span>
+          </button>
+
+          <button id="btn-export-png" class="flex items-center gap-1.5 bg-violet-600 hover:bg-violet-500 text-white px-4 py-2 rounded-full text-xs font-semibold transition shadow-lg shadow-violet-600/30">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download PNG</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Kontrol Interaktif Artikulasi (Buka-Tutup Boks Dieline, Halaman Buku, Engsel Laptop) -->
+      <div id="floating-articulation-bar" class="hidden enien-glass absolute bottom-16 left-1/2 -translate-x-1/2 w-[92%] max-w-lg border border-violet-500/35 px-4 py-2.5 rounded-2xl shadow-2xl z-10">
+        <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
+          <span id="articulation-label" class="font-semibold text-violet-300 flex items-center gap-1.5 truncate">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            <span>Buka ↔ Tutup Kemasan</span>
+          </span>
+          <div id="box-fold-quick-btns" class="hidden flex items-center gap-1 shrink-0">
+            <button type="button" data-fold="0" class="fold-quick-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/15 hover:bg-violet-500/30 text-violet-300 border border-violet-500/30 transition">Buka Lebar</button>
+            <button type="button" data-fold="56" class="fold-quick-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/15 hover:bg-violet-500/30 text-violet-300 border border-violet-500/30 transition">Display</button>
+            <button type="button" data-fold="100" class="fold-quick-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/15 hover:bg-violet-500/30 text-violet-300 border border-violet-500/30 transition">Tutup</button>
+          </div>
+          <span id="articulation-val" class="font-mono text-violet-400 font-semibold shrink-0">0%</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span id="articulation-min-label" class="text-[10px] font-medium text-zinc-400 shrink-0">Buka</span>
+          <input type="range" id="slider-articulation" min="0" max="100" value="0" class="w-full" />
+          <span id="articulation-max-label" class="text-[10px] font-medium text-zinc-400 shrink-0">Tutup</span>
+        </div>
+      </div>
+
+      <!-- Navigasi Sudut Kamera Mengambang di Bawah Viewport -->
+      <div class="enien-glass absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1 border p-1.5 rounded-full shadow-2xl z-10">
+        <button data-cam="front" class="cam-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-200 hover:bg-white/10 transition">Depan</button>
+        <button data-cam="back" class="cam-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-200 hover:bg-white/10 transition">Belakang</button>
+        <button data-cam="side" class="cam-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-200 hover:bg-white/10 transition">Samping</button>
+        <button data-cam="top" class="cam-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-200 hover:bg-white/10 transition">Atas</button>
+        <div class="w-px h-4 bg-white/10 mx-0.5"></div>
+        <button data-cam="reset" class="cam-btn px-3 py-1 rounded-full text-xs font-medium text-violet-400 hover:bg-violet-500/15 transition">Reset</button>
+      </div>
+
+      <!-- Notifikasi Toast -->
+      <div id="toast-msg" class="enien-glass fixed top-16 left-1/2 -translate-x-1/2 border border-violet-500/40 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        Notifikasi
+      </div>
+    </main>
+
+    <!-- ==========================================
+         PANEL KONTROL STUDIO (KANAN / BAWAH)
+         ========================================== -->
+    <aside class="enien-panel w-full lg:w-[415px] xl:w-[445px] h-[50vh] lg:h-full border-t lg:border-t-0 lg:border-l flex flex-col z-20 shadow-2xl">
+
+      <!-- 1. PILIH PRODUK 3D (10 MODEL PROSEDURAL) -->
+      <div class="p-3.5 border-b border-white/10">
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-[11px] font-semibold uppercase tracking-wider enien-text-muted">1. Pilih Produk Mockup (10 Model)</label>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">ENIEN.STD</span>
+        </div>
+
+        <div class="enien-card grid grid-cols-5 gap-1.5 p-1.5 rounded-2xl border">
+          <!-- Baris 1 -->
+          <button data-model="box" class="model-tab active active-violet-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition bg-violet-600 text-white shadow shadow-violet-600/30">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+            <span>Boks</span>
+          </button>
+
+          <button data-model="tshirt" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 4L3 7.5l2.5 2.5L7 8.5V20h10V8.5l1.5 1.5L21 7.5 17.5 4h-3a2.5 2.5 0 01-5 0h-3z" /></svg>
+            <span>Kaos</span>
+          </button>
+
+          <button data-model="jersey" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l-3 3.5 2.5 2.5L7 8.5V20h10V8.5l1.5 1.5L21 7.5 18 4h-3.5L12 7.5 9.5 4H6z" /></svg>
+            <span>Jersey</span>
+          </button>
+
+          <button data-model="totebag" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+            <span>Tote Bag</span>
+          </button>
+
+          <button data-model="book" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            <span>Buku</span>
+          </button>
+
+          <!-- Baris 2 -->
+          <button data-model="mug" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" /></svg>
+            <span>Mug</span>
+          </button>
+
+          <button data-model="tumbler" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v3H9V3zM8 6h8l1 14a1 1 0 01-1 1H8a1 1 0 01-1-1L8 6z" /></svg>
+            <span>Tumbler</span>
+          </button>
+
+          <button data-model="frame" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            <span>Poster</span>
+          </button>
+
+          <button data-model="phone" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+            <span>HP / UI</span>
+          </button>
+
+          <button data-model="laptop" class="model-tab flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[10px] font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            <span>Laptop</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AREA SCROLLABLE PENGATURAN -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5">
+
+        <!-- 2. UNGGAH & DESAIN PER SISI -->
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-semibold uppercase tracking-wider enien-text-muted">2. Desain &amp; Tempel Gambar</label>
+            <div class="flex items-center gap-2.5">
+              <button id="btn-clear-design" class="text-[11px] text-rose-400 hover:text-rose-300 transition">Hapus Sisi Ini</button>
+            </div>
+          </div>
+
+          <!-- A. Pemilih Sisi 2D Dieline Khusus Boks Mailer Lipat -->
+          <div id="box-dieline-wrapper" class="enien-card border rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold text-white">Peta Sisi Kemasan (Dieline)</span>
+                <p class="text-[10px] enien-text-muted">Klik salah satu sisi lalu unggah gambar</p>
+              </div>
+              <div class="flex p-0.5 rounded-full border border-white/10 bg-black/30">
+                <button type="button" data-boxlayer="outer" class="box-layer-btn active active-violet-btn px-2.5 py-1 rounded-full text-[10px] font-semibold bg-violet-600 text-white transition">Luar</button>
+                <button type="button" data-boxlayer="inner" class="box-layer-btn px-2.5 py-1 rounded-full text-[10px] font-semibold text-zinc-400 hover:text-white transition">Dalam</button>
+              </div>
+            </div>
+
+            <!-- Grid Dieline Sisi Luar (6 Panel Unfolded) -->
+            <div id="dieline-outer-grid" class="grid grid-cols-3 gap-1.5 p-2 rounded-xl border border-white/5 bg-black/25">
+              <!-- Baris 1: Atas / Tutup -->
+              <div></div>
+              <button type="button" data-boxslot="boxTop" class="dieline-tile active h-14">
+                <span class="dieline-tile-badge">Atas</span>
+              </button>
+              <div></div>
+
+              <!-- Baris 2: Belakang -->
+              <div></div>
+              <button type="button" data-boxslot="boxBack" class="dieline-tile h-9">
+                <span class="dieline-tile-badge">Belakang</span>
+              </button>
+              <div></div>
+
+              <!-- Baris 3: Kiri | Dasar/Bawah | Kanan -->
+              <button type="button" data-boxslot="boxLeft" class="dieline-tile h-14">
+                <span class="dieline-tile-badge">Kiri</span>
+              </button>
+              <button type="button" data-boxslot="boxBottom" class="dieline-tile h-14">
+                <span class="dieline-tile-badge">Bawah</span>
+              </button>
+              <button type="button" data-boxslot="boxRight" class="dieline-tile h-14">
+                <span class="dieline-tile-badge">Kanan</span>
+              </button>
+
+              <!-- Baris 4: Depan -->
+              <div></div>
+              <button type="button" data-boxslot="boxFront" class="dieline-tile h-9">
+                <span class="dieline-tile-badge">Depan</span>
+              </button>
+              <div></div>
+            </div>
+
+            <!-- Grid Sisi Dalam (2 Panel) -->
+            <div id="dieline-inner-grid" class="hidden grid grid-cols-2 gap-2 p-2 rounded-xl border border-white/5 bg-black/25">
+              <button type="button" data-boxslot="boxInnerLid" class="dieline-tile h-20">
+                <span class="dieline-tile-badge">Dalam Tutup</span>
+              </button>
+              <button type="button" data-boxslot="boxInnerBase" class="dieline-tile h-20">
+                <span class="dieline-tile-badge">Dalam Dasar</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] pt-0.5">
+              <span class="enien-text-muted">Sisi aktif: <strong id="active-slot-name" class="text-violet-400">Atas (Tutup)</strong></span>
+              <button type="button" id="btn-clear-all-box" class="text-[10px] text-zinc-400 hover:text-rose-400 transition underline">Reset Semua Sisi</button>
+            </div>
+          </div>
+
+          <!-- B. Pemilih Sisi Cetak (Depan / Belakang) untuk Kaos, Jersey, Tote Bag -->
+          <div id="design-side-wrapper" class="hidden enien-card border rounded-2xl p-2 flex items-center justify-between gap-2">
+            <span class="text-xs text-zinc-300 pl-2">Sisi Area Cetak:</span>
+            <div class="flex gap-1 p-1 rounded-xl border border-white/5 bg-black/25">
+              <button data-side="front" class="side-btn active active-violet-btn px-3 py-1 rounded-lg text-xs font-medium bg-violet-600 text-white transition">Depan</button>
+              <button data-side="back" class="side-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition">Belakang</button>
+            </div>
+          </div>
+
+          <!-- C. Pemilih Target Halaman Khusus Buku Interaktif -->
+          <div id="book-page-wrapper" class="hidden enien-card border border-violet-500/25 rounded-2xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-violet-300">Target Halaman Buku:</span>
+              <span class="text-[10px] enien-text-muted">Otomatis membuka buku</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-bookslot="frontCover" class="book-slot-btn active active-violet-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-violet-600 text-white transition">Sampul Depan</button>
+              <button data-bookslot="innerLeft" class="book-slot-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white transition">Halaman Dalam 1</button>
+              <button data-bookslot="innerRight" class="book-slot-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white transition">Halaman Dalam 2</button>
+              <button data-bookslot="backCover" class="book-slot-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white transition">Sampul Belakang</button>
+            </div>
+          </div>
+
+          <!-- Dropzone Upload Gambar -->
+          <div id="drop-zone" class="enien-card relative group border-2 border-dashed border-zinc-700 hover:border-violet-500 hover:bg-violet-500/5 rounded-2xl p-3.5 text-center cursor-pointer transition">
+            <input type="file" id="file-input" accept="image/png, image/jpeg, image/svg+xml, image/webp" class="hidden" />
+            <div class="flex flex-col items-center justify-center gap-1">
+              <div class="w-8 h-8 rounded-full bg-violet-500/15 group-hover:bg-violet-500/25 flex items-center justify-center text-violet-400 transition">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+              </div>
+              <p class="text-xs font-medium text-zinc-200">Klik atau seret gambar ke sisi aktif</p>
+              <p class="text-[10px] enien-text-dim">PNG Transparan, JPG, SVG, WebP</p>
+            </div>
+          </div>
+
+          <!-- Preset Grafis Siap Pakai (Termasuk Preset Enien Studio) -->
+          <div>
+            <p class="text-[11px] enien-text-muted mb-2">Preset Grafis Siap Pakai (Tempel ke Sisi Aktif):</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-preset="enien_brand" class="preset-btn enien-card flex items-center gap-2 hover:border-violet-500/50 border py-2 px-2.5 rounded-xl text-[11px] font-medium transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-violet-500 shrink-0"></span>
+                <span class="truncate">ENIEN Studio Mark</span>
+              </button>
+              <button data-preset="studio_logo" class="preset-btn enien-card flex items-center gap-2 hover:border-violet-500/50 border py-2 px-2.5 rounded-xl text-[11px] font-medium transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
+                <span class="truncate">Label Urban Street</span>
+              </button>
+              <button data-preset="football_club" class="preset-btn enien-card flex items-center gap-2 hover:border-violet-500/50 border py-2 px-2.5 rounded-xl text-[11px] font-medium transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                <span class="truncate">Emblem Klub Bola</span>
+              </button>
+              <button data-preset="catalog_layout" class="preset-btn enien-card flex items-center gap-2 hover:border-violet-500/50 border py-2 px-2.5 rounded-xl text-[11px] font-medium transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+                <span class="truncate">Editorial Katalog</span>
+              </button>
+              <button data-preset="mobile_ui" class="preset-btn enien-card flex items-center gap-2 hover:border-violet-500/50 border py-2 px-2.5 rounded-xl text-[11px] font-medium transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="truncate">UI Aplikasi Mobile</span>
+              </button>
+              <button data-preset="web_portfolio" class="preset-btn enien-card flex items-center gap-2 hover:border-violet-500/50 border py-2 px-2.5 rounded-xl text-[11px] font-medium transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                <span class="truncate">UI Web Portofolio</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slider Skala, Posisi X/Y & Rotasi Per Sisi -->
+          <div class="enien-card border rounded-2xl p-3.5 space-y-2.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-zinc-300">Skala Ukuran</span>
+                <span id="val-scale" class="text-violet-400 font-mono">100%</span>
+              </div>
+              <input type="range" id="slider-scale" min="20" max="240" value="100" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-zinc-300">Geser X</span>
+                  <span id="val-pos-x" class="text-violet-400 font-mono">0</span>
+                </div>
+                <input type="range" id="slider-pos-x" min="-100" max="100" value="0" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-zinc-300">Geser Y</span>
+                  <span id="val-pos-y" class="text-violet-400 font-mono">0</span>
+                </div>
+                <input type="range" id="slider-pos-y" min="-100" max="100" value="0" class="w-full" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-zinc-300">Putar Gambar (Rotasi)</span>
+                <span id="val-rotation" class="text-violet-400 font-mono">0°</span>
+              </div>
+              <input type="range" id="slider-rotation" min="-180" max="180" step="5" value="0" class="w-full" />
+            </div>
+
+            <div class="pt-1.5 flex items-center justify-between border-t border-white/5">
+              <span class="text-xs text-zinc-300">Alas Putih di Sisi Ini</span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="toggle-white-backing" class="sr-only peer" />
+                <div class="w-9 h-5 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-violet-600"></div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. WARNA & MATERIAL PRODUK -->
+        <section class="space-y-3 pt-2 border-t border-white/10">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider enien-text-muted">3. Warna &amp; Material Produk</label>
+
+          <!-- Warna Utama -->
+          <div class="space-y-1.5">
+            <span class="text-[11px] enien-text-muted">Warna Dasar Produk / Kemasan:</span>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button data-color="#b89262" title="Karton Kraft" class="swatch-btn w-7 h-7 rounded-full border-2 border-violet-500 shadow-sm transition transform hover:scale-110" style="background-color: #b89262;"></button>
+                <button data-color="#f8fafc" title="Putih" class="swatch-btn w-7 h-7 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #f8fafc;"></button>
+                <button data-color="#141417" title="Obsidian Enien" class="swatch-btn w-7 h-7 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #141417;"></button>
+                <button data-color="#8b5cf6" title="Enien Violet" class="swatch-btn w-7 h-7 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #8b5cf6;"></button>
+                <button data-color="#1e3a8a" title="Biru Navy" class="swatch-btn w-7 h-7 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #1e3a8a;"></button>
+                <button data-color="#e5d5b7" title="Kanvas / Krem" class="swatch-btn w-7 h-7 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #e5d5b7;"></button>
+              </div>
+
+              <div class="enien-card flex items-center gap-1.5 border px-2.5 py-1.5 rounded-xl">
+                <input type="color" id="color-picker" value="#b89262" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0" />
+                <span id="color-hex" class="text-[11px] font-mono text-zinc-300 uppercase">#B89262</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warna Aksen -->
+          <div class="space-y-1.5 pt-1">
+            <span class="text-[11px] enien-text-muted">Warna Aksen (Pita, Kerah, Tali, Detail):</span>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button data-accent="#8b5cf6" title="Enien Violet" class="accent-swatch w-6 h-6 rounded-full border-2 border-violet-500 shadow-sm transition transform hover:scale-110" style="background-color: #8b5cf6;"></button>
+                <button data-accent="#f59e0b" title="Emas" class="accent-swatch w-6 h-6 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #f59e0b;"></button>
+                <button data-accent="#ffffff" title="Putih" class="accent-swatch w-6 h-6 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #ffffff;"></button>
+                <button data-accent="#18181b" title="Hitam" class="accent-swatch w-6 h-6 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #18181b;"></button>
+                <button data-accent="#ef4444" title="Merah" class="accent-swatch w-6 h-6 rounded-full border border-white/20 shadow-sm transition transform hover:scale-110" style="background-color: #ef4444;"></button>
+              </div>
+
+              <div class="enien-card flex items-center gap-1.5 border px-2.5 py-1 rounded-xl">
+                <input type="color" id="accent-color-picker" value="#8b5cf6" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0 p-0" />
+                <span id="accent-color-hex" class="text-[11px] font-mono text-zinc-300 uppercase">#8B5CF6</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Finishing Permukaan -->
+          <div class="enien-card border rounded-2xl p-3.5 space-y-3">
+            <div class="space-y-1.5">
+              <span class="block text-xs text-zinc-300">Tekstur &amp; Material Permukaan</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button data-finish="kraft" class="finish-preset px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-violet-600/20 text-violet-300 border border-violet-500/40">Karton Kraft</button>
+                <button data-finish="fabric" class="finish-preset px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white">Doff / Serat Kain</button>
+                <button data-finish="dryfit" class="finish-preset px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white">Pori Dry-Fit</button>
+                <button data-finish="glossy" class="finish-preset px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white">Glossy / Laminasi</button>
+                <button data-finish="metal" class="finish-preset col-span-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white">Metalik / Aluminium</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="enien-text-muted">Kekasaran (Roughness)</span>
+                <span id="val-roughness" class="text-zinc-300 font-mono">0.90</span>
+              </div>
+              <input type="range" id="slider-roughness" min="0.05" max="0.98" step="0.02" value="0.90" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="enien-text-muted">Efek Logam (Metalness)</span>
+                <span id="val-metalness" class="text-zinc-300 font-mono">0.00</span>
+              </div>
+              <input type="range" id="slider-metalness" min="0" max="1" step="0.05" value="0.00" class="w-full" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PENCAHAYAAN & LATAR STUDIO -->
+        <section class="space-y-3 pt-2 border-t border-white/10">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider enien-text-muted">4. Latar &amp; Pencahayaan Studio</label>
+
+          <!-- Pilihan Latar -->
+          <div class="grid grid-cols-4 gap-1.5">
+            <button data-bg="gradient" class="bg-btn active py-2 px-1.5 rounded-xl text-[11px] font-medium bg-violet-600/20 border border-violet-500 text-white transition">Aurora</button>
+            <button data-bg="dark" class="bg-btn py-2 px-1.5 rounded-xl text-[11px] font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Gelap</button>
+            <button data-bg="light" class="bg-btn py-2 px-1.5 rounded-xl text-[11px] font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Terang</button>
+            <button data-bg="transparent" class="bg-btn py-2 px-1.5 rounded-xl text-[11px] font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white transition">Transparan</button>
+          </div>
+
+          <!-- Slider Pencahayaan -->
+          <div class="enien-card border rounded-2xl p-3.5 space-y-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-zinc-300">Intensitas Lampu Studio</span>
+                <span id="val-light-intensity" class="text-violet-400 font-mono">1.45</span>
+              </div>
+              <input type="range" id="slider-light-intensity" min="0.4" max="3.0" step="0.05" value="1.45" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-zinc-300">Arah Sudut Cahaya</span>
+                <span id="val-light-angle" class="text-violet-400 font-mono">45°</span>
+              </div>
+              <input type="range" id="slider-light-angle" min="0" max="360" step="5" value="45" class="w-full" />
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==========================================
+       LOGIKA THREE.JS (r128) & GENERATOR 10 MODEL PROSEDURAL
+       ========================================== -->
+  <script>
+    (function () {
+      // ------------------------------------------
+      // 1. STATE APLIKASI & PER-SISI TRANSFORM
+      // ------------------------------------------
+      const ALL_SLOTS = [
+        'front', 'back',
+        'frontCover', 'innerLeft', 'innerRight', 'backCover',
+        'boxTop', 'boxFront', 'boxBack', 'boxLeft', 'boxRight', 'boxBottom', 'boxInnerLid', 'boxInnerBase'
+      ];
+
+      const SLOT_LABELS = {
+        front: 'Depan',
+        back: 'Belakang',
+        frontCover: 'Sampul Depan',
+        innerLeft: 'Halaman Dalam 1',
+        innerRight: 'Halaman Dalam 2',
+        backCover: 'Sampul Belakang',
+        boxTop: 'Atas (Tutup)',
+        boxFront: 'Depan',
+        boxBack: 'Belakang',
+        boxLeft: 'Kiri',
+        boxRight: 'Kanan',
+        boxBottom: 'Bawah (Dasar)',
+        boxInnerLid: 'Dalam Tutup',
+        boxInnerBase: 'Dalam Dasar'
+      };
+
+      const defaultTransform = () => ({
+        scale: 1.0,
+        offsetX: 0,
+        offsetY: 0,
+        rotation: 0,
+        whiteBacking: false
+      });
+
+      const state = {
+        currentModel: 'box',
+        activeSide: 'front',
+        activeBookSlot: 'frontCover',
+        activeBoxSlot: 'boxTop',
+        activeBoxLayer: 'outer',
+        baseColor: '#b89262',
+        accentColor: '#8b5cf6',
+        roughness: 0.90,
+        metalness: 0.0,
+        designs: {},
+        transforms: {},
+        bgMode: 'gradient',
+        lightIntensity: 1.45,
+        lightAngle: 45,
+        autoRotate: false,
+        userPickedColor: false,
+        articulationValue: 56 // Untuk box: 0 = Buka Lebar (Dieline datar), 100 = Tutup Rapat
+      };
+
+      ALL_SLOTS.forEach((k) => {
+        state.designs[k] = null;
+        state.transforms[k] = defaultTransform();
+      });
+
+      let bookRig = null;
+      let laptopLidPivot = null;
+      let boxRig = null;
+
+      // ------------------------------------------
+      // 2. INISIALISASI SCENE, KAMERA & RENDERER
+      // ------------------------------------------
+      const container = document.getElementById('canvas-container');
+      const viewportWrapper = document.getElementById('viewport-wrapper');
+
+      const scene = new THREE.Scene();
+      scene.background = null; // Gunakan studio-gradient-bg aurora secara default
+
+      const camera = new THREE.PerspectiveCamera(
+        38,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 3.8, 5.2);
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true
+      });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      container.appendChild(renderer.domElement);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 2.2;
+      controls.maxDistance = 15;
+      controls.maxPolarAngle = Math.PI * 0.96; // Bisa lihat agak ke bawah saat box terbuka lebar
+      controls.target.set(0, 0.35, 0);
+
+      // ------------------------------------------
+      // 3. PENCAHAYAAN STUDIO 3 TITIK & BAYANGAN LANTAI
+      // ------------------------------------------
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x1e1b2e, 0.78);
+      hemiLight.position.set(0, 10, 0);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, state.lightIntensity);
+      keyLight.position.set(4.5, 7.5, 5.0);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 2048;
+      keyLight.shadow.mapSize.height = 2048;
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 24;
+      const d = 4.6;
+      keyLight.shadow.camera.left = -d;
+      keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d;
+      keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xede9fe, 0.48); // Sedikit fill light violet halus
+      fillLight.position.set(-5.5, 3.5, 3.0);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xfef3c7, 0.32);
+      rimLight.position.set(0, 5.0, -6.0);
+      scene.add(rimLight);
+
+      const shadowPlaneGeo = new THREE.PlaneGeometry(28, 28);
+      const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.28 });
+      const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.y = -0.012;
+      shadowPlane.receiveShadow = true;
+      scene.add(shadowPlane);
+
+      // ------------------------------------------
+      // 4. TEKSTUR BUMP PROSEDURAL & KANVAS PER SISI
+      // ------------------------------------------
+      function createProceduralBumpMap(style) {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, 256, 256);
+
+        if (style === 'kraft') {
+          // Serat kardus / kraft cardboard realistis
+          for (let i = 0; i < 4200; i++) {
+            const x = (i * 73) % 256;
+            const y = (i * 137) % 256;
+            const v = i % 3 === 0 ? 158 : i % 3 === 1 ? 102 : 128;
+            ctx.fillStyle = `rgb(${v},${v},${v})`;
+            ctx.fillRect(x, y, i % 5 === 0 ? 3 : 1, 1);
+          }
+          ctx.fillStyle = 'rgba(0,0,0,0.06)';
+          for (let x = 0; x < 256; x += 6) {
+            ctx.fillRect(x, 0, 1, 256);
+          }
+        } else if (style === 'cotton') {
+          for (let y = 0; y < 256; y += 4) {
+            for (let x = 0; x < 256; x += 4) {
+              const v = (x + y) % 8 === 0 ? 148 : 108;
+              ctx.fillStyle = `rgb(${v},${v},${v})`;
+              ctx.fillRect(x, y, 2, 2);
+            }
+          }
+        } else if (style === 'canvas_weave') {
+          for (let y = 0; y < 256; y += 6) {
+            for (let x = 0; x < 256; x += 6) {
+              ctx.fillStyle = (x + y) % 12 === 0 ? '#a8a8a8' : '#5e5e5e';
+              ctx.fillRect(x, y, 4, 2);
+              ctx.fillRect(x + 2, y + 3, 2, 4);
+            }
+          }
+        } else if (style === 'dryfit') {
+          ctx.fillStyle = '#505050';
+          for (let y = 0; y < 256; y += 8) {
+            const off = y % 16 === 0 ? 0 : 4;
+            for (let x = 0; x < 256; x += 8) {
+              ctx.beginPath();
+              ctx.arc(x + off, y, 1.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(style === 'kraft' ? 14 : 26, style === 'kraft' ? 14 : 26);
+        return tex;
+      }
+
+      const bumpKraft = createProceduralBumpMap('kraft');
+      const bumpCotton = createProceduralBumpMap('cotton');
+      const bumpCanvasWeave = createProceduralBumpMap('canvas_weave');
+      const bumpDryfit = createProceduralBumpMap('dryfit');
+
+      function createTexSlot(w = 1536, h = 1536) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        return { canvas: c, ctx: c.getContext('2d'), texture: tex };
+      }
+
+      const texSlots = {
+        front: createTexSlot(2048, 2048),
+        back: createTexSlot(2048, 2048),
+        frontCover: createTexSlot(1536, 1536),
+        innerLeft: createTexSlot(1536, 1536),
+        innerRight: createTexSlot(1536, 1536),
+        backCover: createTexSlot(1536, 1536),
+        // Proporsi 6 sisi luar + 2 sisi dalam Mailer Box (W=2.0, D=1.6, H=0.68)
+        boxTop: createTexSlot(1600, 1280),
+        boxBottom: createTexSlot(1600, 1280),
+        boxFront: createTexSlot(1600, 544),
+        boxBack: createTexSlot(1600, 544),
+        boxLeft: createTexSlot(1280, 544),
+        boxRight: createTexSlot(1280, 544),
+        boxInnerLid: createTexSlot(1600, 1280),
+        boxInnerBase: createTexSlot(1600, 1280)
+      };
+
+      const baseMaterial = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(state.baseColor),
+        roughness: state.roughness,
+        metalness: state.metalness,
+        bumpMap: bumpKraft,
+        bumpScale: 0.012
+      });
+
+      const accentMaterial = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(state.accentColor),
+        roughness: 0.65,
+        metalness: 0.08,
+        bumpMap: bumpCotton,
+        bumpScale: 0.006
+      });
+
+      const innerLiningMaterial = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(state.baseColor).multiplyScalar(0.32),
+        roughness: 0.96,
+        metalness: 0.0,
+        side: THREE.BackSide
+      });
+
+      // Tag leher tenun "ENIEN.STD" untuk bagian dalam kerah Kaos & Jersey
+      const neckTagTexture = (() => {
+        const tc = document.createElement('canvas');
+        tc.width = 256;
+        tc.height = 128;
+        const tctx = tc.getContext('2d');
+        tctx.fillStyle = '#141418';
+        tctx.fillRect(0, 0, 256, 128);
+        tctx.strokeStyle = '#8b5cf6';
+        tctx.lineWidth = 6;
+        tctx.strokeRect(10, 10, 236, 108);
+        tctx.fillStyle = '#ffffff';
+        tctx.font = '800 34px Inter, sans-serif';
+        tctx.textAlign = 'center';
+        tctx.fillText('ENIEN.STD', 128, 66);
+        tctx.fillStyle = '#a78bfa';
+        tctx.font = '600 18px Inter, sans-serif';
+        tctx.fillText('AUTHENTIC • L', 128, 96);
+        const tx = new THREE.CanvasTexture(tc);
+        tx.encoding = THREE.sRGBEncoding;
+        return tx;
+      })();
+      const neckTagMaterial = new THREE.MeshStandardMaterial({
+        map: neckTagTexture,
+        roughness: 0.82,
+        metalness: 0.0
+      });
+
+      function makePrintMaterial(tex) {
+        return new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: state.roughness,
+          metalness: state.metalness,
+          bumpMap: bumpKraft,
+          bumpScale: 0.008,
+          polygonOffset: true,
+          polygonOffsetFactor: -1
+        });
+      }
+
+      const printMaterials = {};
+      ALL_SLOTS.forEach((k) => {
+        printMaterials[k] = makePrintMaterial(texSlots[k].texture);
+      });
+
+      function drawSubtleKraftNoise(ctx, w, h) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(70, 48, 22, 0.07)';
+        for (let i = 0; i < 650; i++) {
+          const x = (i * 97) % w;
+          const y = (i * 53) % h;
+          ctx.fillRect(x, y, 2, 2);
+        }
+        ctx.fillStyle = 'rgba(255, 240, 215, 0.05)';
+        for (let i = 0; i < 450; i++) {
+          const x = (i * 131 + 17) % w;
+          const y = (i * 89 + 29) % h;
+          ctx.fillRect(x, y, 2, 1);
+        }
+        ctx.restore();
+      }
+
+      function renderSlotCanvas(slotKey) {
+        const slot = texSlots[slotKey];
+        const img = state.designs[slotKey];
+        const tf = state.transforms[slotKey] || defaultTransform();
+        const { canvas, ctx, texture } = slot;
+        const w = canvas.width;
+        const h = canvas.height;
+
+        ctx.clearRect(0, 0, w, h);
+
+        if (slotKey === 'innerLeft' || slotKey === 'innerRight') {
+          ctx.fillStyle = '#faf8f5';
+        } else if (state.currentModel === 'phone' || state.currentModel === 'laptop') {
+          ctx.fillStyle = '#0f172a';
+        } else if (tf.whiteBacking) {
+          ctx.fillStyle = '#ffffff';
+        } else {
+          ctx.fillStyle = state.baseColor;
+        }
+        ctx.fillRect(0, 0, w, h);
+
+        if (state.currentModel === 'box' && !tf.whiteBacking) {
+          drawSubtleKraftNoise(ctx, w, h);
+        }
+
+        if (slotKey === 'innerLeft' || slotKey === 'innerRight') {
+          ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(48, 48, w - 96, h - 96);
+        }
+
+        if (img) {
+          const imgAspect = img.width / img.height;
+          let baseFactorW = 0.72;
+          let baseFactorH = 0.72;
+
+          if (state.currentModel === 'mug' || state.currentModel === 'tumbler') {
+            baseFactorW = 0.44;
+            baseFactorH = 0.76;
+          } else if (
+            state.currentModel === 'phone' ||
+            state.currentModel === 'laptop' ||
+            state.currentModel === 'frame' ||
+            state.currentModel === 'book' ||
+            state.currentModel === 'box'
+          ) {
+            baseFactorW = 0.96;
+            baseFactorH = 0.96;
+          }
+
+          const targetW = w * baseFactorW;
+          const targetH = h * baseFactorH;
+          const targetAspect = targetW / targetH;
+
+          let drawW, drawH;
+          if (imgAspect >= targetAspect) {
+            drawW = targetW * tf.scale;
+            drawH = drawW / imgAspect;
+          } else {
+            drawH = targetH * tf.scale;
+            drawW = drawH * imgAspect;
+          }
+
+          const offsetX = (tf.offsetX / 100) * (w * 0.48);
+          const offsetY = (tf.offsetY / 100) * (h * 0.48);
+
+          ctx.save();
+          ctx.translate(w / 2 + offsetX, h / 2 + offsetY);
+          ctx.rotate((tf.rotation * Math.PI) / 180);
+          ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+          ctx.restore();
+        }
+
+        texture.needsUpdate = true;
+        updateDielineTilePreview(slotKey);
+      }
+
+      function updateAllTextures() {
+        ALL_SLOTS.forEach(renderSlotCanvas);
+      }
+
+      function updateDielineTilePreview(slotKey) {
+        const tile = document.querySelector(`.dieline-tile[data-boxslot="${slotKey}"]`);
+        if (!tile) return;
+        const img = state.designs[slotKey];
+        tile.style.backgroundColor = state.transforms[slotKey].whiteBacking ? '#ffffff' : state.baseColor;
+        if (img) {
+          tile.style.backgroundImage = `url("${texSlots[slotKey].canvas.toDataURL('image/jpeg', 0.65)}")`;
+          tile.style.backgroundSize = 'cover';
+        } else {
+          tile.style.backgroundImage = 'none';
+        }
+      }
+
+      // ------------------------------------------
+      // 5. HELPER GEOMETRI PROSEDURAL
+      // ------------------------------------------
+      const productGroup = new THREE.Group();
+      scene.add(productGroup);
+
+      function clearProductGroup() {
+        bookRig = null;
+        laptopLidPivot = null;
+        boxRig = null;
+        while (productGroup.children.length > 0) {
+          const obj = productGroup.children[0];
+          obj.traverse((child) => {
+            if (child.isMesh && child.geometry) {
+              child.geometry.dispose();
+            }
+          });
+          productGroup.remove(obj);
+        }
+      }
+
+      function createRoundedBoxGeo(width, height, depth, radius) {
+        const shape = new THREE.Shape();
+        const x = -width / 2;
+        const y = -height / 2;
+        shape.moveTo(x, y + radius);
+        shape.lineTo(x, y + height - radius);
+        shape.quadraticCurveTo(x, y + height, x + radius, y + height);
+        shape.lineTo(x + width - radius, y + height);
+        shape.quadraticCurveTo(x + width, y + height, x + width, y + height - radius);
+        shape.lineTo(x + width, y + radius);
+        shape.quadraticCurveTo(x + width, y, x + width - radius, y);
+        shape.lineTo(x + radius, y);
+        shape.quadraticCurveTo(x, y, x, y + radius);
+
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: Math.max(0.002, depth - radius * 2),
+          bevelEnabled: true,
+          bevelSegments: 4,
+          steps: 1,
+          bevelSize: radius,
+          bevelThickness: radius
+        });
+        geo.center();
+        return geo;
+      }
+
+      // Ekstrusi bentuk 2D datar ke bidang XZ dengan ketebalan Y = thickness (-T/2 .. +T/2)
+      function createFlatDiecutFlapGeo(shape, thickness) {
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: thickness,
+          bevelEnabled: false,
+          steps: 1
+        });
+        geo.rotateX(-Math.PI / 2);
+        geo.translate(0, -thickness / 2, 0);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      // ------------------------------------------
+      // HELPER GEOMETRI APPAREL 3D (KAOS & JERSEY ANATOMIS)
+      // ------------------------------------------
+      function sampleApparelTorso(theta, v, opts) {
+        const H = opts.height || 2.18;
+        const chestW = opts.chestW || 0.85;
+        const waistW = opts.waistW || 0.77;
+        const depthRatio = opts.depthRatio || 0.53;
+        const neckR = 0.27;
+
+        const c = Math.cos(theta);
+        const s = Math.sin(theta);
+
+        function widthAtV(vv) {
+          const u = Math.min(1, vv / 0.82);
+          const hemFlare = vv < 0.035 ? Math.sin((vv / 0.035) * Math.PI) * 0.011 : 0;
+          const waistDip = -0.055 * Math.sin(Math.min(1, u / 0.68) * Math.PI);
+          const chestBroad = (chestW - waistW) * Math.pow(Math.sin(u * Math.PI * 0.74), 1.35);
+          return waistW + waistDip + chestBroad + hemFlare;
+        }
+
+        let halfW;
+        if (v <= 0.82) {
+          halfW = widthAtV(v);
+        } else {
+          const w82 = widthAtV(0.82);
+          const st = (v - 0.82) / 0.18;
+          const stSmooth = st * st * (3 - 2 * st);
+          halfW = w82 * (1 - stSmooth) + neckR * stSmooth;
+        }
+
+        const collarRound = v > 0.82 ? smoothstep(0.82, 1.0, v) : 0;
+        const effDepthRatio = depthRatio * (1 - collarRound) + 0.88 * collarRound;
+
+        const chestArch = 1.0 + 0.16 * Math.exp(-Math.pow((v - 0.68) / 0.28, 2)) * Math.pow(Math.max(0, s), 1.25);
+        const bellySoft = 1.0 + 0.025 * Math.sin(v * Math.PI) * Math.pow(Math.max(0, s), 1.4);
+        const backArch = 1.0 + (
+          0.095 * Math.exp(-Math.pow((v - 0.72) / 0.22, 2)) -
+          0.045 * Math.exp(-Math.pow((v - 0.34) / 0.20, 2))
+        ) * Math.pow(Math.max(0, -s), 1.25);
+
+        const depthFactor = s >= 0 ? chestArch * bellySoft : backArch;
+
+        let y = v * H;
+        if (v > 0.82) {
+          const st = (v - 0.82) / 0.18;
+          y -= 0.175 * st * Math.pow(Math.abs(c), 1.35);
+        }
+        if (v > 0.84) {
+          const nst = smoothstep(0.84, 1.0, v);
+          if (s > 0) {
+            const dip = opts.isVNeck ? 0.35 : 0.20;
+            const pwr = opts.isVNeck ? 1.08 : 1.85;
+            y -= dip * Math.pow(s, pwr) * nst;
+          } else {
+            y -= 0.062 * Math.pow(-s, 1.8) * nst;
+          }
+        }
+
+        const sideMask = 0.28 + 0.72 * Math.abs(c);
+        const foldAmp = 0.015 * (1 - smoothstep(0.45, 0.90, v)) * sideMask;
+        const fold = Math.sin(theta * 6.0 + v * 3.0) * foldAmp + Math.sin(theta * 10.0 - v * 2.2) * (foldAmp * 0.42);
+
+        const x = (halfW + fold * 0.45) * c;
+        const z = (halfW * effDepthRatio * depthFactor + fold) * s;
+        return new THREE.Vector3(x, y, z);
+      }
+
+      function createApparelTorsoGeo(opts, radialOffset = 0) {
+        const segU = 72;
+        const segV = 44;
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+
+        for (let iv = 0; iv <= segV; iv++) {
+          const v = iv / segV;
+          for (let iu = 0; iu <= segU; iu++) {
+            const u = iu / segU;
+            const theta = u * Math.PI * 2;
+            const p = sampleApparelTorso(theta, v, opts);
+            if (radialOffset !== 0) {
+              const len = Math.hypot(p.x, p.z) || 1;
+              p.x += (p.x / len) * radialOffset;
+              p.z += (p.z / len) * radialOffset;
+            }
+            positions.push(p.x, p.y, p.z);
+            uvs.push(u, v);
+          }
+        }
+
+        const row = segU + 1;
+        for (let iv = 0; iv < segV; iv++) {
+          for (let iu = 0; iu < segU; iu++) {
+            const i00 = iv * row + iu;
+            const i10 = i00 + 1;
+            const i01 = i00 + row;
+            const i11 = i01 + 1;
+            indices.push(i00, i01, i10);
+            indices.push(i10, i01, i11);
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        geo.setIndex(indices);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      function createApparelSurfacePatchGeo(thetaStart, thetaEnd, vStart, vEnd, opts, outOffset, flipU = false) {
+        const segU = 28;
+        const segV = 28;
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+
+        for (let iv = 0; iv <= segV; iv++) {
+          const tv = iv / segV;
+          const v = vStart + tv * (vEnd - vStart);
+          for (let iu = 0; iu <= segU; iu++) {
+            const tu = iu / segU;
+            const theta = thetaStart + tu * (thetaEnd - thetaStart);
+            const p = sampleApparelTorso(theta, v, opts);
+            const pT = sampleApparelTorso(theta + 0.01, v, opts);
+            const pV = sampleApparelTorso(theta, Math.min(1, v + 0.01), opts);
+            const t1 = new THREE.Vector3().subVectors(pT, p);
+            const t2 = new THREE.Vector3().subVectors(pV, p);
+            const n = new THREE.Vector3().crossVectors(t2, t1).normalize();
+            p.addScaledVector(n, outOffset);
+
+            positions.push(p.x, p.y, p.z);
+            uvs.push(flipU ? 1 - tu : tu, tv);
+          }
+        }
+
+        const row = segU + 1;
+        for (let iv = 0; iv < segV; iv++) {
+          for (let iu = 0; iu < segU; iu++) {
+            const i00 = iv * row + iu;
+            const i10 = i00 + 1;
+            const i01 = i00 + row;
+            const i11 = i01 + 1;
+            indices.push(i00, i01, i10);
+            indices.push(i10, i01, i11);
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        geo.setIndex(indices);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      function createApparelPrintPatch(isBack, opts) {
+        if (isBack) {
+          return createApparelSurfacePatchGeo(Math.PI * 1.24, Math.PI * 1.76, 0.22, 0.77, opts, 0.0055, true);
+        }
+        return createApparelSurfacePatchGeo(Math.PI * 0.24, Math.PI * 0.76, 0.22, 0.77, opts, 0.0055, true);
+      }
+
+      // Lengan 3D ergonomis terbuka di ujungnya dengan kerutan ketiak, lining dalam & cuff terpisah
+      function createApparelSleeveGroup(side, opts, sleeveMat, cuffMat) {
+        const H = opts.height || 2.18;
+        const grp = new THREE.Group();
+
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(side * 0.65, H * 0.765, 0.01),
+          new THREE.Vector3(side * 0.86, H * 0.71, 0.02),
+          new THREE.Vector3(side * 1.05, H * 0.60, 0.035),
+          new THREE.Vector3(side * 1.20, H * 0.49, 0.05)
+        ]);
+
+        const segU = 20;
+        const segA = 36;
+
+        function buildSleeveTube(uStart, uEnd, radScale, offsetR, invert) {
+          const positions = [];
+          const uvs = [];
+          const indices = [];
+
+          for (let iu = 0; iu <= segU; iu++) {
+            const uFrac = iu / segU;
+            const u = uStart + uFrac * (uEnd - uStart);
+            const center = curve.getPoint(u);
+            const tangent = curve.getTangent(u).normalize();
+
+            // Basis ortogonal stabil (upVec hampir ke +Y, fwdVec ke +Z)
+            const worldZ = new THREE.Vector3(0, 0, 1);
+            const upVec = new THREE.Vector3().crossVectors(worldZ, tangent).normalize();
+            if (side < 0) upVec.negate(); // Pastikan upVec selalu mengarah ke +Y atas lengan
+            const fwdVec = new THREE.Vector3().crossVectors(tangent, upVec).normalize();
+
+            const ry = (0.305 * (1 - u) + 0.195 * u) * radScale + offsetR;
+            const rz = (0.225 * (1 - u) + 0.185 * u) * radScale + offsetR;
+
+            for (let ia = 0; ia <= segA; ia++) {
+              const a = (ia / segA) * Math.PI * 2;
+              const ca = Math.cos(a);
+              const sa = Math.sin(a);
+              // Lipatan halus di bagian bawah ketiak
+              const underWeight = Math.max(0, -ca) * (1 - u * 0.7);
+              const crease = Math.sin(u * 14 + sa * 3) * 0.011 * underWeight;
+
+              const p = center.clone()
+                .addScaledVector(upVec, (ry + crease) * ca)
+                .addScaledVector(fwdVec, (rz + crease * 0.6) * sa);
+
+              positions.push(p.x, p.y, p.z);
+              uvs.push(ia / segA, uFrac);
+            }
+          }
+
+          const row = segA + 1;
+          for (let iu = 0; iu < segU; iu++) {
+            for (let ia = 0; ia < segA; ia++) {
+              const i00 = iu * row + ia;
+              const i10 = i00 + 1;
+              const i01 = i00 + row;
+              const i11 = i01 + 1;
+              if (invert) {
+                indices.push(i00, i10, i01);
+                indices.push(i10, i11, i01);
+              } else {
+                indices.push(i00, i01, i10);
+                indices.push(i10, i01, i11);
+              }
+            }
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+          geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        // Kulit luar lengan utama
+        const outerSleeve = new THREE.Mesh(buildSleeveTube(0.0, 0.90, 1.0, 0, false), sleeveMat);
+        outerSleeve.castShadow = true;
+        outerSleeve.receiveShadow = true;
+        grp.add(outerSleeve);
+
+        // Keliman ujung lengan (Cuff) dengan ketebalan kain + aksen untuk jersey
+        const cuffMesh = new THREE.Mesh(buildSleeveTube(0.88, 1.0, 1.0, 0.008, false), cuffMat);
+        cuffMesh.castShadow = true;
+        cuffMesh.receiveShadow = true;
+        grp.add(cuffMesh);
+
+        // Rongga dalam lengan (BackSide gelap) agar lubang lengan terlihat berongga 3D
+        const innerSleeve = new THREE.Mesh(buildSleeveTube(0.25, 1.0, 0.96, -0.004, false), innerLiningMaterial);
+        grp.add(innerSleeve);
+
+        return grp;
+      }
+
+      // Kerah rib menyatu mengikuti lekuk leher + tag label dalam + hem bawah
+      function addCollarHemAndTag(g, opts, collarMat) {
+        const H = opts.height || 2.18;
+        const neckPts = [];
+        const steps = 80;
+        for (let i = 0; i < steps; i++) {
+          const theta = (i / steps) * Math.PI * 2;
+          neckPts.push(sampleApparelTorso(theta, 1.0, opts));
+        }
+        const neckCurve = new THREE.CatmullRomCurve3(neckPts, true, 'centripetal', 0.25);
+        const collarGeo = new THREE.TubeGeometry(neckCurve, 96, 0.032, 14, true);
+        const collar = new THREE.Mesh(collarGeo, collarMat);
+        collar.castShadow = true;
+        collar.receiveShadow = true;
+        g.add(collar);
+
+        // Jika V-Neck, tambah jahitan segitiga ujung V agar tajam & rapi
+        if (opts.isVNeck) {
+          const vTip = sampleApparelTorso(Math.PI / 2, 1.0, opts);
+          const vPlacket = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.085, 0.052), collarMat);
+          vPlacket.position.set(0, vTip.y - 0.015, vTip.z + 0.006);
+          vPlacket.rotation.x = 0.25;
+          vPlacket.rotation.z = Math.PI / 4;
+          vPlacket.castShadow = true;
+          g.add(vPlacket);
+        }
+
+        // Keliman lipatan jahitan bagian bawah baju (Bottom Hem)
+        const hemPts = [];
+        for (let i = 0; i < 72; i++) {
+          const theta = (i / 72) * Math.PI * 2;
+          hemPts.push(sampleApparelTorso(theta, 0.008, opts));
+        }
+        const hemCurve = new THREE.CatmullRomCurve3(hemPts, true);
+        const hemRing = new THREE.Mesh(new THREE.TubeGeometry(hemCurve, 72, 0.014, 10, true), baseMaterial);
+        hemRing.castShadow = true;
+        g.add(hemRing);
+
+        // Tag label tenun di kerah dalam belakang
+        const backNeckPos = sampleApparelTorso(Math.PI * 1.5, 0.93, opts);
+        const neckTag = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.08), neckTagMaterial);
+        neckTag.position.set(0, backNeckPos.y, backNeckPos.z + 0.018);
+        neckTag.rotation.x = -0.18;
+        g.add(neckTag);
+      }
+
+      // ------------------------------------------
+      // 6. BUILDER 10 MODEL PROSEDURAL LENGKAP
+      // ------------------------------------------
+
+      // MODEL 1: BOKS MAILER / FLIP-TOP DIELINE INTERAKTIF (Buka Lebar 0% ↔ Tutup Rapat 100%)
+      function buildPackagingBox() {
+        const g = new THREE.Group();
+        const W = 2.0;   // Lebar (X)
+        const D = 1.6;   // Kedalaman (Z)
+        const H = 0.68;  // Tinggi dinding (Y saat tertutup)
+        const T = 0.026; // Ketebalan karton
+        const eps = 0.0025;
+
+        // Angkat sedikit agar tidak menembus bayangan lantai
+        g.position.y = T / 2 + 0.004;
+
+        // 1. PANEL DASAR (BOTTOM / INNER BASE)
+        const bottomMesh = new THREE.Mesh(new THREE.BoxGeometry(W, T, D), baseMaterial);
+        bottomMesh.castShadow = true;
+        bottomMesh.receiveShadow = true;
+        g.add(bottomMesh);
+
+        // Sisi Luar Bawah
+        const bottomOuterGeo = new THREE.PlaneGeometry(W - 0.02, D - 0.02);
+        bottomOuterGeo.rotateX(Math.PI / 2);
+        const bottomOuterPrint = new THREE.Mesh(bottomOuterGeo, printMaterials.boxBottom);
+        bottomOuterPrint.position.set(0, -T / 2 - eps, 0);
+        g.add(bottomOuterPrint);
+
+        // Sisi Dalam Dasar
+        const innerBaseGeo = new THREE.PlaneGeometry(W - 0.04, D - 0.04);
+        innerBaseGeo.rotateX(-Math.PI / 2);
+        const innerBasePrint = new THREE.Mesh(innerBaseGeo, printMaterials.boxInnerBase);
+        innerBasePrint.position.set(0, T / 2 + eps, 0);
+        innerBasePrint.receiveShadow = true;
+        g.add(innerBasePrint);
+
+        // 2. DINDING DEPAN (FRONT WALL) - engsel di Z = +D/2
+        const frontPivot = new THREE.Group();
+        frontPivot.position.set(0, 0, D / 2);
+
+        const frontMesh = new THREE.Mesh(new THREE.BoxGeometry(W, T, H), baseMaterial);
+        frontMesh.position.set(0, 0, H / 2);
+        frontMesh.castShadow = true;
+        frontMesh.receiveShadow = true;
+        frontPivot.add(frontMesh);
+
+        const frontOuterGeo = new THREE.PlaneGeometry(W - 0.02, H - 0.02);
+        frontOuterGeo.rotateX(Math.PI / 2);
+        const frontOuterPrint = new THREE.Mesh(frontOuterGeo, printMaterials.boxFront);
+        frontOuterPrint.position.set(0, -T / 2 - eps, H / 2);
+        frontOuterPrint.receiveShadow = true;
+        frontPivot.add(frontOuterPrint);
+
+        // Flap kunci kecil di bibir atas dinding depan (khas mailer box)
+        const frontLipShape = new THREE.Shape();
+        const flW = W - 0.08;
+        const flL = 0.22;
+        frontLipShape.moveTo(-flW / 2, 0);
+        frontLipShape.lineTo(-flW / 2 + 0.06, flL);
+        frontLipShape.lineTo(flW / 2 - 0.06, flL);
+        frontLipShape.lineTo(flW / 2, 0);
+        frontLipShape.closePath();
+        // Catatan: createFlatDiecutFlapGeo membalik +Y shape -> -Z; untuk +Z gunakan rotasi Y = PI
+        const frontLipPivot = new THREE.Group();
+        frontLipPivot.position.set(0, 0, H);
+        const frontLipGeo = createFlatDiecutFlapGeo(frontLipShape, T * 0.9);
+        frontLipGeo.rotateY(Math.PI);
+        const frontLipMesh = new THREE.Mesh(frontLipGeo, baseMaterial);
+        frontLipMesh.castShadow = true;
+        frontLipPivot.add(frontLipMesh);
+        frontPivot.add(frontLipPivot);
+
+        g.add(frontPivot);
+
+        // 3. DINDING KIRI (LEFT WALL) + 2 DUST FLAPS - engsel di X = -W/2
+        const leftPivot = new THREE.Group();
+        leftPivot.position.set(-W / 2, 0, 0);
+
+        const leftMesh = new THREE.Mesh(new THREE.BoxGeometry(H, T, D), baseMaterial);
+        leftMesh.position.set(-H / 2, 0, 0);
+        leftMesh.castShadow = true;
+        leftMesh.receiveShadow = true;
+        leftPivot.add(leftMesh);
+
+        const leftOuterGeo = new THREE.PlaneGeometry(D - 0.02, H - 0.02);
+        leftOuterGeo.rotateX(Math.PI / 2);
+        leftOuterGeo.rotateY(-Math.PI / 2);
+        const leftOuterPrint = new THREE.Mesh(leftOuterGeo, printMaterials.boxLeft);
+        leftOuterPrint.position.set(-H / 2, -T / 2 - eps, 0);
+        leftOuterPrint.receiveShadow = true;
+        leftPivot.add(leftOuterPrint);
+
+        // Dust flap kiri (depan & belakang) bentuk trapesium die-cut
+        function makeDustFlapMesh(wSpan, len) {
+          const s = new THREE.Shape();
+          s.moveTo(-wSpan / 2, 0);
+          s.lineTo(-wSpan / 2 + 0.12, len);
+          s.lineTo(wSpan / 2 - 0.12, len);
+          s.lineTo(wSpan / 2, 0);
+          s.closePath();
+          const m = new THREE.Mesh(createFlatDiecutFlapGeo(s, T * 0.9), baseMaterial);
+          m.castShadow = true;
+          return m;
+        }
+
+        const leftDustBack = new THREE.Group();
+        leftDustBack.position.set(-H / 2, 0, -D / 2);
+        leftDustBack.add(makeDustFlapMesh(H - 0.06, 0.44));
+        leftPivot.add(leftDustBack);
+
+        const leftDustFront = new THREE.Group();
+        leftDustFront.position.set(-H / 2, 0, D / 2);
+        const ldfMesh = makeDustFlapMesh(H - 0.06, 0.44);
+        ldfMesh.rotation.y = Math.PI;
+        leftDustFront.add(ldfMesh);
+        leftPivot.add(leftDustFront);
+
+        g.add(leftPivot);
+
+        // 4. DINDING KANAN (RIGHT WALL) + 2 DUST FLAPS - engsel di X = +W/2
+        const rightPivot = new THREE.Group();
+        rightPivot.position.set(W / 2, 0, 0);
+
+        const rightMesh = new THREE.Mesh(new THREE.BoxGeometry(H, T, D), baseMaterial);
+        rightMesh.position.set(H / 2, 0, 0);
+        rightMesh.castShadow = true;
+        rightMesh.receiveShadow = true;
+        rightPivot.add(rightMesh);
+
+        const rightOuterGeo = new THREE.PlaneGeometry(D - 0.02, H - 0.02);
+        rightOuterGeo.rotateX(Math.PI / 2);
+        rightOuterGeo.rotateY(Math.PI / 2);
+        const rightOuterPrint = new THREE.Mesh(rightOuterGeo, printMaterials.boxRight);
+        rightOuterPrint.position.set(H / 2, -T / 2 - eps, 0);
+        rightOuterPrint.receiveShadow = true;
+        rightPivot.add(rightOuterPrint);
+
+        const rightDustBack = new THREE.Group();
+        rightDustBack.position.set(H / 2, 0, -D / 2);
+        rightDustBack.add(makeDustFlapMesh(H - 0.06, 0.44));
+        rightPivot.add(rightDustBack);
+
+        const rightDustFront = new THREE.Group();
+        rightDustFront.position.set(H / 2, 0, D / 2);
+        const rdfMesh = makeDustFlapMesh(H - 0.06, 0.44);
+        rdfMesh.rotation.y = Math.PI;
+        rightDustFront.add(rdfMesh);
+        rightPivot.add(rightDustFront);
+
+        g.add(rightPivot);
+
+        // 5. DINDING BELAKANG (BACK WALL) - engsel di Z = -D/2
+        const backPivot = new THREE.Group();
+        backPivot.position.set(0, 0, -D / 2);
+
+        const backMesh = new THREE.Mesh(new THREE.BoxGeometry(W, T, H), baseMaterial);
+        backMesh.position.set(0, 0, -H / 2);
+        backMesh.castShadow = true;
+        backMesh.receiveShadow = true;
+        backPivot.add(backMesh);
+
+        const backOuterGeo = new THREE.PlaneGeometry(W - 0.02, H - 0.02);
+        backOuterGeo.rotateZ(Math.PI);
+        backOuterGeo.rotateX(Math.PI / 2);
+        const backOuterPrint = new THREE.Mesh(backOuterGeo, printMaterials.boxBack);
+        backOuterPrint.position.set(0, -T / 2 - eps, -H / 2);
+        backOuterPrint.receiveShadow = true;
+        backPivot.add(backOuterPrint);
+
+        // 6. TUTUP ATAS (TOP LID) - engsel di ujung atas dinding belakang (Z = -H)
+        const topLidPivot = new THREE.Group();
+        topLidPivot.position.set(0, 0, -H);
+
+        const topLidMesh = new THREE.Mesh(new THREE.BoxGeometry(W, T, D), baseMaterial);
+        topLidMesh.position.set(0, 0, -D / 2);
+        topLidMesh.castShadow = true;
+        topLidMesh.receiveShadow = true;
+        topLidPivot.add(topLidMesh);
+
+        // Sisi Luar Tutup Atas
+        const topOuterGeo = new THREE.PlaneGeometry(W - 0.02, D - 0.02);
+        topOuterGeo.rotateX(Math.PI / 2);
+        const topOuterPrint = new THREE.Mesh(topOuterGeo, printMaterials.boxTop);
+        topOuterPrint.position.set(0, -T / 2 - eps, -D / 2);
+        topOuterPrint.receiveShadow = true;
+        topLidPivot.add(topOuterPrint);
+
+        // Sisi Dalam Tutup Atas
+        const innerLidGeo = new THREE.PlaneGeometry(W - 0.04, D - 0.04);
+        innerLidGeo.rotateX(-Math.PI / 2);
+        const innerLidPrint = new THREE.Mesh(innerLidGeo, printMaterials.boxInnerLid);
+        innerLidPrint.position.set(0, T / 2 + eps, -D / 2);
+        innerLidPrint.receiveShadow = true;
+        topLidPivot.add(innerLidPrint);
+
+        // Lid Side Ears (Kuping lipatan kiri & kanan pada tutup atas, ujung membulat seperti die-cut)
+        function createLidEarGeo(earSpanZ, earW) {
+          const s = new THREE.Shape();
+          const r = 0.14;
+          s.moveTo(-earSpanZ / 2, 0);
+          s.lineTo(-earSpanZ / 2 + 0.06, earW - r);
+          s.quadraticCurveTo(-earSpanZ / 2 + 0.08, earW, -earSpanZ / 2 + 0.22, earW);
+          s.lineTo(earSpanZ / 2 - 0.22, earW);
+          s.quadraticCurveTo(earSpanZ / 2 - 0.08, earW, earSpanZ / 2 - 0.06, earW - r);
+          s.lineTo(earSpanZ / 2, 0);
+          s.closePath();
+          return createFlatDiecutFlapGeo(s, T * 0.92);
+        }
+
+        const earSpan = D - 0.10;
+        const earWidth = H * 0.72;
+
+        const lidEarLeftPivot = new THREE.Group();
+        lidEarLeftPivot.position.set(-W / 2, 0, -D / 2);
+        const earLeftMesh = new THREE.Mesh(createLidEarGeo(earSpan, earWidth), baseMaterial);
+        earLeftMesh.rotation.y = Math.PI / 2;
+        earLeftMesh.castShadow = true;
+        lidEarLeftPivot.add(earLeftMesh);
+        topLidPivot.add(lidEarLeftPivot);
+
+        const lidEarRightPivot = new THREE.Group();
+        lidEarRightPivot.position.set(W / 2, 0, -D / 2);
+        const earRightMesh = new THREE.Mesh(createLidEarGeo(earSpan, earWidth), baseMaterial);
+        earRightMesh.rotation.y = -Math.PI / 2;
+        earRightMesh.castShadow = true;
+        lidEarRightPivot.add(earRightMesh);
+        topLidPivot.add(lidEarRightPivot);
+
+        // Front Tuck Flap (Lidah pengunci depan tutup atas dengan sudut membulat)
+        const tuckFlapPivot = new THREE.Group();
+        tuckFlapPivot.position.set(0, 0, -D);
+
+        const tuckW = W - T * 2.4;
+        const tuckL = H * 0.72;
+        const tr = 0.15;
+        const tuckShape = new THREE.Shape();
+        tuckShape.moveTo(-tuckW / 2, 0);
+        tuckShape.lineTo(-tuckW / 2 + 0.04, tuckL - tr);
+        tuckShape.quadraticCurveTo(-tuckW / 2 + 0.06, tuckL, -tuckW / 2 + 0.22, tuckL);
+        tuckShape.lineTo(tuckW / 2 - 0.22, tuckL);
+        tuckShape.quadraticCurveTo(tuckW / 2 - 0.06, tuckL, tuckW / 2 - 0.04, tuckL - tr);
+        tuckShape.lineTo(tuckW / 2, 0);
+        tuckShape.closePath();
+
+        const tuckMesh = new THREE.Mesh(createFlatDiecutFlapGeo(tuckShape, T * 0.92), baseMaterial);
+        tuckMesh.castShadow = true;
+        tuckFlapPivot.add(tuckMesh);
+        topLidPivot.add(tuckFlapPivot);
+
+        backPivot.add(topLidPivot);
+        g.add(backPivot);
+
+        boxRig = {
+          root: g,
+          frontPivot,
+          frontLipPivot,
+          leftPivot,
+          leftDustBack,
+          leftDustFront,
+          rightPivot,
+          rightDustBack,
+          rightDustFront,
+          backPivot,
+          topLidPivot,
+          lidEarLeftPivot,
+          lidEarRightPivot,
+          tuckFlapPivot
+        };
+
+        productGroup.add(g);
+        applyArticulation(state.articulationValue);
+      }
+
+      // MODEL 2: KAOS / T-SHIRT (Anatomis berongga dengan kerah rib & lengan ergonomis)
+      function buildTShirt() {
+        const g = new THREE.Group();
+        g.position.y = 0.08;
+        const opts = { height: 2.18, chestW: 0.85, waistW: 0.78, depthRatio: 0.54, isVNeck: false };
+
+        const torso = new THREE.Mesh(createApparelTorsoGeo(opts, 0), baseMaterial);
+        torso.castShadow = true;
+        torso.receiveShadow = true;
+        g.add(torso);
+
+        // Lapisan rongga dalam gelap agar leher & hem terlihat berongga 3D
+        const innerTorso = new THREE.Mesh(createApparelTorsoGeo(opts, -0.014), innerLiningMaterial);
+        g.add(innerTorso);
+
+        addCollarHemAndTag(g, opts, baseMaterial);
+        g.add(createApparelSleeveGroup(-1, opts, baseMaterial, baseMaterial));
+        g.add(createApparelSleeveGroup(1, opts, baseMaterial, baseMaterial));
+
+        const frontPatch = new THREE.Mesh(createApparelPrintPatch(false, opts), printMaterials.front);
+        frontPatch.receiveShadow = true;
+
+        const backPatch = new THREE.Mesh(createApparelPrintPatch(true, opts), printMaterials.back);
+        backPatch.receiveShadow = true;
+
+        g.add(frontPatch, backPatch);
+        productGroup.add(g);
+      }
+
+      // MODEL 3: JERSEY OLAHRAGA (Athletic Cut V-Neck + Panel Samping Mengikuti Kontur + Cuff Aksen)
+      function buildJersey() {
+        const g = new THREE.Group();
+        g.position.y = 0.08;
+        const opts = { height: 2.22, chestW: 0.86, waistW: 0.72, depthRatio: 0.53, isVNeck: true };
+
+        const torso = new THREE.Mesh(createApparelTorsoGeo(opts, 0), baseMaterial);
+        torso.castShadow = true;
+        torso.receiveShadow = true;
+        g.add(torso);
+
+        const innerTorso = new THREE.Mesh(createApparelTorsoGeo(opts, -0.014), innerLiningMaterial);
+        g.add(innerTorso);
+
+        // Kerah V-Neck menyatu + tag dalam
+        addCollarHemAndTag(g, opts, accentMaterial);
+
+        // Panel samping kontras melengkung mengikuti kontur pinggang torso
+        const rightSidePanel = new THREE.Mesh(
+          createApparelSurfacePatchGeo(-0.20, 0.20, 0.03, 0.66, opts, 0.0045, false),
+          accentMaterial
+        );
+        rightSidePanel.castShadow = true;
+        rightSidePanel.receiveShadow = true;
+
+        const leftSidePanel = new THREE.Mesh(
+          createApparelSurfacePatchGeo(Math.PI - 0.20, Math.PI + 0.20, 0.03, 0.66, opts, 0.0045, false),
+          accentMaterial
+        );
+        leftSidePanel.castShadow = true;
+        leftSidePanel.receiveShadow = true;
+
+        // Strip bahu raglan mengikuti lekukan bahu
+        const rightShoulderStrip = new THREE.Mesh(
+          createApparelSurfacePatchGeo(-0.08, 0.08, 0.83, 0.99, opts, 0.005, false),
+          accentMaterial
+        );
+        const leftShoulderStrip = new THREE.Mesh(
+          createApparelSurfacePatchGeo(Math.PI - 0.08, Math.PI + 0.08, 0.83, 0.99, opts, 0.005, false),
+          accentMaterial
+        );
+
+        g.add(rightSidePanel, leftSidePanel, rightShoulderStrip, leftShoulderStrip);
+
+        // Lengan ergonomis terbuka dengan cuff ujung berwarna aksen
+        g.add(createApparelSleeveGroup(-1, opts, baseMaterial, accentMaterial));
+        g.add(createApparelSleeveGroup(1, opts, baseMaterial, accentMaterial));
+
+        const frontPatch = new THREE.Mesh(createApparelPrintPatch(false, opts), printMaterials.front);
+        frontPatch.receiveShadow = true;
+
+        const backPatch = new THREE.Mesh(createApparelPrintPatch(true, opts), printMaterials.back);
+        backPatch.receiveShadow = true;
+
+        g.add(frontPatch, backPatch);
+        productGroup.add(g);
+      }
+
+      // MODEL 4: TOTE BAG KANVAS
+      function buildToteBag() {
+        const g = new THREE.Group();
+        const bagW = 1.75;
+        const bagH = 2.05;
+        const bagD = 0.44;
+
+        const geo = new THREE.BoxGeometry(bagW, bagH, bagD, 28, 32, 10);
+        const pos = geo.attributes.position;
+
+        for (let i = 0; i < pos.count; i++) {
+          let x = pos.getX(i);
+          let y = pos.getY(i);
+          let z = pos.getZ(i);
+
+          const v = (y + bagH / 2) / bagH;
+          z *= 1.0 - v * 0.58;
+
+          if (Math.abs(x) > bagW * 0.46) {
+            const fold = Math.cos((z / (bagD * 0.5)) * Math.PI * 0.5) * 0.045;
+            x -= Math.sign(x) * fold * (1 - v * 0.4);
+          }
+
+          x *= (0.94 + v * 0.08);
+          pos.setXYZ(i, x, y, z);
+        }
+        geo.computeVertexNormals();
+
+        const bagBody = new THREE.Mesh(geo, baseMaterial);
+        bagBody.position.y = bagH / 2;
+        bagBody.castShadow = true;
+        bagBody.receiveShadow = true;
+        g.add(bagBody);
+
+        const hemMesh = new THREE.Mesh(new THREE.BoxGeometry(bagW * 1.025, 0.12, bagD * 0.46), baseMaterial);
+        hemMesh.position.y = bagH - 0.06;
+        hemMesh.castShadow = true;
+        g.add(hemMesh);
+
+        function createStrap(zOffset) {
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-0.42, bagH - 0.05, zOffset),
+            new THREE.Vector3(-0.44, bagH + 0.58, zOffset * 1.15),
+            new THREE.Vector3(-0.22, bagH + 0.96, zOffset * 1.2),
+            new THREE.Vector3(0.22, bagH + 0.96, zOffset * 1.2),
+            new THREE.Vector3(0.44, bagH + 0.58, zOffset * 1.15),
+            new THREE.Vector3(0.42, bagH - 0.05, zOffset)
+          ]);
+          const strapGeo = new THREE.TubeGeometry(curve, 48, 0.036, 12, false);
+          strapGeo.scale(1.0, 1.0, 0.45);
+          const strap = new THREE.Mesh(strapGeo, accentMaterial);
+          strap.castShadow = true;
+          return strap;
+        }
+
+        g.add(createStrap(0.095), createStrap(-0.095));
+
+        const printW = 1.28;
+        const printH = 1.38;
+
+        const frontPrint = new THREE.Mesh(new THREE.PlaneGeometry(printW, printH), printMaterials.front);
+        frontPrint.position.set(0, bagH * 0.48, bagD * 0.36 + 0.008);
+        frontPrint.rotation.x = -0.062;
+        frontPrint.receiveShadow = true;
+
+        const backPrint = new THREE.Mesh(new THREE.PlaneGeometry(printW, printH), printMaterials.back);
+        backPrint.position.set(0, bagH * 0.48, -bagD * 0.36 - 0.008);
+        backPrint.rotation.y = Math.PI;
+        backPrint.rotation.x = -0.062;
+        backPrint.receiveShadow = true;
+
+        g.add(frontPrint, backPrint);
+        productGroup.add(g);
+      }
+
+      // MODEL 5: BUKU / KATALOG INTERAKTIF
+      function buildInteractiveBook() {
+        const g = new THREE.Group();
+        const bookW = 1.55;
+        const bookH = 2.15;
+        const coverThick = 0.045;
+        const spineW = 0.24;
+
+        g.position.set(0, 0.05, 0);
+        g.rotation.x = -0.22;
+
+        const backCoverPivot = new THREE.Group();
+        backCoverPivot.position.set(-bookW / 2, bookH / 2, -spineW / 2);
+
+        const backBoard = new THREE.Mesh(createRoundedBoxGeo(bookW, bookH, coverThick, 0.012), baseMaterial);
+        backBoard.position.set(bookW / 2, 0, 0);
+        backBoard.castShadow = true;
+        backBoard.receiveShadow = true;
+        backCoverPivot.add(backBoard);
+
+        const backCoverPrint = new THREE.Mesh(new THREE.PlaneGeometry(bookW - 0.06, bookH - 0.06), printMaterials.backCover);
+        backCoverPrint.position.set(bookW / 2, 0, -coverThick / 2 - 0.003);
+        backCoverPrint.rotation.y = Math.PI;
+        backCoverPivot.add(backCoverPrint);
+
+        const rightPageMesh = new THREE.Mesh(new THREE.PlaneGeometry(bookW - 0.12, bookH - 0.12), printMaterials.innerRight);
+        rightPageMesh.position.set(bookW / 2 - 0.02, 0, coverThick / 2 + 0.012);
+        rightPageMesh.receiveShadow = true;
+        backCoverPivot.add(rightPageMesh);
+
+        g.add(backCoverPivot);
+
+        const spineMesh = new THREE.Mesh(createRoundedBoxGeo(coverThick, bookH, spineW + coverThick, 0.012), accentMaterial);
+        spineMesh.position.set(-bookW / 2 - coverThick * 0.4, bookH / 2, 0);
+        spineMesh.castShadow = true;
+        g.add(spineMesh);
+
+        const paperMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.88 });
+        const paperBlock = new THREE.Mesh(new THREE.BoxGeometry(bookW - 0.08, bookH - 0.08, spineW * 0.72), paperMat);
+        paperBlock.position.set(-0.02, bookH / 2, -0.02);
+        paperBlock.castShadow = true;
+        paperBlock.receiveShadow = true;
+        g.add(paperBlock);
+
+        const innerSheets = [];
+        for (let idx = 0; idx < 3; idx++) {
+          const sheetPivot = new THREE.Group();
+          sheetPivot.position.set(-bookW / 2 + 0.02, bookH / 2, spineW * 0.22 - idx * 0.025);
+
+          const sheetGeo = new THREE.PlaneGeometry(bookW - 0.11, bookH - 0.11, 16, 1);
+          const sPos = sheetGeo.attributes.position;
+          for (let j = 0; j < sPos.count; j++) {
+            const px = sPos.getX(j) + (bookW - 0.11) / 2;
+            const norm = px / (bookW - 0.11);
+            sPos.setZ(j, Math.sin(norm * Math.PI) * 0.025);
+          }
+          sheetGeo.computeVertexNormals();
+
+          const sheetMesh = new THREE.Mesh(sheetGeo, paperMat);
+          sheetMesh.position.set((bookW - 0.11) / 2, 0, 0);
+          sheetMesh.castShadow = true;
+          sheetMesh.receiveShadow = true;
+          sheetPivot.add(sheetMesh);
+
+          g.add(sheetPivot);
+          innerSheets.push(sheetPivot);
+        }
+
+        const frontCoverPivot = new THREE.Group();
+        frontCoverPivot.position.set(-bookW / 2, bookH / 2, spineW / 2);
+
+        const frontBoard = new THREE.Mesh(createRoundedBoxGeo(bookW, bookH, coverThick, 0.012), baseMaterial);
+        frontBoard.position.set(bookW / 2, 0, 0);
+        frontBoard.castShadow = true;
+        frontBoard.receiveShadow = true;
+        frontCoverPivot.add(frontBoard);
+
+        const frontCoverPrint = new THREE.Mesh(new THREE.PlaneGeometry(bookW - 0.06, bookH - 0.06), printMaterials.frontCover);
+        frontCoverPrint.position.set(bookW / 2, 0, coverThick / 2 + 0.003);
+        frontCoverPivot.add(frontCoverPrint);
+
+        const leftPageMesh = new THREE.Mesh(new THREE.PlaneGeometry(bookW - 0.12, bookH - 0.12), printMaterials.innerLeft);
+        leftPageMesh.position.set(bookW / 2 - 0.02, 0, -coverThick / 2 - 0.004);
+        leftPageMesh.rotation.y = Math.PI;
+        leftPageMesh.receiveShadow = true;
+        frontCoverPivot.add(leftPageMesh);
+
+        g.add(frontCoverPivot);
+
+        bookRig = { root: g, frontCoverPivot, innerSheets, paperBlock };
+        productGroup.add(g);
+        applyArticulation(state.articulationValue);
+      }
+
+      // MODEL 6: MUG KERAMIK
+      function buildCeramicMug() {
+        const g = new THREE.Group();
+        const points = [
+          new THREE.Vector2(0.0, 0.0),
+          new THREE.Vector2(0.82, 0.0),
+          new THREE.Vector2(0.88, 0.06),
+          new THREE.Vector2(0.88, 1.85),
+          new THREE.Vector2(0.84, 1.92),
+          new THREE.Vector2(0.79, 1.85),
+          new THREE.Vector2(0.77, 0.18),
+          new THREE.Vector2(0.0, 0.16)
+        ];
+
+        const bodyGeo = new THREE.LatheGeometry(points, 64);
+        bodyGeo.computeVertexNormals();
+        const body = new THREE.Mesh(bodyGeo, baseMaterial);
+        body.castShadow = true;
+        body.receiveShadow = true;
+        g.add(body);
+
+        const printGeo = new THREE.CylinderGeometry(0.883, 0.883, 1.62, 64, 1, true, Math.PI * 0.62, Math.PI * 1.76);
+        const printMesh = new THREE.Mesh(printGeo, printMaterials.front);
+        printMesh.position.y = 0.96;
+        printMesh.receiveShadow = true;
+        g.add(printMesh);
+
+        const handleCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0.84, 1.56, 0),
+          new THREE.Vector3(1.26, 1.58, 0),
+          new THREE.Vector3(1.38, 1.00, 0),
+          new THREE.Vector3(1.24, 0.44, 0),
+          new THREE.Vector3(0.84, 0.46, 0)
+        ]);
+        const handle = new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 40, 0.095, 20, false), baseMaterial);
+        handle.castShadow = true;
+        handle.receiveShadow = true;
+        g.add(handle);
+
+        g.rotation.y = -Math.PI * 0.5;
+        productGroup.add(g);
+      }
+
+      // MODEL 7: TUMBLER STAINLESS / MATTE
+      function buildTumbler() {
+        const g = new THREE.Group();
+        const points = [
+          new THREE.Vector2(0.0, 0.0),
+          new THREE.Vector2(0.56, 0.0),
+          new THREE.Vector2(0.60, 0.06),
+          new THREE.Vector2(0.60, 2.05),
+          new THREE.Vector2(0.54, 2.28),
+          new THREE.Vector2(0.44, 2.38),
+          new THREE.Vector2(0.0, 2.38)
+        ];
+        const bodyGeo = new THREE.LatheGeometry(points, 64);
+        bodyGeo.computeVertexNormals();
+        const body = new THREE.Mesh(bodyGeo, baseMaterial);
+        body.castShadow = true;
+        body.receiveShadow = true;
+        g.add(body);
+
+        const label = new THREE.Mesh(new THREE.CylinderGeometry(0.603, 0.603, 1.78, 64, 1, true), printMaterials.front);
+        label.position.y = 1.05;
+        label.rotation.y = Math.PI;
+        label.receiveShadow = true;
+        g.add(label);
+
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.025, 16, 48), accentMaterial);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 2.38;
+        g.add(ring);
+
+        const lidMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.25, metalness: 0.85 });
+        const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.30, 48), lidMat);
+        lid.position.y = 2.53;
+        lid.castShadow = true;
+        g.add(lid);
+
+        productGroup.add(g);
+      }
+
+      // MODEL 8: BINGKAI POSTER
+      function buildFramedPoster() {
+        const g = new THREE.Group();
+        const frameW = 1.95;
+        const frameH = 2.55;
+        const frameD = 0.15;
+        const border = 0.11;
+
+        const topBar = new THREE.Mesh(new THREE.BoxGeometry(frameW, border, frameD), baseMaterial);
+        topBar.position.set(0, frameH - border / 2, 0);
+
+        const botBar = new THREE.Mesh(new THREE.BoxGeometry(frameW, border, frameD), baseMaterial);
+        botBar.position.set(0, border / 2, 0);
+
+        const leftBar = new THREE.Mesh(new THREE.BoxGeometry(border, frameH - border * 2, frameD), baseMaterial);
+        leftBar.position.set(-frameW / 2 + border / 2, frameH / 2, 0);
+
+        const rightBar = new THREE.Mesh(new THREE.BoxGeometry(border, frameH - border * 2, frameD), baseMaterial);
+        rightBar.position.set(frameW / 2 - border / 2, frameH / 2, 0);
+
+        [topBar, botBar, leftBar, rightBar].forEach((b) => {
+          b.castShadow = true;
+          b.receiveShadow = true;
+          g.add(b);
+        });
+
+        const matte = new THREE.Mesh(
+          new THREE.BoxGeometry(frameW - border * 1.8, frameH - border * 1.8, 0.04),
+          new THREE.MeshStandardMaterial({ color: 0xf4f4f5, roughness: 0.85 })
+        );
+        matte.position.set(0, frameH / 2, -0.02);
+        matte.receiveShadow = true;
+        g.add(matte);
+
+        const artW = frameW - border * 2 - 0.24;
+        const artH = frameH - border * 2 - 0.24;
+        const art = new THREE.Mesh(new THREE.PlaneGeometry(artW, artH), printMaterials.front);
+        art.position.set(0, frameH / 2, 0.005);
+        art.receiveShadow = true;
+        g.add(art);
+
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.14,
+          roughness: 0.06,
+          metalness: 0.1,
+          reflectivity: 0.9
+        });
+        const glass = new THREE.Mesh(new THREE.PlaneGeometry(artW + 0.22, artH + 0.22), glassMat);
+        glass.position.set(0, frameH / 2, 0.022);
+        g.add(glass);
+
+        g.rotation.x = -0.07;
+        g.position.z = 0.08;
+        productGroup.add(g);
+      }
+
+      // MODEL 9: SMARTPHONE / UI DISPLAY
+      function buildSmartphone() {
+        const g = new THREE.Group();
+        const phoneW = 1.15;
+        const phoneH = 2.34;
+        const phoneD = 0.11;
+
+        const chassis = new THREE.Mesh(createRoundedBoxGeo(phoneW, phoneH, phoneD, 0.11), baseMaterial);
+        chassis.position.y = phoneH / 2 + 0.08;
+        chassis.castShadow = true;
+        chassis.receiveShadow = true;
+        g.add(chassis);
+
+        const bezelMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.12, metalness: 0.2 });
+        const bezel = new THREE.Mesh(createRoundedBoxGeo(phoneW - 0.05, phoneH - 0.05, 0.015, 0.095), bezelMat);
+        bezel.position.set(0, phoneH / 2 + 0.08, phoneD / 2 + 0.003);
+        g.add(bezel);
+
+        const screen = new THREE.Mesh(
+          new THREE.PlaneGeometry(phoneW - 0.12, phoneH - 0.14),
+          new THREE.MeshStandardMaterial({ map: texSlots.front.texture, roughness: 0.12, metalness: 0.05 })
+        );
+        screen.position.set(0, phoneH / 2 + 0.08, phoneD / 2 + 0.012);
+        g.add(screen);
+
+        const island = new THREE.Mesh(createRoundedBoxGeo(0.26, 0.065, 0.01, 0.03), bezelMat);
+        island.position.set(0, phoneH - 0.06, phoneD / 2 + 0.014);
+        g.add(island);
+
+        const btnPower = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.26, 0.04), accentMaterial);
+        btnPower.position.set(phoneW / 2 + 0.008, phoneH * 0.65 + 0.08, 0);
+        const btnVolUp = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.18, 0.04), accentMaterial);
+        btnVolUp.position.set(-phoneW / 2 - 0.008, phoneH * 0.72 + 0.08, 0);
+        const btnVolDown = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.18, 0.04), accentMaterial);
+        btnVolDown.position.set(-phoneW / 2 - 0.008, phoneH * 0.58 + 0.08, 0);
+        g.add(btnPower, btnVolUp, btnVolDown);
+
+        const camIsland = new THREE.Mesh(createRoundedBoxGeo(0.46, 0.48, 0.035, 0.07), accentMaterial);
+        camIsland.position.set(-phoneW / 2 + 0.31, phoneH - 0.26, -phoneD / 2 - 0.012);
+        g.add(camIsland);
+
+        const lensGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.025, 24);
+        lensGeo.rotateX(Math.PI / 2);
+        const lensMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.8 });
+        [
+          [-phoneW / 2 + 0.22, phoneH - 0.17],
+          [-phoneW / 2 + 0.22, phoneH - 0.36],
+          [-phoneW / 2 + 0.40, phoneH - 0.265]
+        ].forEach(([lx, ly]) => {
+          const lens = new THREE.Mesh(lensGeo, lensMat);
+          lens.position.set(lx, ly, -phoneD / 2 - 0.028);
+          g.add(lens);
+        });
+
+        g.rotation.x = -0.08;
+        productGroup.add(g);
+      }
+
+      // MODEL 10: LAPTOP / WEB SHOWCASE
+      function buildLaptop() {
+        const g = new THREE.Group();
+        const lapW = 2.65;
+        const lapD = 1.82;
+        const baseH = 0.085;
+
+        const baseChassis = new THREE.Mesh(createRoundedBoxGeo(lapW, baseH, lapD, 0.025), baseMaterial);
+        baseChassis.position.set(0, baseH / 2 + 0.01, 0);
+        baseChassis.castShadow = true;
+        baseChassis.receiveShadow = true;
+        g.add(baseChassis);
+
+        const footGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.02, 16);
+        const footMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 });
+        [
+          [-lapW / 2 + 0.22, -lapD / 2 + 0.22],
+          [lapW / 2 - 0.22, -lapD / 2 + 0.22],
+          [-lapW / 2 + 0.22, lapD / 2 - 0.22],
+          [lapW / 2 - 0.22, lapD / 2 - 0.22]
+        ].forEach(([fx, fz]) => {
+          const foot = new THREE.Mesh(footGeo, footMat);
+          foot.position.set(fx, 0.01, fz);
+          g.add(foot);
+        });
+
+        const keyWell = new THREE.Mesh(
+          new THREE.BoxGeometry(lapW - 0.34, 0.01, lapD * 0.48),
+          new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.65 })
+        );
+        keyWell.position.set(0, baseH + 0.008, -lapD * 0.14);
+        g.add(keyWell);
+
+        const keyCapMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.45 });
+        const rows = 5, cols = 13;
+        const keyW = (lapW - 0.42) / cols;
+        const keyD = (lapD * 0.44) / rows;
+        const keyGeo = new THREE.BoxGeometry(keyW * 0.84, 0.016, keyD * 0.82);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const key = new THREE.Mesh(keyGeo, keyCapMat);
+            key.position.set(-(lapW - 0.42) / 2 + keyW * (c + 0.5), baseH + 0.015, -lapD * 0.34 + keyD * (r + 0.5));
+            g.add(key);
+          }
+        }
+
+        const trackpad = new THREE.Mesh(
+          new THREE.BoxGeometry(0.84, 0.008, 0.52),
+          new THREE.MeshStandardMaterial({
+            color: new THREE.Color(state.baseColor).offsetHSL(0, 0, -0.05),
+            roughness: 0.25,
+            metalness: 0.35
+          })
+        );
+        trackpad.position.set(0, baseH + 0.008, lapD * 0.28);
+        g.add(trackpad);
+
+        const lidPivot = new THREE.Group();
+        lidPivot.position.set(0, baseH + 0.01, -lapD / 2 + 0.03);
+        const lidH = lapD - 0.04;
+        const lidThick = 0.055;
+
+        const lidShell = new THREE.Mesh(createRoundedBoxGeo(lapW, lidH, lidThick, 0.02), baseMaterial);
+        lidShell.position.set(0, lidH / 2, 0);
+        lidShell.castShadow = true;
+        lidShell.receiveShadow = true;
+        lidPivot.add(lidShell);
+
+        const screenBezel = new THREE.Mesh(
+          new THREE.PlaneGeometry(lapW - 0.06, lidH - 0.06),
+          new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.15 })
+        );
+        screenBezel.position.set(0, lidH / 2, lidThick / 2 + 0.002);
+        lidPivot.add(screenBezel);
+
+        const display = new THREE.Mesh(
+          new THREE.PlaneGeometry(lapW - 0.16, lidH - 0.18),
+          new THREE.MeshStandardMaterial({ map: texSlots.front.texture, roughness: 0.14, metalness: 0.05 })
+        );
+        display.position.set(0, lidH / 2 + 0.02, lidThick / 2 + 0.005);
+        lidPivot.add(display);
+
+        const lidBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.01, 24), accentMaterial);
+        lidBadge.rotation.x = Math.PI / 2;
+        lidBadge.position.set(0, lidH / 2, -lidThick / 2 - 0.003);
+        lidPivot.add(lidBadge);
+
+        g.add(lidPivot);
+        laptopLidPivot = lidPivot;
+        productGroup.add(g);
+        applyArticulation(state.articulationValue);
+      }
+
+      // ------------------------------------------
+      // 7. ANIMASI ARTIKULASI BUKU, LAPTOP & BOKS DIELINE
+      // ------------------------------------------
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function applyArticulation(val) {
+        state.articulationValue = val;
+        document.getElementById('articulation-val').textContent = `${val}%`;
+        const t = val / 100;
+
+        if (state.currentModel === 'box' && boxRig) {
+          // t = 0: Buka Lebar (Semua panel terbaring datar membentuk dieline 2D di lantai!)
+          // t = 1: Tutup Rapat (Semua dinding berdiri, dust flaps masuk, tutup mengunci)
+          const pWalls = smoothstep(0.00, 0.42, t);
+          const pDust = smoothstep(0.26, 0.62, t);
+          const pLid = smoothstep(0.42, 0.85, t);
+          const pEars = smoothstep(0.54, 0.88, t);
+          const pTuck = smoothstep(0.76, 1.00, t);
+
+          const halfPi = Math.PI / 2;
+
+          // Dinding Utama berdiri 90°
+          boxRig.frontPivot.rotation.x = -pWalls * halfPi;
+          boxRig.frontLipPivot.rotation.x = -pDust * halfPi * 0.96; // Lipatan dalam depan
+          boxRig.leftPivot.rotation.z = -pWalls * halfPi;
+          boxRig.rightPivot.rotation.z = pWalls * halfPi;
+          boxRig.backPivot.rotation.x = pWalls * halfPi;
+
+          // Dust flaps dinding kiri & kanan melipat ke dalam 90°
+          boxRig.leftDustBack.rotation.x = pDust * halfPi * 0.97;
+          boxRig.leftDustFront.rotation.x = -pDust * halfPi * 0.97;
+          boxRig.rightDustBack.rotation.x = pDust * halfPi * 0.97;
+          boxRig.rightDustFront.rotation.x = -pDust * halfPi * 0.97;
+
+          // Tutup Atas (Top Lid) melipat ke depan menutupi boks
+          boxRig.topLidPivot.rotation.x = pLid * halfPi;
+
+          // Kuping samping tutup & lidah pengunci depan masuk ke dalam
+          boxRig.lidEarLeftPivot.rotation.z = -pEars * halfPi * 0.96;
+          boxRig.lidEarRightPivot.rotation.z = pEars * halfPi * 0.96;
+          boxRig.tuckFlapPivot.rotation.x = pTuck * halfPi * 0.96;
+
+          // Sedikit tengahkan posisi Z root agar saat flat maupun closed tetap proporsional di layar
+          boxRig.root.position.z = (1 - pWalls) * 0.95;
+        } else if (state.currentModel === 'book' && bookRig) {
+          const openAngle = -t * 2.65;
+          bookRig.frontCoverPivot.rotation.y = openAngle;
+          bookRig.innerSheets.forEach((sheet, i) => {
+            const delay = (i + 1) * 0.14;
+            const localT = Math.max(0, Math.min(1, (t - delay) / (1 - delay)));
+            sheet.rotation.y = -localT * 2.48;
+          });
+        } else if (state.currentModel === 'laptop' && laptopLidPivot) {
+          const closedRad = Math.PI * 0.49;
+          const maxOpenRad = -Math.PI * 0.32;
+          laptopLidPivot.rotation.x = closedRad + t * (maxOpenRad - closedRad);
+        }
+      }
+
+      // ------------------------------------------
+      // 8. SINKRONISASI KONTROL PER SISI & MODEL SWITCHER
+      // ------------------------------------------
+      function getActiveTargetSlot() {
+        if (state.currentModel === 'box') return state.activeBoxSlot;
+        if (state.currentModel === 'book') return state.activeBookSlot;
+        if (
+          state.currentModel === 'tshirt' ||
+          state.currentModel === 'jersey' ||
+          state.currentModel === 'totebag'
+        ) {
+          return state.activeSide;
+        }
+        return 'front';
+      }
+
+      function syncSlidersToActiveSlot() {
+        const slot = getActiveTargetSlot();
+        const tf = state.transforms[slot] || defaultTransform();
+        const scalePct = Math.round(tf.scale * 100);
+
+        document.getElementById('slider-scale').value = scalePct;
+        document.getElementById('val-scale').textContent = `${scalePct}%`;
+
+        document.getElementById('slider-pos-x').value = tf.offsetX;
+        document.getElementById('val-pos-x').textContent = tf.offsetX;
+
+        document.getElementById('slider-pos-y').value = tf.offsetY;
+        document.getElementById('val-pos-y').textContent = tf.offsetY;
+
+        document.getElementById('slider-rotation').value = tf.rotation;
+        document.getElementById('val-rotation').textContent = `${tf.rotation}°`;
+
+        document.getElementById('toggle-white-backing').checked = tf.whiteBacking;
+        document.getElementById('active-slot-name').textContent = SLOT_LABELS[slot] || slot;
+      }
+
+      function loadModel(modelType) {
+        state.currentModel = modelType;
+        clearProductGroup();
+
+        const boxWrap = document.getElementById('box-dieline-wrapper');
+        const sideWrap = document.getElementById('design-side-wrapper');
+        const bookWrap = document.getElementById('book-page-wrapper');
+        const articBar = document.getElementById('floating-articulation-bar');
+        const articLabel = document.getElementById('articulation-label');
+        const minLabel = document.getElementById('articulation-min-label');
+        const maxLabel = document.getElementById('articulation-max-label');
+        const boxQuickBtns = document.getElementById('box-fold-quick-btns');
+
+        boxWrap.classList.add('hidden');
+        sideWrap.classList.add('hidden');
+        bookWrap.classList.add('hidden');
+        articBar.classList.add('hidden');
+        boxQuickBtns.classList.add('hidden');
+
+        if (modelType === 'box') {
+          if (!state.userPickedColor) applyAutoBaseColor('#b89262');
+          boxWrap.classList.remove('hidden');
+          articBar.classList.remove('hidden');
+          boxQuickBtns.classList.remove('hidden');
+          articLabel.querySelector('span').textContent = 'Lipat Kemasan:';
+          minLabel.textContent = 'Buka';
+          maxLabel.textContent = 'Tutup';
+          state.articulationValue = 56;
+          document.getElementById('slider-articulation').value = 56;
+          buildPackagingBox();
+          setFinishPreset('kraft');
+          controls.target.set(0, 0.32, 0);
+          camera.position.set(2.4, 3.2, 4.6);
+        } else if (modelType === 'tshirt') {
+          if (!state.userPickedColor) applyAutoBaseColor('#f8fafc');
+          sideWrap.classList.remove('hidden');
+          buildTShirt();
+          setFinishPreset('fabric');
+          controls.target.set(0, 1.22, 0);
+          camera.position.set(0.55, 1.55, 5.7);
+        } else if (modelType === 'jersey') {
+          if (!state.userPickedColor) applyAutoBaseColor('#141417');
+          sideWrap.classList.remove('hidden');
+          buildJersey();
+          setFinishPreset('dryfit');
+          controls.target.set(0, 1.24, 0);
+          camera.position.set(0.55, 1.55, 5.7);
+        } else if (modelType === 'totebag') {
+          if (!state.userPickedColor) applyAutoBaseColor('#e5d5b7');
+          sideWrap.classList.remove('hidden');
+          buildToteBag();
+          setFinishPreset('fabric');
+          baseMaterial.bumpMap = bumpCanvasWeave;
+          baseMaterial.bumpScale = 0.015;
+          controls.target.set(0, 1.35, 0);
+          camera.position.set(0, 1.65, 6.0);
+        } else if (modelType === 'book') {
+          bookWrap.classList.remove('hidden');
+          articBar.classList.remove('hidden');
+          articLabel.querySelector('span').textContent = 'Slide Halaman Buku';
+          minLabel.textContent = 'Tutup';
+          maxLabel.textContent = 'Terbuka';
+          state.articulationValue = 55;
+          document.getElementById('slider-articulation').value = 55;
+          buildInteractiveBook();
+          setFinishPreset('fabric');
+          controls.target.set(0, 1.1, 0);
+          camera.position.set(0, 1.45, 5.8);
+        } else if (modelType === 'mug') {
+          buildCeramicMug();
+          setFinishPreset('glossy');
+          controls.target.set(0, 0.95, 0);
+          camera.position.set(0, 1.3, 5.6);
+        } else if (modelType === 'tumbler') {
+          buildTumbler();
+          setFinishPreset('metal');
+          controls.target.set(0, 1.35, 0);
+          camera.position.set(0, 1.6, 5.8);
+        } else if (modelType === 'frame') {
+          buildFramedPoster();
+          setFinishPreset('fabric');
+          controls.target.set(0, 1.25, 0);
+          camera.position.set(0, 1.45, 5.8);
+        } else if (modelType === 'phone') {
+          buildSmartphone();
+          setFinishPreset('metal');
+          controls.target.set(0, 1.22, 0);
+          camera.position.set(0, 1.4, 5.4);
+        } else if (modelType === 'laptop') {
+          articBar.classList.remove('hidden');
+          articLabel.querySelector('span').textContent = 'Sudut Layar Laptop';
+          minLabel.textContent = 'Tutup';
+          maxLabel.textContent = 'Buka';
+          state.articulationValue = 72;
+          document.getElementById('slider-articulation').value = 72;
+          buildLaptop();
+          setFinishPreset('metal');
+          controls.target.set(0, 0.85, 0);
+          camera.position.set(0, 1.6, 5.8);
+        }
+
+        controls.update();
+        syncSlidersToActiveSlot();
+        updateAllTextures();
+      }
+
+      // ------------------------------------------
+      // 9. PRESET GRAFIS VEKTOR SIAP PAKAI (TERMASUK ENIEN STUDIO)
+      // ------------------------------------------
+      function createGraphicImage(type, callback) {
+        const c = document.createElement('canvas');
+        c.width = 1200;
+        c.height = 1200;
+        const ctx = c.getContext('2d');
+
+        if (type === 'enien_brand') {
+          ctx.fillStyle = '#0a0a0c';
+          ctx.fillRect(0, 0, 1200, 1200);
+
+          const aura = ctx.createRadialGradient(600, 560, 40, 600, 560, 520);
+          aura.addColorStop(0, 'rgba(139, 92, 246, 0.42)');
+          aura.addColorStop(1, 'rgba(10, 10, 12, 0)');
+          ctx.fillStyle = aura;
+          ctx.fillRect(0, 0, 1200, 1200);
+
+          ctx.strokeStyle = 'rgba(139, 92, 246, 0.65)';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(110, 110, 980, 980);
+
+          ctx.fillStyle = '#8b5cf6';
+          ctx.beginPath();
+          ctx.roundRect(450, 250, 300, 54, 27);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 26px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('CREATIVE STUDIO', 600, 286);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 165px Inter, sans-serif';
+          ctx.fillText('ENIEN', 600, 550);
+          ctx.fillStyle = '#a78bfa';
+          ctx.font = 'italic 600 96px "Playfair Display", Georgia, serif';
+          ctx.fillText('studio.', 600, 665);
+
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '500 32px Inter, sans-serif';
+          ctx.fillText('BRANDING • DIGITAL • PACKAGING', 600, 860);
+          ctx.fillStyle = '#8b5cf6';
+          ctx.font = '700 28px Inter, sans-serif';
+          ctx.fillText('ENIEN.STD — YOGYAKARTA', 600, 930);
+        } else if (type === 'studio_logo') {
+          ctx.strokeStyle = '#18181b';
+          ctx.lineWidth = 26;
+          ctx.strokeRect(180, 160, 840, 880);
+          ctx.fillStyle = '#7c3aed';
+          ctx.fillRect(230, 210, 740, 420);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 132px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('URBAN', 600, 395);
+          ctx.fillText('STUDIO', 600, 540);
+          ctx.fillStyle = '#18181b';
+          ctx.font = '700 48px Inter, sans-serif';
+          ctx.fillText('COLLECTION • 2026', 600, 760);
+          ctx.font = '500 36px Inter, sans-serif';
+          ctx.fillText('AUTHENTIC GRAPHIC APPAREL', 600, 845);
+        } else if (type === 'football_club') {
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.moveTo(600, 170);
+          ctx.lineTo(940, 290);
+          ctx.lineTo(880, 760);
+          ctx.lineTo(600, 1030);
+          ctx.lineTo(320, 760);
+          ctx.lineTo(260, 290);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 24;
+          ctx.stroke();
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = '800 68px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('★ ★ ★', 600, 355);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 105px Inter, sans-serif';
+          ctx.fillText('GARUDA', 600, 560);
+          ctx.fillStyle = '#f59e0b';
+          ctx.font = '700 76px Inter, sans-serif';
+          ctx.fillText('UNITED FC', 600, 665);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 40px Inter, sans-serif';
+          ctx.fillText('EST. 1998', 600, 810);
+        } else if (type === 'catalog_layout') {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, 1200, 1200);
+          ctx.fillStyle = '#8b5cf6';
+          ctx.fillRect(110, 130, 180, 18);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 108px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('DESIGN', 110, 290);
+          ctx.fillText('SYSTEM', 110, 410);
+          ctx.fillStyle = '#a78bfa';
+          ctx.fillText('ANNUAL.', 110, 530);
+          ctx.fillStyle = '#1e1b2e';
+          ctx.fillRect(110, 620, 980, 390);
+          ctx.fillStyle = '#8b5cf6';
+          ctx.beginPath();
+          ctx.arc(360, 815, 135, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '600 38px Inter, sans-serif';
+          ctx.fillText('EDITION 04 — 2026', 560, 795);
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '400 30px Inter, sans-serif';
+          ctx.fillText('Architecture & Visual Identity', 560, 855);
+        } else if (type === 'mobile_ui') {
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, 1200, 1200);
+          const grad = ctx.createLinearGradient(80, 90, 1120, 520);
+          grad.addColorStop(0, '#7c3aed');
+          grad.addColorStop(1, '#4f46e5');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(80, 110, 1040, 420, 48);
+          ctx.fill();
+          ctx.fillStyle = '#ede9fe';
+          ctx.font = '500 36px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Total Saldo Aktif', 140, 210);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 76px Inter, sans-serif';
+          ctx.fillText('Rp 24.850.000', 140, 310);
+          for (let i = 0; i < 3; i++) {
+            ctx.fillStyle = '#18181b';
+            ctx.beginPath();
+            ctx.roundRect(80, 580 + i * 185, 1040, 155, 34);
+            ctx.fill();
+            ctx.fillStyle = i === 0 ? '#10b981' : i === 1 ? '#f59e0b' : '#8b5cf6';
+            ctx.beginPath();
+            ctx.arc(175, 657 + i * 185, 44, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#f4f4f5';
+            ctx.font = '600 38px Inter, sans-serif';
+            ctx.fillText(i === 0 ? 'Transfer Instan' : i === 1 ? 'Analisis Portofolio' : 'Tagihan & QRIS', 260, 670 + i * 185);
+          }
+        } else if (type === 'web_portfolio') {
+          ctx.fillStyle = '#0a0a0c';
+          ctx.fillRect(0, 0, 1200, 1200);
+          ctx.fillStyle = '#141418';
+          ctx.fillRect(0, 0, 1200, 110);
+          ctx.fillStyle = '#8b5cf6';
+          ctx.beginPath();
+          ctx.arc(95, 55, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 34px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('ENIEN.STD', 140, 67);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 84px Inter, sans-serif';
+          ctx.fillText('Build Digital', 90, 290);
+          ctx.fillStyle = '#a78bfa';
+          ctx.fillText('Experiences.', 90, 390);
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '400 34px Inter, sans-serif';
+          ctx.fillText('Creative Design & Interactive 3D Web Studio', 90, 465);
+          ctx.fillStyle = '#7c3aed';
+          ctx.beginPath();
+          ctx.roundRect(90, 520, 310, 82, 20);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '600 32px Inter, sans-serif';
+          ctx.fillText('Explore Work →', 135, 572);
+          const cardColors = ['#6d28d9', '#4c1d95', '#312e81'];
+          for (let i = 0; i < 3; i++) {
+            ctx.fillStyle = cardColors[i];
+            ctx.beginPath();
+            ctx.roundRect(90 + i * 350, 680, 320, 410, 28);
+            ctx.fill();
+          }
+        }
+
+        const img = new Image();
+        img.onload = () => callback(img);
+        img.src = c.toDataURL('image/png');
+      }
+
+      function applyPresetGraphic(type) {
+        createGraphicImage(type, (img) => {
+          const targetSlot = getActiveTargetSlot();
+          state.designs[targetSlot] = img;
+          renderSlotCanvas(targetSlot);
+          showToast(`Grafis ditempelkan ke sisi "${SLOT_LABELS[targetSlot] || targetSlot}"`);
+        });
+      }
+
+      // ------------------------------------------
+      // 10. EVENT LISTENERS UI & KONTROL
+      // ------------------------------------------
+      function showToast(msg) {
+        const el = document.getElementById('toast-msg');
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('opacity-0'), 2400);
+      }
+
+      // Toggle Tema Gelap / Terang (Sinkron dengan localStorage enien-theme)
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          document.documentElement.removeAttribute('data-theme');
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('enien-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('enien-theme', 'light');
+        }
+      });
+
+      // Pilih Produk 3D (10 Tab)
+      document.querySelectorAll('.model-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.model-tab').forEach((b) => {
+            b.classList.remove('bg-violet-600', 'text-white', 'shadow', 'shadow-violet-600/30', 'active-violet-btn');
+            b.classList.add('text-zinc-400', 'hover:text-white', 'hover:bg-white/5');
+          });
+          btn.classList.add('bg-violet-600', 'text-white', 'shadow', 'shadow-violet-600/30', 'active-violet-btn');
+          btn.classList.remove('text-zinc-400', 'hover:text-white', 'hover:bg-white/5');
+          loadModel(btn.dataset.model);
+        });
+      });
+
+      // Boks Mailer: Tab Sisi Luar / Sisi Dalam
+      document.querySelectorAll('.box-layer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const layer = btn.dataset.boxlayer;
+          state.activeBoxLayer = layer;
+          document.querySelectorAll('.box-layer-btn').forEach((b) => {
+            const active = b.dataset.boxlayer === layer;
+            b.classList.toggle('bg-violet-600', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('active-violet-btn', active);
+            b.classList.toggle('text-zinc-400', !active);
+          });
+
+          document.getElementById('dieline-outer-grid').classList.toggle('hidden', layer !== 'outer');
+          document.getElementById('dieline-inner-grid').classList.toggle('hidden', layer !== 'inner');
+
+          // Otomatis pilih slot pertama pada tab tsb
+          const defaultSlot = layer === 'inner' ? 'boxInnerLid' : 'boxTop';
+          selectBoxSlot(defaultSlot);
+        });
+      });
+
+      function selectBoxSlot(slot) {
+        state.activeBoxSlot = slot;
+        document.querySelectorAll('.dieline-tile').forEach((t) => {
+          t.classList.toggle('active', t.dataset.boxslot === slot);
+        });
+        syncSlidersToActiveSlot();
+
+        // Arahkan kamera & bukaan boks agar sisi yang dipilih terlihat jelas
+        if (slot === 'boxInnerLid' || slot === 'boxInnerBase') {
+          if (state.articulationValue > 65) {
+            document.getElementById('slider-articulation').value = 52;
+            applyArticulation(52);
+          }
+          camera.position.set(0.8, 3.3, 4.2);
+        } else if (state.articulationValue === 0) {
+          // Mode buka lebar datar
+          camera.position.set(0, 5.2, 3.2);
+        } else {
+          if (slot === 'boxFront') camera.position.set(0, 1.4, 4.8);
+          else if (slot === 'boxBack') camera.position.set(0, 1.4, -4.8);
+          else if (slot === 'boxLeft') camera.position.set(-4.8, 1.4, 0);
+          else if (slot === 'boxRight') camera.position.set(4.8, 1.4, 0);
+          else if (slot === 'boxTop') camera.position.set(0, 4.2, 2.2);
+          else if (slot === 'boxBottom') camera.position.set(0, -3.2, 3.2);
+        }
+        controls.update();
+      }
+
+      document.querySelectorAll('.dieline-tile').forEach((tile) => {
+        tile.addEventListener('click', () => selectBoxSlot(tile.dataset.boxslot));
+      });
+
+      document.getElementById('btn-clear-all-box').addEventListener('click', () => {
+        ['boxTop', 'boxFront', 'boxBack', 'boxLeft', 'boxRight', 'boxBottom', 'boxInnerLid', 'boxInnerBase'].forEach((k) => {
+          state.designs[k] = null;
+          state.transforms[k] = defaultTransform();
+        });
+        syncSlidersToActiveSlot();
+        updateAllTextures();
+        showToast('Semua sisi kemasan direset');
+      });
+
+      // Pilih Sisi Cetak (Depan / Belakang) untuk Kaos, Jersey, Tote Bag
+      document.querySelectorAll('.side-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const side = btn.dataset.side;
+          state.activeSide = side;
+          document.querySelectorAll('.side-btn').forEach((b) => {
+            const active = b.dataset.side === side;
+            b.classList.toggle('bg-violet-600', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('active-violet-btn', active);
+            b.classList.toggle('text-zinc-400', !active);
+          });
+          syncSlidersToActiveSlot();
+          const ty = controls.target.y;
+          camera.position.set(0, ty + 0.35, side === 'back' ? -6.0 : 6.0);
+          controls.update();
+        });
+      });
+
+      // Pilih Slot Halaman Buku
+      document.querySelectorAll('.book-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slot = btn.dataset.bookslot;
+          state.activeBookSlot = slot;
+          document.querySelectorAll('.book-slot-btn').forEach((b) => {
+            const active = b.dataset.bookslot === slot;
+            b.classList.toggle('bg-violet-600', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('active-violet-btn', active);
+            b.classList.toggle('bg-white/5', !active);
+            b.classList.toggle('text-zinc-400', !active);
+          });
+          syncSlidersToActiveSlot();
+
+          if (slot === 'frontCover') {
+            document.getElementById('slider-articulation').value = 0;
+            applyArticulation(0);
+            camera.position.set(0, 1.35, 5.8);
+          } else if (slot === 'innerLeft' || slot === 'innerRight') {
+            document.getElementById('slider-articulation').value = 78;
+            applyArticulation(78);
+            camera.position.set(-0.3, 1.5, 5.8);
+          } else if (slot === 'backCover') {
+            document.getElementById('slider-articulation').value = 0;
+            applyArticulation(0);
+            camera.position.set(0, 1.35, -5.8);
+          }
+          controls.update();
+        });
+      });
+
+      // Slider Artikulasi & Tombol Cepat (Buka Lebar / Display / Tutup)
+      const sliderArtic = document.getElementById('slider-articulation');
+      sliderArtic.addEventListener('input', (e) => {
+        applyArticulation(parseInt(e.target.value, 10));
+      });
+
+      document.querySelectorAll('.fold-quick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = parseInt(btn.dataset.fold, 10);
+          sliderArtic.value = v;
+          applyArticulation(v);
+          if (v === 0) {
+            camera.position.set(0, 5.2, 3.2);
+          } else if (v === 56) {
+            camera.position.set(2.4, 3.2, 4.6);
+          } else if (v === 100) {
+            camera.position.set(2.2, 2.2, 4.2);
+          }
+          controls.update();
+        });
+      });
+
+      // Upload & Drag-and-Drop Gambar ke Sisi Aktif
+      const dropZone = document.getElementById('drop-zone');
+      const fileInput = document.getElementById('file-input');
+
+      function handleUploadedImage(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Pilih file gambar valid (PNG, JPG, SVG, WebP)');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const slot = getActiveTargetSlot();
+            state.designs[slot] = img;
+            renderSlotCanvas(slot);
+            showToast(`Gambar ditempelkan ke sisi "${SLOT_LABELS[slot] || slot}"!`);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => handleUploadedImage(e.target.files[0]));
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-violet-500', 'bg-violet-500/10');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-violet-500', 'bg-violet-500/10');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-violet-500', 'bg-violet-500/10');
+        handleUploadedImage(e.dataTransfer.files[0]);
+      });
+
+      // Hapus Desain Slot Aktif
+      document.getElementById('btn-clear-design').addEventListener('click', () => {
+        const slot = getActiveTargetSlot();
+        state.designs[slot] = null;
+        state.transforms[slot] = defaultTransform();
+        fileInput.value = '';
+        syncSlidersToActiveSlot();
+        renderSlotCanvas(slot);
+        showToast(`Desain pada sisi "${SLOT_LABELS[slot] || slot}" dihapus`);
+      });
+
+      // Preset Grafis
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyPresetGraphic(btn.dataset.preset));
+      });
+
+      // Slider Skala, Posisi X/Y & Rotasi (Per Sisi!)
+      document.getElementById('slider-scale').addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        const slot = getActiveTargetSlot();
+        state.transforms[slot].scale = v / 100;
+        document.getElementById('val-scale').textContent = `${v}%`;
+        renderSlotCanvas(slot);
+      });
+
+      document.getElementById('slider-pos-x').addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        const slot = getActiveTargetSlot();
+        state.transforms[slot].offsetX = v;
+        document.getElementById('val-pos-x').textContent = v;
+        renderSlotCanvas(slot);
+      });
+
+      document.getElementById('slider-pos-y').addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        const slot = getActiveTargetSlot();
+        state.transforms[slot].offsetY = v;
+        document.getElementById('val-pos-y').textContent = v;
+        renderSlotCanvas(slot);
+      });
+
+      document.getElementById('slider-rotation').addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        const slot = getActiveTargetSlot();
+        state.transforms[slot].rotation = v;
+        document.getElementById('val-rotation').textContent = `${v}°`;
+        renderSlotCanvas(slot);
+      });
+
+      document.getElementById('toggle-white-backing').addEventListener('change', (e) => {
+        const slot = getActiveTargetSlot();
+        state.transforms[slot].whiteBacking = e.target.checked;
+        renderSlotCanvas(slot);
+      });
+
+      // Color Picker Warna Dasar & Swatch
+      const colorPicker = document.getElementById('color-picker');
+      const colorHex = document.getElementById('color-hex');
+
+      function applyAutoBaseColor(hex) {
+        state.baseColor = hex;
+        colorPicker.value = hex;
+        colorHex.textContent = hex.toUpperCase();
+        baseMaterial.color.set(hex);
+        innerLiningMaterial.color.set(hex).multiplyScalar(0.32);
+
+        document.querySelectorAll('.swatch-btn').forEach((s) => {
+          const match = s.dataset.color.toLowerCase() === hex.toLowerCase();
+          s.classList.toggle('border-2', match);
+          s.classList.toggle('border-violet-500', match);
+          s.classList.toggle('border-white/20', !match);
+        });
+      }
+
+      function setBaseColor(hex) {
+        state.userPickedColor = true;
+        applyAutoBaseColor(hex);
+        updateAllTextures();
+      }
+
+      document.querySelectorAll('.swatch-btn').forEach((b) => {
+        b.addEventListener('click', () => setBaseColor(b.dataset.color));
+      });
+      colorPicker.addEventListener('input', (e) => setBaseColor(e.target.value));
+
+      // Color Picker Warna Aksen & Swatch
+      const accentPicker = document.getElementById('accent-color-picker');
+      const accentHex = document.getElementById('accent-color-hex');
+
+      function setAccentColor(hex) {
+        state.accentColor = hex;
+        accentPicker.value = hex;
+        accentHex.textContent = hex.toUpperCase();
+        accentMaterial.color.set(hex);
+
+        document.querySelectorAll('.accent-swatch').forEach((s) => {
+          const match = s.dataset.accent.toLowerCase() === hex.toLowerCase();
+          s.classList.toggle('border-2', match);
+          s.classList.toggle('border-violet-500', match);
+          s.classList.toggle('border-white/20', !match);
+        });
+      }
+
+      document.querySelectorAll('.accent-swatch').forEach((b) => {
+        b.addEventListener('click', () => setAccentColor(b.dataset.accent));
+      });
+      accentPicker.addEventListener('input', (e) => setAccentColor(e.target.value));
+
+      // Material & Finishing Permukaan
+      const sliderRough = document.getElementById('slider-roughness');
+      const sliderMetal = document.getElementById('slider-metalness');
+
+      function syncMaterialSliders() {
+        baseMaterial.roughness = state.roughness;
+        baseMaterial.metalness = state.metalness;
+        Object.values(printMaterials).forEach((m) => {
+          m.roughness = state.roughness;
+          m.metalness = state.metalness;
+        });
+        document.getElementById('val-roughness').textContent = state.roughness.toFixed(2);
+        document.getElementById('val-metalness').textContent = state.metalness.toFixed(2);
+      }
+
+      function setFinishPreset(type) {
+        document.querySelectorAll('.finish-preset').forEach((b) => {
+          const isMetalCol = b.dataset.finish === 'metal' ? 'col-span-2 ' : '';
+          if (b.dataset.finish === type) {
+            b.className = `finish-preset ${isMetalCol}px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-violet-600/20 text-violet-300 border border-violet-500/40`;
+          } else {
+            b.className = `finish-preset ${isMetalCol}px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-zinc-400 hover:text-white`;
+          }
+        });
+
+        let bump = null;
+        let bumpScale = 0.008;
+
+        if (type === 'kraft') {
+          state.roughness = 0.90;
+          state.metalness = 0.0;
+          bump = bumpKraft;
+          bumpScale = 0.014;
+        } else if (type === 'fabric') {
+          state.roughness = 0.84;
+          state.metalness = 0.0;
+          bump = state.currentModel === 'totebag' ? bumpCanvasWeave : bumpCotton;
+          bumpScale = state.currentModel === 'totebag' ? 0.015 : 0.008;
+        } else if (type === 'dryfit') {
+          state.roughness = 0.56;
+          state.metalness = 0.04;
+          bump = bumpDryfit;
+          bumpScale = 0.011;
+        } else if (type === 'glossy') {
+          state.roughness = 0.16;
+          state.metalness = 0.05;
+        } else if (type === 'metal') {
+          state.roughness = 0.24;
+          state.metalness = 0.85;
+        }
+
+        baseMaterial.bumpMap = bump;
+        baseMaterial.bumpScale = bumpScale;
+        baseMaterial.needsUpdate = true;
+
+        Object.values(printMaterials).forEach((m) => {
+          m.bumpMap = bump;
+          m.bumpScale = bumpScale * 0.75;
+          m.needsUpdate = true;
+        });
+
+        sliderRough.value = state.roughness;
+        sliderMetal.value = state.metalness;
+        syncMaterialSliders();
+      }
+
+      document.querySelectorAll('.finish-preset').forEach((b) => {
+        b.addEventListener('click', () => setFinishPreset(b.dataset.finish));
+      });
+
+      sliderRough.addEventListener('input', (e) => {
+        state.roughness = parseFloat(e.target.value);
+        syncMaterialSliders();
+      });
+
+      sliderMetal.addEventListener('input', (e) => {
+        state.metalness = parseFloat(e.target.value);
+        syncMaterialSliders();
+      });
+
+      // Background Studio (Aurora, Gelap, Terang, Transparan)
+      document.querySelectorAll('.bg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.bg-btn').forEach((b) => {
+            b.classList.remove('border-violet-500', 'bg-violet-600/20', 'text-white');
+            b.classList.add('border-white/10', 'bg-white/5', 'text-zinc-300');
+          });
+          btn.classList.add('border-violet-500', 'bg-violet-600/20', 'text-white');
+          btn.classList.remove('border-white/10', 'bg-white/5', 'text-zinc-300');
+
+          const mode = btn.dataset.bg;
+          state.bgMode = mode;
+          viewportWrapper.classList.remove('checkerboard-bg', 'studio-gradient-bg');
+
+          if (mode === 'gradient') {
+            scene.background = null;
+            viewportWrapper.classList.add('studio-gradient-bg');
+            shadowPlaneMat.opacity = 0.28;
+          } else if (mode === 'dark') {
+            scene.background = new THREE.Color('#0a0a0c');
+            shadowPlaneMat.opacity = 0.32;
+          } else if (mode === 'light') {
+            scene.background = new THREE.Color('#e4e4e7');
+            shadowPlaneMat.opacity = 0.16;
+          } else if (mode === 'transparent') {
+            scene.background = null;
+            viewportWrapper.classList.add('checkerboard-bg');
+            shadowPlaneMat.opacity = 0.22;
+          }
+        });
+      });
+
+      // Pencahayaan Studio
+      document.getElementById('slider-light-intensity').addEventListener('input', (e) => {
+        state.lightIntensity = parseFloat(e.target.value);
+        keyLight.intensity = state.lightIntensity;
+        document.getElementById('val-light-intensity').textContent = state.lightIntensity.toFixed(2);
+      });
+
+      document.getElementById('slider-light-angle').addEventListener('input', (e) => {
+        state.lightAngle = parseInt(e.target.value, 10);
+        const rad = THREE.MathUtils.degToRad(state.lightAngle);
+        keyLight.position.x = Math.sin(rad) * 6.5;
+        keyLight.position.z = Math.cos(rad) * 6.5;
+        document.getElementById('val-light-angle').textContent = `${state.lightAngle}°`;
+      });
+
+      // Kontrol Kamera Cepat & Auto-Rotate
+      document.querySelectorAll('.cam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.cam;
+          const ty = controls.target.y;
+          const dist = state.currentModel === 'box' ? 4.8 : 6.0;
+          if (mode === 'front' || mode === 'reset') {
+            camera.position.set(state.currentModel === 'box' ? 2.2 : 0, ty + (state.currentModel === 'box' ? 2.4 : 0.35), dist);
+          } else if (mode === 'back') {
+            camera.position.set(0, ty + 0.85, -dist);
+          } else if (mode === 'side') {
+            camera.position.set(dist, ty + 0.85, 0);
+          } else if (mode === 'top') {
+            camera.position.set(0, ty + 5.6, 1.4);
+          }
+          controls.update();
+        });
+      });
+
+      const btnAutoRotate = document.getElementById('btn-auto-rotate');
+      const iconRotate = document.getElementById('icon-rotate');
+      btnAutoRotate.addEventListener('click', () => {
+        state.autoRotate = !state.autoRotate;
+        controls.autoRotate = state.autoRotate;
+        controls.autoRotateSpeed = 2.0;
+        btnAutoRotate.classList.toggle('border-violet-500/60', state.autoRotate);
+        btnAutoRotate.classList.toggle('text-violet-300', state.autoRotate);
+        iconRotate.classList.toggle('animate-spin', state.autoRotate);
+        iconRotate.classList.toggle('text-violet-400', state.autoRotate);
+      });
+
+      // Download PNG Resolusi Tinggi
+      document.getElementById('btn-export-png').addEventListener('click', () => {
+        const prevShadowOpacity = shadowPlaneMat.opacity;
+        if (state.bgMode === 'transparent') {
+          scene.background = null;
+          shadowPlaneMat.opacity = 0;
+        }
+        renderer.render(scene, camera);
+        const dataURL = renderer.domElement.toDataURL('image/png');
+
+        if (state.bgMode === 'transparent') {
+          shadowPlaneMat.opacity = prevShadowOpacity;
+          renderer.render(scene, camera);
+        }
+
+        const link = document.createElement('a');
+        link.download = `enien-3d-${state.currentModel}-${Date.now()}.png`;
+        link.href = dataURL;
+        link.click();
+        showToast('Gambar PNG berhasil diunduh!');
+      });
+
+      // ------------------------------------------
+      // 11. RESIZE RESPONSIF & LOOP ANIMASI
+      // ------------------------------------------
+      window.addEventListener('resize', () => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      window.onload = function () {
+        loadModel('box');
+        // Tempelkan grafis contoh Enien Studio di Tutup Atas & Sisi Depan saat pertama dibuka
+        createGraphicImage('enien_brand', (img) => {
+          state.designs.boxTop = img;
+          state.designs.front = img;
+          state.designs.frontCover = img;
+          renderSlotCanvas('boxTop');
+          renderSlotCanvas('front');
+          renderSlotCanvas('frontCover');
+        });
+        createGraphicImage('studio_logo', (img) => {
+          state.designs.boxFront = img;
+          renderSlotCanvas('boxFront');
+        });
+        animate();
+      };
+    })();
+  </script>
+</body>
+</html>
