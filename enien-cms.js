@@ -10,7 +10,15 @@
     const STORAGE_KEYS = {
         GAS_URL: 'enien-gas-url',
         ARTICLES_CACHE: 'enien-cms-articles-cache',
-        PROJECTS_CACHE: 'enien-cms-projects-cache'
+        PROJECTS_CACHE: 'enien-cms-projects-cache',
+        ORDERS_CACHE: 'enien-cms-orders-cache'
+    };
+
+    const ORDER_STATUSES = {
+        'baru': 'Baru',
+        'diproses': 'Diproses',
+        'selesai': 'Selesai',
+        'dibatalkan': 'Dibatalkan'
     };
 
     const ARTICLE_CATEGORIES = {
@@ -545,6 +553,61 @@
         localStorage.setItem(STORAGE_KEYS.PROJECTS_CACHE, JSON.stringify(list));
     }
 
+    function getCachedOrders() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEYS.ORDERS_CACHE);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) return parsed;
+            }
+        } catch (err) {
+            console.warn('Gagal membaca cache pesanan:', err);
+        }
+        return [];
+    }
+
+    function saveLocalOrders(list) {
+        localStorage.setItem(STORAGE_KEYS.ORDERS_CACHE, JSON.stringify(list));
+    }
+
+    async function submitOrder(order) {
+        const now = new Date().toISOString();
+        const item = Object.assign({
+            id: 'ORD-' + Date.now(),
+            clientName: '-',
+            brandName: '-',
+            contact: '',
+            serviceId: '',
+            serviceName: '-',
+            price: '',
+            channel: 'WhatsApp',
+            status: 'baru',
+            note: '',
+            createdAt: now,
+            updatedAt: now
+        }, order || {});
+
+        const current = getCachedOrders();
+        current.unshift(item);
+        saveLocalOrders(current);
+
+        const base = getGasUrl();
+        if (base) {
+            try {
+                await fetch(base, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'submitOrder', item: item }),
+                    redirect: 'follow',
+                    keepalive: true
+                });
+            } catch (err) {
+                console.warn('Pesanan disimpan lokal (GAS belum sinkron):', err);
+            }
+        }
+        return item;
+    }
+
     function wrapFetchError_(err) {
         const msg = String((err && err.message) || err || '');
         if (/failed to fetch|networkerror|load failed/i.test(msg)) {
@@ -616,6 +679,7 @@
         DEFAULT_GAS_URL,
         ARTICLE_CATEGORIES,
         PROJECT_CATEGORIES,
+        ORDER_STATUSES,
         DEFAULT_ARTICLES,
         DEFAULT_PROJECTS,
         getGasUrl,
@@ -625,8 +689,11 @@
         buildVisualPresetHtml,
         getCachedArticles,
         getCachedProjects,
+        getCachedOrders,
         saveLocalArticles,
         saveLocalProjects,
+        saveLocalOrders,
+        submitOrder,
         gasGet,
         gasPost,
         fetchArticles,

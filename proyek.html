@@ -5,10 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyek | Enien Studio</title>
     <meta name="description" content="Galeri proyek dan portofolio karya terpilih Enien Studio — Branding, UI/UX Design, Web Development, Graphic Poster, Packaging, dan 3D & Vektor.">
-    <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-white.png" media="(prefers-color-scheme: dark)">
-    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-black.png" media="(prefers-color-scheme: light)">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon.png">
+    <meta name="application-name" content="Enien Studio">
+    <link rel="canonical" href="https://enien-studio.vercel.app/proyek">
+    <meta property="og:site_name" content="Enien Studio">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Proyek | Enien Studio">
+    <meta property="og:description" content="Galeri proyek dan portofolio karya terpilih Enien Studio — Branding, UI/UX Design, Web Development, Graphic Poster, Packaging, dan 3D & Vektor.">
+    <meta property="og:url" content="https://enien-studio.vercel.app/proyek">
+    <meta property="og:image" content="https://enien-studio.vercel.app/img/project_brand.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-white.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-black.png" media="(prefers-color-scheme: light)">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -653,6 +664,81 @@
             }
         }
 
+        function toSafeEmbedHtml(rawUrl) {
+            const url = EnienCMS.sanitizeUrl(rawUrl);
+            if (!url) return '';
+            if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+                return `<div class="be-block-embed"><div class="be-block-embed-frame"><video src="${EnienCMS.escapeHtml(url)}" controls playsinline></video></div></div>`;
+            }
+            let embedSrc = url;
+            const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            if (ytMatch) embedSrc = `https://www.youtube.com/embed/${ytMatch[1]}`;
+            const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+            if (vimeoMatch) embedSrc = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+            const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+            if (driveFileMatch) embedSrc = `https://drive.google.com/file/d/${driveFileMatch[1]}/preview`;
+            const driveOpenMatch = url.match(/drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)/);
+            if (driveOpenMatch) embedSrc = `https://drive.google.com/file/d/${driveOpenMatch[1]}/preview`;
+            return `<div class="be-block-embed"><div class="be-block-embed-frame"><iframe src="${EnienCMS.escapeHtml(embedSrc)}" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe></div></div>`;
+        }
+
+        function buildCustomBlocksHtml(p) {
+            const blocks = Array.isArray(p.blocks) ? p.blocks : [];
+            return blocks.map((blk, idx) => {
+                if (!blk || !blk.type) return '';
+                if (blk.type === 'image') {
+                    const src = EnienCMS.sanitizeUrl(blk.url);
+                    if (!src) return '';
+                    return `
+                        <div class="be-block-image">
+                            <img src="${EnienCMS.escapeHtml(src)}" alt="${EnienCMS.escapeHtml(blk.caption || p.title)}">
+                            ${blk.caption ? `<p class="be-block-caption">${EnienCMS.escapeHtml(blk.caption)}</p>` : ''}
+                        </div>
+                    `;
+                }
+                if (blk.type === 'grid') {
+                    const items = (Array.isArray(blk.images) ? blk.images : []).filter(it => it && EnienCMS.sanitizeUrl(it.url));
+                    if (!items.length) return '';
+                    const cols = Number(blk.cols) || Math.min(4, Math.max(2, items.length));
+                    const rowClass = cols === 4 ? 'be-gal-row-4' : (cols === 3 ? 'be-gal-row-3' : 'be-gal-row-2');
+                    return `
+                        <section class="be-slide-gallery">
+                            <div class="${rowClass}">
+                                ${items.map(it => `
+                                    <div class="be-gal-frame is-natural">
+                                        <img src="${EnienCMS.escapeHtml(EnienCMS.sanitizeUrl(it.url))}" alt="${EnienCMS.escapeHtml(it.caption || p.shortTitle)}">
+                                        ${it.caption ? `<span class="be-gal-caption">${EnienCMS.escapeHtml(it.caption)}</span>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+                    `;
+                }
+                if (blk.type === 'text') {
+                    return `
+                        <section class="be-slide-section">
+                            <div class="be-sec-top">
+                                <span class="be-sec-marker">
+                                    <span class="be-dot-red"></span>
+                                    <span class="be-dot-gray"></span>
+                                    ${EnienCMS.escapeHtml(p.categoryLabel)}
+                                </span>
+                                <span class="be-sec-index">0${idx + 1}</span>
+                            </div>
+                            <div class="be-sec-grid">
+                                <h2 class="be-sec-headline">${EnienCMS.escapeHtml(blk.heading || p.headline || p.title)}</h2>
+                                <p class="be-sec-copy">${EnienCMS.escapeHtml(blk.body || '')}</p>
+                            </div>
+                        </section>
+                    `;
+                }
+                if (blk.type === 'embed') {
+                    return toSafeEmbedHtml(blk.url || '');
+                }
+                return '';
+            }).join('');
+        }
+
         function buildCaseStudyCanvas(p) {
             const swatchesHtml = (p.palette || []).map(sw => `
                 <div class="be-swatch">
@@ -677,8 +763,22 @@
             const tagsHtml = (p.tags || []).map(t => `<span class="be-tag">${EnienCMS.escapeHtml(t)}</span>`).join('');
             const mainImg = EnienCMS.sanitizeUrl(p.image) || 'img/project_brand.png';
             const compImg = EnienCMS.sanitizeUrl(p.extraImage) || mainImg;
+            const hasCustomBlocks = Array.isArray(p.blocks) && p.blocks.length > 0;
 
-            return `
+            const bodySlidesHtml = hasCustomBlocks ? `
+                ${buildCustomBlocksHtml(p)}
+                ${(p.highlights && p.highlights.length) || p.headline || p.desc ? `
+                    <section class="be-slide-editorial">
+                        <div class="be-num-list">
+                            ${highlightsHtml}
+                        </div>
+                        <div>
+                            ${p.headline ? `<h2 class="be-sec-headline" style="margin-bottom:14px;">${EnienCMS.escapeHtml(p.headline)}</h2>` : ''}
+                            ${p.desc ? `<p class="be-sec-copy">${EnienCMS.escapeHtml(p.desc)}</p>` : ''}
+                        </div>
+                    </section>
+                ` : ''}
+            ` : `
                 <!-- Slide 1: Full-Bleed Hero Visual -->
                 <div class="be-slide-cover">
                     <img src="${mainImg}" alt="${EnienCMS.escapeHtml(p.title)}">
@@ -743,6 +843,10 @@
                 <div class="be-slide-full crop-right">
                     <img src="${compImg}" alt="Visual pendamping ${EnienCMS.escapeHtml(p.shortTitle)}">
                 </div>
+            `;
+
+            return `
+                ${bodySlidesHtml}
 
                 <!-- Slide 7: Color System, Tools & Specs -->
                 <section class="be-slide-system" id="beModalSystemSection">
