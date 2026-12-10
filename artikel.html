@@ -187,16 +187,16 @@
             <!-- Page Header -->
             <header class="art-header">
                 <div>
-                    <span class="section-label"><span class="label-num">[04]</span> Catatan &amp; Tutorial Desain</span>
-                    <h1 class="art-title">Belajar Efek <em>Visual</em></h1>
+                    <span class="section-label"><span class="label-num">[04]</span> Artikel &amp; Jurnal Desain</span>
+                    <h1 class="art-title">Catatan &amp; <em>Artikel</em></h1>
                 </div>
-                <p class="art-mission">Berbagi catatan langkah demi langkah cara membuat berbagai efek grafis, tekstur, vektor, dan UI — karena ilmu desain paling nikmat saat dibagikan.</p>
+                <p class="art-mission">Berbagi tulisan, pemikiran kreatif, panduan visual, serta catatan eksplorasi desain dan web dari Enien Studio.</p>
             </header>
 
             <!-- Controls: Category Tabs & Live Search -->
             <div class="art-controls">
                 <div class="art-tabs" id="artTabs">
-                    <button type="button" class="art-tab-btn active" data-cat="all">Semua Tutorial</button>
+                    <button type="button" class="art-tab-btn active" data-cat="all">Semua Artikel</button>
                     <button type="button" class="art-tab-btn" data-cat="efek-teks">Efek Teks</button>
                     <button type="button" class="art-tab-btn" data-cat="tekstur">Tekstur &amp; Print</button>
                     <button type="button" class="art-tab-btn" data-cat="ui-web">UI/UX &amp; Web</button>
@@ -346,11 +346,11 @@
                 <div class="art-reader-meta" id="artReaderMeta"></div>
                 <p class="art-reader-intro" id="artReaderIntro"></p>
 
-                <div class="art-steps" id="artReaderSteps"></div>
+                <div class="art-prose" id="artReaderSteps"></div>
 
                 <div class="art-reader-foot">
-                    <span style="font-size: 0.85rem; color: var(--text-tertiary);">Semoga catatan efek ini bermanfaat untuk eksplorasi karyamu!</span>
-                    <button type="button" class="btn btn-outline" id="artShareBtn">Bagikan Tutorial</button>
+                    <span style="font-size: 0.85rem; color: var(--text-tertiary);">Terima kasih telah membaca artikel dari Enien Studio.</span>
+                    <button type="button" class="btn btn-outline" id="artShareBtn">Bagikan Artikel</button>
                 </div>
             </div>
         </article>
@@ -621,21 +621,9 @@
                 <span>·</span>
                 <span>${a.date}</span>
             `;
-            readerIntro.textContent = a.intro;
-
-            readerSteps.innerHTML = (a.steps || []).map((st, i) => `
-                <div class="art-step">
-                    <div class="art-step-head">
-                        <span class="art-step-num">LANGKAH 0${i + 1}</span>
-                        <h4 class="art-step-title">${EnienCMS.escapeHtml(st.title)}</h4>
-                    </div>
-                    <p class="art-step-text">${EnienCMS.escapeHtml(st.text)}</p>
-                    <div class="art-step-param">
-                        <span>${EnienCMS.escapeHtml(st.param)}</span>
-                        <button type="button" class="art-copy-btn" data-copy="${EnienCMS.escapeHtml(st.param)}">Salin Parameter</button>
-                    </div>
-                </div>
-            `).join('');
+            readerIntro.textContent = a.intro || '';
+            readerIntro.style.display = a.intro && a.intro.trim() ? 'block' : 'none';
+            readerSteps.innerHTML = EnienCMS.renderArticleProse(a.content, a.steps);
 
             syncReaderSave(a.id);
             progressBar.style.width = '0%';

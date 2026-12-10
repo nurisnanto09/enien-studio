@@ -570,6 +570,10 @@
             font-size: 0.75rem;
         }
         .adm-pill {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            flex-shrink: 0;
             padding: 4px 10px;
             border-radius: 999px;
             background: var(--violet-glow);
@@ -627,14 +631,29 @@
         /* Overview & Orders */
         .adm-dash-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
+        }
+        @media (max-width: 1024px) {
+            .adm-dash-grid { grid-template-columns: 1fr; }
         }
         .adm-panel-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .adm-panel-head h3 {
+            margin: 0;
+            white-space: nowrap;
+        }
+        .adm-panel-head .adm-btn-sm {
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
             margin-bottom: 14px;
         }
         .adm-panel-head h3 {
@@ -756,6 +775,8 @@
         /* Proyek Portofolio Table / List View */
         .adm-view-switch {
             display: inline-flex;
+            margin-left: auto;
+            flex-shrink: 0;
             background: var(--bg-card);
             border: 1px solid var(--border-hover);
             border-radius: 10px;
@@ -1329,6 +1350,152 @@
             text-overflow: ellipsis;
         }
 
+        .adm-draft-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.07);
+            border: 1px dashed var(--border-violet);
+        }
+        .adm-draft-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px;
+            border-radius: 9px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            max-width: 280px;
+        }
+        .adm-draft-chip img {
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .adm-draft-chip-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .adm-draft-chip-name {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .adm-draft-chip-sub {
+            font-size: 0.68rem;
+            color: var(--violet-400);
+        }
+        .adm-rich-editor {
+            min-height: 340px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-hover);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.96rem;
+            line-height: 1.8;
+            outline: none;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .adm-rich-editor:focus {
+            border-color: var(--violet-500);
+            box-shadow: 0 0 0 3px var(--violet-glow);
+        }
+        .adm-rich-editor:empty::before {
+            content: attr(data-placeholder);
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+        .adm-rich-editor h1 { font-size: 1.65rem; font-weight: 800; margin: 18px 0 8px; line-height: 1.25; }
+        .adm-rich-editor h2 { font-size: 1.35rem; font-weight: 800; margin: 16px 0 8px; line-height: 1.3; }
+        .adm-rich-editor h3 { font-size: 1.12rem; font-weight: 700; margin: 12px 0 6px; line-height: 1.35; }
+        .adm-rich-editor h4 { font-size: 1rem; font-weight: 700; margin: 10px 0 6px; }
+        .adm-rich-editor h5 { font-size: 0.92rem; font-weight: 700; margin: 8px 0 4px; color: var(--text-secondary); }
+        .adm-rich-editor h6 { font-size: 0.84rem; font-weight: 700; margin: 8px 0 4px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.04em; }
+        .adm-rich-editor p {
+            margin: 0 0 12px;
+        }
+        .adm-rich-editor blockquote {
+            margin: 10px 0;
+            padding: 10px 14px;
+            border-left: 3px solid var(--violet-500);
+            background: rgba(139, 92, 246, 0.08);
+            border-radius: 0 8px 8px 0;
+        }
+        .adm-rich-editor ul,
+        .adm-rich-editor ol {
+            padding-left: 22px;
+            margin: 8px 0 12px;
+        }
+        .adm-rich-editor img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 12px auto;
+            display: block;
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: outline var(--transition-fast);
+        }
+        .adm-rich-editor::after {
+            content: '';
+            display: table;
+            clear: both;
+        }
+        .adm-rich-editor img.adm-img-left {
+            float: left;
+            margin: 4px 18px 12px 0;
+        }
+        .adm-rich-editor img.adm-img-center {
+            float: none;
+            margin: 12px auto;
+        }
+        .adm-rich-editor img.adm-img-right {
+            float: right;
+            margin: 4px 0 12px 18px;
+        }
+        .adm-rich-editor img.is-selected-img {
+            outline: 3px solid var(--violet-500);
+            outline-offset: 2px;
+        }
+        .adm-img-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid var(--border-violet);
+            font-size: 0.78rem;
+        }
+        .adm-img-tools-sep {
+            width: 1px;
+            height: 18px;
+            background: var(--border-hover);
+        }
+        .adm-rich-editor code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.86em;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-hover);
+            color: var(--violet-400);
+        }
+
         /* Settings Panel */
         .adm-settings-grid {
             display: grid;
@@ -1634,27 +1801,6 @@
                                 </div>
                             </div>
 
-                            <div>
-                                <div class="adm-side-group-title">Lihat Halaman</div>
-                                <div class="adm-side-list">
-                                    <a href="/" target="_blank" rel="noopener noreferrer" class="adm-side-btn">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                                        <span>Beranda</span>
-                                    </a>
-                                    <a href="/proyek" target="_blank" rel="noopener noreferrer" class="adm-side-btn">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                                        <span>Proyek</span>
-                                    </a>
-                                    <a href="/artikel" target="_blank" rel="noopener noreferrer" class="adm-side-btn">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                                        <span>Artikel</span>
-                                    </a>
-                                    <a href="/katalog" target="_blank" rel="noopener noreferrer" class="adm-side-btn">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                                        <span>Katalog</span>
-                                    </a>
-                                </div>
-                            </div>
                         </nav>
 
                         <div class="adm-side-foot">
@@ -1728,9 +1874,9 @@
                                         <div class="adm-overview-list" id="dashRecentArticles"></div>
                                     </div>
 
-                                    <div class="adm-panel" style="grid-column: 1 / -1;">
+                                    <div class="adm-panel">
                                         <div class="adm-panel-head">
-                                            <h3>Pesanan Masuk Terbaru</h3>
+                                            <h3>Pesanan Terbaru</h3>
                                             <button type="button" class="adm-btn-sm" data-goto-tab="orders">Kelola Pesanan →</button>
                                         </div>
                                         <div class="adm-overview-list" id="dashRecentOrders"></div>
@@ -1760,7 +1906,20 @@
 
                             <!-- Tab: Artikel -->
                             <div id="tabArticles" class="adm-hidden">
-                                <div id="admArticlesGrid" class="adm-list"></div>
+                                <div class="adm-prj-toolbar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                                    <div class="adm-order-filters" id="admArtCatFilters">
+                                        <button type="button" class="adm-tab-btn active" data-art-cat="all">Semua</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="efek-teks">Efek Teks</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="tekstur">Tekstur &amp; Print</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="ui-web">UI/UX &amp; Web</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="vektor">Vektor &amp; Outline</button>
+                                    </div>
+                                    <div class="adm-view-switch" id="admArtViewSwitch">
+                                        <button type="button" class="adm-view-btn active" data-art-view="list">List</button>
+                                        <button type="button" class="adm-view-btn" data-art-view="grid">Grid</button>
+                                    </div>
+                                </div>
+                                <div id="admArticlesGrid"></div>
                             </div>
 
                             <!-- Tab: Data Pesanan -->
@@ -1858,77 +2017,98 @@
     </main>
 
     <!-- ARTICLE EDITOR MODAL -->
-    <div class="adm-modal" id="admArticleModal" role="dialog" aria-modal="true">
-        <form class="adm-modal-dialog" id="admArticleForm">
-            <div class="adm-modal-head">
-                <h2 id="admArticleModalTitle">Tambah Artikel Baru</h2>
-                <button type="button" class="adm-btn-sm" data-close-modal="admArticleModal">✕ Tutup</button>
-            </div>
-            <div class="adm-modal-body">
-                <input type="hidden" id="artOriginalId">
-                <div class="adm-grid-2">
-                    <div class="adm-field">
-                        <label class="adm-label" for="artTitle">Judul Tutorial *</label>
-                        <input type="text" id="artTitle" class="adm-input" required>
-                    </div>
-                    <div class="adm-field">
-                        <label class="adm-label" for="artId">ID / Slug *</label>
-                        <input type="text" id="artId" class="adm-input" placeholder="contoh: efek-neon-3d" required>
-                    </div>
+    <div class="adm-modal be-editor-modal" id="admArticleModal" role="dialog" aria-modal="true">
+        <form class="be-ed-dialog" id="admArticleForm">
+            <input type="hidden" id="artOriginalId">
+            <header class="be-ed-topbar">
+                <div class="be-ed-top-left">
+                    <button type="button" class="adm-btn-sm" data-close-modal="admArticleModal">← Kembali</button>
+                    <span class="adm-side-badge">ARTICLE EDITOR</span>
+                    <span class="be-ed-top-title" id="admArticleModalTitle">Tambah Artikel Baru</span>
                 </div>
-
-                <div class="adm-grid-3">
-                    <div class="adm-field">
-                        <label class="adm-label" for="artCategory">Kategori</label>
-                        <select id="artCategory" class="adm-select">
-                            <option value="efek-teks">Efek Teks</option>
-                            <option value="tekstur">Tekstur &amp; Print</option>
-                            <option value="ui-web">UI/UX &amp; Web</option>
-                            <option value="vektor">Vektor &amp; Outline</option>
-                        </select>
-                    </div>
-                    <div class="adm-field">
-                        <label class="adm-label" for="artLevel">Tingkat Kesulitan</label>
-                        <select id="artLevel" class="adm-select">
-                            <option value="Pemula">Pemula</option>
-                            <option value="Menengah">Menengah</option>
-                            <option value="Lanjutan">Lanjutan</option>
-                        </select>
-                    </div>
-                    <div class="adm-field">
-                        <label class="adm-label" for="artReadTime">Estimasi Baca</label>
-                        <input type="text" id="artReadTime" class="adm-input" value="5 menit baca">
-                    </div>
+                <div class="be-ed-top-right">
+                    <span class="adm-hint" id="artWordStats" style="margin-right:6px;">0 kata · ~1 menit baca</span>
+                    <button type="button" class="adm-btn-sm" id="artPreviewBodyBtn">Preview Artikel</button>
+                    <button type="submit" class="be-ed-save-btn" id="artSaveBtn">Simpan Artikel</button>
                 </div>
+            </header>
 
-                <div class="adm-grid-2">
-                    <div class="adm-field">
-                        <label class="adm-label" for="artTools">Tools</label>
-                        <input type="text" id="artTools" class="adm-input" placeholder="Photoshop / Figma">
-                    </div>
-                    <div class="adm-field">
-                        <label class="adm-label" for="artDate">Tanggal</label>
-                        <div class="adm-img-row">
-                            <input type="text" id="artDate" class="adm-input" placeholder="30 Nov 2026">
-                            <button type="button" class="adm-btn-sm" id="artTodayBtn">Hari Ini</button>
+            <div class="be-ed-shell">
+                <div class="be-ed-canvas-area">
+                    <div class="be-ed-canvas" style="padding:20px;">
+                        <div id="artFormatBar" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;padding:10px;background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:10px;">
+                            <select id="artHeadingSelect" class="adm-btn-sm" title="Gaya Teks / Heading" style="cursor:pointer;">
+                                <option value="p">Paragraf</option>
+                                <option value="h1">Heading 1</option>
+                                <option value="h2">Heading 2</option>
+                                <option value="h3">Heading 3</option>
+                                <option value="h4">Heading 4</option>
+                                <option value="h5">Heading 5</option>
+                                <option value="h6">Heading 6</option>
+                            </select>
+                            <select id="artFontSelect" class="adm-btn-sm" title="Jenis Font" style="cursor:pointer;max-width:138px;">
+                                <option value="">Font Default</option>
+                                <option value="Inter, sans-serif">Inter</option>
+                                <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+                                <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                                <option value="'Space Mono', monospace">Space Mono</option>
+                                <option value="Georgia, serif">Georgia</option>
+                                <option value="monospace">Monospace</option>
+                            </select>
+                            <select id="artFontSizeSelect" class="adm-btn-sm" title="Ukuran Font" style="cursor:pointer;">
+                                <option value="">Ukuran</option>
+                                <option value="12px">12px</option>
+                                <option value="14px">14px</option>
+                                <option value="16px">16px</option>
+                                <option value="18px">18px</option>
+                                <option value="20px">20px</option>
+                                <option value="24px">24px</option>
+                                <option value="28px">28px</option>
+                                <option value="32px">32px</option>
+                            </select>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="bold" title="Tebal"><strong>B</strong></button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="italic" title="Miring"><em>I</em></button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="tab" title="Sisipkan Tab">⇥ Tab</button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="align-left" title="Rata Kiri">≡ Kiri</button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="align-center" title="Rata Tengah">≡ Tengah</button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="align-right" title="Rata Kanan">≡ Kanan</button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="align-justify" title="Rata Kiri-Kanan">≡ Justify</button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="quote">“ Kutipan</button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="list">• Daftar</button>
+                            <button type="button" class="adm-btn-sm" data-art-fmt="code">&lt;/&gt; Kode</button>
+                            <label class="adm-btn-sm" style="cursor:pointer;">
+                                + Upload Gambar
+                                <input type="file" id="artBodyImgUpload" accept="image/*" style="display:none;">
+                            </label>
+                            <button type="button" class="adm-btn-sm" id="artBodyPickDriveBtn">+ Gambar Drive</button>
                         </div>
+                        <div id="artDraftStrip" class="adm-draft-strip adm-hidden"></div>
+                        <div id="artImgTools" class="adm-img-tools adm-hidden">
+                            <span style="font-weight:700;color:var(--violet-400);">Atur Gambar:</span>
+                            <button type="button" class="adm-btn-sm" data-img-size="25">25%</button>
+                            <button type="button" class="adm-btn-sm" data-img-size="50">50%</button>
+                            <button type="button" class="adm-btn-sm" data-img-size="75">75%</button>
+                            <button type="button" class="adm-btn-sm" data-img-size="100">100%</button>
+                            <input type="range" id="artImgWidthRange" min="20" max="100" value="100" style="width:90px;accent-color:var(--violet-500);">
+                            <span id="artImgWidthVal" style="min-width:36px;font-weight:700;">100%</span>
+                            <span class="adm-img-tools-sep"></span>
+                            <button type="button" class="adm-btn-sm" data-img-align="left">Kiri</button>
+                            <button type="button" class="adm-btn-sm" data-img-align="center">Tengah</button>
+                            <button type="button" class="adm-btn-sm" data-img-align="right">Kanan</button>
+                            <span class="adm-img-tools-sep"></span>
+                            <button type="button" class="adm-btn-sm adm-btn-danger" id="artImgDeleteBtn">Hapus</button>
+                        </div>
+                        <div id="artRichEditor" class="adm-rich-editor" style="min-height:540px;max-height:none;" contenteditable="true" data-placeholder="Tulis artikel panjang Anda di sini... Bisa paste (Ctrl+V) atau drag &amp; drop gambar langsung ke kotak ini. Gambar tampil langsung dan baru diunggah ke Google Drive saat klik Simpan Artikel."></div>
+                        <textarea id="artContent" class="adm-hidden"></textarea>
+                        <div id="artContentPreview" class="adm-panel adm-hidden" style="min-height:540px;"></div>
                     </div>
                 </div>
 
-                <div class="adm-field">
-                    <label class="adm-label" for="artExcerpt">Ringkasan Singkat (Card Excerpt)</label>
-                    <textarea id="artExcerpt" class="adm-textarea" style="min-height:66px;"></textarea>
-                </div>
-
-                <div class="adm-field">
-                    <label class="adm-label" for="artIntro">Paragraf Pembuka (Reader Intro)</label>
-                    <textarea id="artIntro" class="adm-textarea"></textarea>
-                </div>
-
-                <!-- Visual Cover Builder -->
-                <div class="adm-panel" style="padding:16px;margin-bottom:16px;">
-                    <div class="adm-grid-3">
-                        <div class="adm-field" style="margin-bottom:0;">
+                <aside class="be-ed-sidebar">
+                    <div class="be-ed-side-details">
+                        <div class="be-ed-side-title">Cover &amp; Visual Artikel</div>
+                        <div class="adm-preview-box" id="artVisualPreview" style="margin-top:0;margin-bottom:10px;"></div>
+                        <div class="adm-field">
                             <label class="adm-label" for="artPreset">Preset Visual Cover</label>
                             <select id="artPreset" class="adm-select">
                                 <option value="chrome">Chrome Metalik</option>
@@ -1941,12 +2121,12 @@
                                 <option value="custom">Custom HTML</option>
                             </select>
                         </div>
-                        <div class="adm-field" style="margin-bottom:0;">
+                        <div class="adm-field">
                             <label class="adm-label" for="artPresetLabel">Teks Demo</label>
                             <input type="text" id="artPresetLabel" class="adm-input" value="CHROME">
                         </div>
-                        <div class="adm-field" style="margin-bottom:0;">
-                            <label class="adm-label" for="artPresetImg">URL Gambar (jika gambar)</label>
+                        <div class="adm-field">
+                            <label class="adm-label" for="artPresetImg">URL Gambar</label>
                             <div class="adm-img-row">
                                 <input type="text" id="artPresetImg" class="adm-input" value="img/hands_outline_wide.png">
                                 <label class="adm-btn-sm" style="cursor:pointer;white-space:nowrap;">
@@ -1956,26 +2136,68 @@
                                 <button type="button" class="adm-btn-sm" id="artPickDriveImgBtn" style="white-space:nowrap;">Drive</button>
                             </div>
                         </div>
+                        <div class="adm-field adm-hidden" id="artCustomHtmlWrap">
+                            <label class="adm-label" for="artVisualHtml">HTML Visual Demo</label>
+                            <textarea id="artVisualHtml" class="adm-textarea" style="min-height:66px;"></textarea>
+                        </div>
                     </div>
-                    <div class="adm-field adm-hidden" id="artCustomHtmlWrap" style="margin-top:12px;margin-bottom:0;">
-                        <label class="adm-label" for="artVisualHtml">HTML Visual Demo</label>
-                        <textarea id="artVisualHtml" class="adm-textarea" style="min-height:66px;"></textarea>
-                    </div>
-                    <div class="adm-preview-box" id="artVisualPreview"></div>
-                </div>
 
-                <!-- Steps Repeater -->
-                <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                        <label class="adm-label" style="margin:0;">Langkah-langkah Tutorial</label>
-                        <button type="button" class="adm-btn-sm" id="artAddStepBtn">+ Tambah Langkah</button>
+                    <div class="be-ed-side-details">
+                        <div class="be-ed-side-title">Info Artikel</div>
+                        <div class="adm-field">
+                            <label class="adm-label" for="artTitle">Judul Tutorial *</label>
+                            <input type="text" id="artTitle" class="adm-input" required>
+                        </div>
+                        <div class="adm-field">
+                            <label class="adm-label" for="artId">ID / Slug *</label>
+                            <input type="text" id="artId" class="adm-input" placeholder="contoh: efek-neon-3d" required>
+                        </div>
+                        <div class="adm-grid-2">
+                            <div class="adm-field">
+                                <label class="adm-label" for="artCategory">Kategori</label>
+                                <select id="artCategory" class="adm-select">
+                                    <option value="efek-teks">Efek Teks</option>
+                                    <option value="tekstur">Tekstur &amp; Print</option>
+                                    <option value="ui-web">UI/UX &amp; Web</option>
+                                    <option value="vektor">Vektor &amp; Outline</option>
+                                </select>
+                            </div>
+                            <div class="adm-field">
+                                <label class="adm-label" for="artLevel">Kesulitan</label>
+                                <select id="artLevel" class="adm-select">
+                                    <option value="Pemula">Pemula</option>
+                                    <option value="Menengah">Menengah</option>
+                                    <option value="Lanjutan">Lanjutan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="adm-grid-2">
+                            <div class="adm-field">
+                                <label class="adm-label" for="artReadTime">Estimasi Baca</label>
+                                <input type="text" id="artReadTime" class="adm-input" value="5 menit baca">
+                            </div>
+                            <div class="adm-field">
+                                <label class="adm-label" for="artTools">Tools</label>
+                                <input type="text" id="artTools" class="adm-input" placeholder="Photoshop / Figma">
+                            </div>
+                        </div>
+                        <div class="adm-field">
+                            <label class="adm-label" for="artDate">Tanggal</label>
+                            <div class="adm-img-row">
+                                <input type="text" id="artDate" class="adm-input" placeholder="30 Nov 2026">
+                                <button type="button" class="adm-btn-sm" id="artTodayBtn">Hari Ini</button>
+                            </div>
+                        </div>
+                        <div class="adm-field">
+                            <label class="adm-label" for="artExcerpt">Ringkasan Singkat</label>
+                            <textarea id="artExcerpt" class="adm-textarea" style="min-height:66px;"></textarea>
+                        </div>
+                        <div class="adm-field" style="margin-bottom:0;">
+                            <label class="adm-label" for="artIntro">Paragraf Pembuka</label>
+                            <textarea id="artIntro" class="adm-textarea" style="min-height:74px;"></textarea>
+                        </div>
                     </div>
-                    <div class="adm-repeater" id="artStepsRepeater"></div>
-                </div>
-            </div>
-            <div class="adm-modal-foot">
-                <button type="button" class="adm-btn-sm" data-close-modal="admArticleModal">Batal</button>
-                <button type="submit" class="adm-btn-sm adm-btn-primary" id="artSaveBtn">Simpan Artikel</button>
+                </aside>
             </div>
         </form>
     </div>
@@ -2364,6 +2586,8 @@
         let orderStatusFilter = 'all';
         let projectCatFilter = 'all';
         let projectViewMode = 'list';
+        let articleCatFilter = 'all';
+        let articleViewMode = 'list';
         let stepDrafts = [];
         let highlightDrafts = [];
         let paletteDrafts = [];
@@ -2496,12 +2720,8 @@
             loginView.classList.remove('adm-hidden');
         });
 
-        // Auto bypass login screen when running locally (password stays active when hosted)
-        const isLocalEnv = ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
-            || window.location.protocol === 'file:';
-
-        // Auto resume session if already logged in during this tab session, or auto-enter in local env
-        if (adminPassword || isLocalEnv) {
+        // Auto resume session if already logged in during this tab session
+        if (adminPassword) {
             enterDashboard();
         } else {
             updateConnectionBadge();
@@ -2696,7 +2916,7 @@
                             <div class="adm-overview-title">${EnienCMS.escapeHtml(a.title)}</div>
                             <div class="adm-overview-meta">${EnienCMS.escapeHtml(a.categoryLabel)} · ${EnienCMS.escapeHtml(a.level)} · ${EnienCMS.escapeHtml(a.date || '')}</div>
                         </div>
-                        <span class="adm-pill">${(a.steps || []).length} langkah</span>
+                        <span class="adm-pill">${EnienCMS.escapeHtml(a.readTime || 'Artikel')}</span>
                     </div>
                 `).join('') : '<p class="adm-hint">Belum ada artikel.</p>';
             }
@@ -2718,28 +2938,94 @@
                 }).join('') : '<p class="adm-hint">Belum ada data pesanan masuk. Pesanan dari halaman Katalog atau input manual akan muncul di sini.</p>';
             }
 
-            // Render Articles
-            const filteredArt = articles.filter(a =>
-                !q || a.title.toLowerCase().includes(q) || a.id.toLowerCase().includes(q) || (a.categoryLabel || '').toLowerCase().includes(q)
-            );
-            articlesGrid.innerHTML = filteredArt.length ? filteredArt.map(a => `
-                <article class="adm-card">
-                    <div class="adm-card-media">${a.visualHtml || ''}</div>
-                    <div class="adm-card-body">
-                        <div class="adm-card-top">
-                            <span class="adm-pill">${EnienCMS.escapeHtml(a.categoryLabel)}</span>
-                            <span style="color:var(--text-tertiary);">${EnienCMS.escapeHtml(a.level)} · ${(a.steps || []).length} langkah</span>
+        document.querySelectorAll('[data-art-cat]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                articleCatFilter = btn.getAttribute('data-art-cat');
+                document.querySelectorAll('[data-art-cat]').forEach(b => b.classList.toggle('active', b === btn));
+                renderDashboard();
+            });
+        });
+
+        document.querySelectorAll('[data-art-view]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                articleViewMode = btn.getAttribute('data-art-view');
+                document.querySelectorAll('[data-art-view]').forEach(b => b.classList.toggle('active', b === btn));
+                renderDashboard();
+            });
+        });
+
+        // Render Articles (List / Table default atau Grid)
+            const filteredArt = articles.filter(a => {
+                if (articleCatFilter !== 'all' && a.category !== articleCatFilter) return false;
+                if (!q) return true;
+                return (a.title || '').toLowerCase().includes(q)
+                    || (a.id || '').toLowerCase().includes(q)
+                    || (a.categoryLabel || '').toLowerCase().includes(q);
+            });
+            if (!filteredArt.length) {
+                articlesGrid.className = '';
+                articlesGrid.innerHTML = '<div class="adm-panel"><p>Tidak ada artikel yang cocok. Klik <strong>+ Tambah Artikel</strong> di kanan atas untuk membuat artikel baru.</p></div>';
+            } else if (articleViewMode === 'grid') {
+                articlesGrid.className = 'adm-list';
+                articlesGrid.innerHTML = filteredArt.map(a => `
+                    <article class="adm-card">
+                        <div class="adm-card-media">${a.visualHtml || ''}</div>
+                        <div class="adm-card-body">
+                            <div class="adm-card-top">
+                                <span class="adm-pill">${EnienCMS.escapeHtml(a.categoryLabel)}</span>
+                                <span style="color:var(--text-tertiary);">${EnienCMS.escapeHtml(a.level)} · ${EnienCMS.escapeHtml(a.readTime || 'Artikel')}</span>
+                            </div>
+                            <h3 class="adm-card-title">${EnienCMS.escapeHtml(a.title)}</h3>
+                            <p class="adm-card-meta">${EnienCMS.escapeHtml(a.tools)} · ${EnienCMS.escapeHtml(a.date)}</p>
+                            <div class="adm-card-actions">
+                                <button type="button" class="adm-btn-sm adm-btn-primary" data-edit-art="${EnienCMS.escapeHtml(a.id)}">Edit</button>
+                                <button type="button" class="adm-btn-sm" data-dup-art="${EnienCMS.escapeHtml(a.id)}">Duplikat</button>
+                                <button type="button" class="adm-btn-sm adm-btn-danger" data-del-art="${EnienCMS.escapeHtml(a.id)}">Hapus</button>
+                            </div>
                         </div>
-                        <h3 class="adm-card-title">${EnienCMS.escapeHtml(a.title)}</h3>
-                        <p class="adm-card-meta">${EnienCMS.escapeHtml(a.tools)} · ${EnienCMS.escapeHtml(a.date)}</p>
-                        <div class="adm-card-actions">
-                            <button type="button" class="adm-btn-sm adm-btn-primary" data-edit-art="${EnienCMS.escapeHtml(a.id)}">Edit</button>
-                            <button type="button" class="adm-btn-sm" data-dup-art="${EnienCMS.escapeHtml(a.id)}">Duplikat</button>
-                            <button type="button" class="adm-btn-sm adm-btn-danger" data-del-art="${EnienCMS.escapeHtml(a.id)}">Hapus</button>
-                        </div>
-                    </div>
-                </article>
-            `).join('') : '<p style="color:var(--text-secondary);">Tidak ada artikel yang cocok.</p>';
+                    </article>
+                `).join('');
+            } else {
+                articlesGrid.className = 'adm-table-wrap';
+                articlesGrid.innerHTML = `
+                    <table class="adm-prj-table">
+                        <thead>
+                            <tr>
+                                <th>Artikel</th>
+                                <th>Kategori</th>
+                                <th>Level &amp; Baca</th>
+                                <th>Tanggal</th>
+                                <th style="text-align:right;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filteredArt.map(a => `
+                                <tr>
+                                    <td>
+                                        <div class="adm-prj-cell-main">
+                                            <div class="adm-prj-thumb" style="overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--bg-secondary);">${a.visualHtml || ''}</div>
+                                            <div>
+                                                <div class="adm-prj-row-title">${EnienCMS.escapeHtml(a.title)}</div>
+                                                <div class="adm-prj-row-sub">${EnienCMS.escapeHtml(a.tools || '-')} · ${EnienCMS.escapeHtml(a.id)}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="adm-pill">${EnienCMS.escapeHtml(a.categoryLabel)}</span></td>
+                                    <td class="adm-prj-metrics"><strong>${EnienCMS.escapeHtml(a.level || 'Pemula')}</strong><br><span>${EnienCMS.escapeHtml(a.readTime || 'Artikel')}</span></td>
+                                    <td><span class="adm-hint">${EnienCMS.escapeHtml(a.date || '-')}</span></td>
+                                    <td>
+                                        <div class="adm-order-actions" style="justify-content:flex-end;flex-wrap:nowrap;">
+                                            <button type="button" class="adm-btn-sm adm-btn-primary" style="padding:7px;" title="Edit" aria-label="Edit" data-edit-art="${EnienCMS.escapeHtml(a.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                            <button type="button" class="adm-btn-sm" style="padding:7px;" title="Duplikat" aria-label="Duplikat" data-dup-art="${EnienCMS.escapeHtml(a.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                                            <button type="button" class="adm-btn-sm adm-btn-danger" style="padding:7px;" title="Hapus" aria-label="Hapus" data-del-art="${EnienCMS.escapeHtml(a.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
 
             // Render Projects (List / Table default atau Grid)
             const filteredPrj = projects.filter(p => {
@@ -2810,10 +3096,10 @@
                                         <td class="adm-prj-metrics"><strong>#${Number(p.featuredRank) || 99}</strong> · ${Number(p.year) || 2026}<br><span>${Number(p.likes) || 0} likes · ${Number(p.views) || 0} views</span></td>
                                         <td><span class="adm-hint">${blkCount ? blkCount + ' blok Behance' : 'Template bawaan'}</span></td>
                                         <td>
-                                            <div class="adm-order-actions" style="justify-content:flex-end;">
-                                                <button type="button" class="adm-btn-sm adm-btn-primary" data-edit-prj="${EnienCMS.escapeHtml(p.id)}">Edit</button>
-                                                <button type="button" class="adm-btn-sm" data-dup-prj="${EnienCMS.escapeHtml(p.id)}">Duplikat</button>
-                                                <button type="button" class="adm-btn-sm adm-btn-danger" data-del-prj="${EnienCMS.escapeHtml(p.id)}">Hapus</button>
+                                            <div class="adm-order-actions" style="justify-content:flex-end;flex-wrap:nowrap;">
+                                                <button type="button" class="adm-btn-sm adm-btn-primary" style="padding:7px;" title="Edit" aria-label="Edit" data-edit-prj="${EnienCMS.escapeHtml(p.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+                                                <button type="button" class="adm-btn-sm" style="padding:7px;" title="Duplikat" aria-label="Duplikat" data-dup-prj="${EnienCMS.escapeHtml(p.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                                                <button type="button" class="adm-btn-sm adm-btn-danger" style="padding:7px;" title="Hapus" aria-label="Hapus" data-del-prj="${EnienCMS.escapeHtml(p.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
                                             </div>
                                         </td>
                                     </tr>
@@ -2916,7 +3202,9 @@
         // Modal Close Handlers
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.getElementById(btn.getAttribute('data-close-modal')).classList.remove('open');
+                const modalId = btn.getAttribute('data-close-modal');
+                document.getElementById(modalId).classList.remove('open');
+                if (modalId === 'admArticleModal') clearArticleDrafts();
             });
         });
 
@@ -2931,7 +3219,168 @@
         const artVisualHtml = document.getElementById('artVisualHtml');
         const artCustomHtmlWrap = document.getElementById('artCustomHtmlWrap');
         const artVisualPreview = document.getElementById('artVisualPreview');
-        const artStepsRepeater = document.getElementById('artStepsRepeater');
+        const artRichEditor = document.getElementById('artRichEditor');
+        const artContentInput = document.getElementById('artContent');
+        const artContentPreview = document.getElementById('artContentPreview');
+        const artPreviewBodyBtn = document.getElementById('artPreviewBodyBtn');
+        const artWordStats = document.getElementById('artWordStats');
+        const artDraftStrip = document.getElementById('artDraftStrip');
+        let artBodyPreviewMode = false;
+        const artPendingImages = new Map();
+        let artDraftSeq = 0;
+
+        function clearArticleDrafts() {
+            artPendingImages.forEach(entry => {
+                try { URL.revokeObjectURL(entry.previewUrl); } catch (_) {}
+            });
+            artPendingImages.clear();
+            renderArtDraftStrip();
+        }
+
+        function getArticleDraftUrlMap() {
+            const map = {};
+            artPendingImages.forEach((entry, token) => {
+                map[token] = entry.previewUrl;
+            });
+            return map;
+        }
+
+        function insertRichHtmlAtCursor(html) {
+            artRichEditor.focus();
+            if (document.queryCommandSupported && document.queryCommandSupported('insertHTML')) {
+                document.execCommand('insertHTML', false, html);
+            } else {
+                artRichEditor.insertAdjacentHTML('beforeend', html);
+            }
+            updateArtWordStats();
+        }
+
+        function insertRichImage(src, alt, draftToken) {
+            const tokenAttr = draftToken ? ` data-draft-token="${EnienCMS.escapeHtml(draftToken)}"` : '';
+            const safeAlt = EnienCMS.escapeHtml(alt || 'Gambar');
+            const safeSrc = EnienCMS.escapeHtml(src);
+            insertRichHtmlAtCursor(`<p><img src="${safeSrc}" alt="${safeAlt}" data-align="center" data-width="100" class="adm-img-center" style="width:100%;"${tokenAttr}></p><p><br></p>`);
+        }
+
+        function inlineNodeToMd(node) {
+            if (!node) return '';
+            if (node.nodeType === Node.TEXT_NODE) {
+                return node.nodeValue || '';
+            }
+            if (node.nodeType !== Node.ELEMENT_NODE) return '';
+            const tag = node.tagName.toLowerCase();
+            if (tag === 'br') return '\n';
+            if (tag === 'img') {
+                const token = node.getAttribute('data-draft-token') || node.getAttribute('src') || '';
+                const alt = (node.getAttribute('alt') || 'gambar').replace(/[\[\]|]/g, '');
+                const align = node.getAttribute('data-align') || 'center';
+                const width = Number(node.getAttribute('data-width')) || 100;
+                const meta = [alt];
+                if (align && align !== 'center') meta.push('align=' + align);
+                if (width && width !== 100) meta.push('width=' + width);
+                return `\n\n![${meta.join('|')}](${token})\n\n`;
+            }
+            const inner = Array.from(node.childNodes).map(inlineNodeToMd).join('');
+            if (tag === 'strong' || tag === 'b') return inner.trim() ? `**${inner}**` : '';
+            if (tag === 'em' || tag === 'i') return inner.trim() ? `*${inner}*` : '';
+            if (tag === 'code') return inner.trim() ? `\`${inner}\`` : '';
+            if (tag === 'a') {
+                const href = node.getAttribute('href') || '';
+                return href ? `[${inner}](${href})` : inner;
+            }
+            if (tag === 'span') {
+                const st = [];
+                if (node.style && node.style.fontFamily) st.push('font-family:' + node.style.fontFamily);
+                if (node.style && node.style.fontSize) st.push('font-size:' + node.style.fontSize);
+                if (st.length && inner.trim()) return `<span style="${st.join(';')}">${inner}</span>`;
+            }
+            return inner;
+        }
+
+        function richEditorToMarkdown() {
+            const blocks = [];
+            Array.from(artRichEditor.childNodes).forEach(node => {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    const txt = (node.nodeValue || '').trim();
+                    if (txt) blocks.push(txt);
+                    return;
+                }
+                if (node.nodeType !== Node.ELEMENT_NODE) return;
+                const tag = node.tagName.toLowerCase();
+                const align = (node.style && node.style.textAlign) ? node.style.textAlign.trim() : '';
+                const validAlign = ['left', 'center', 'right', 'justify'].includes(align) ? align : '';
+                if (/^h[1-6]$/.test(tag)) {
+                    const txt = inlineNodeToMd(node).trim();
+                    if (txt) {
+                        if (validAlign) blocks.push(`<${tag} style="text-align:${validAlign}">${txt}</${tag}>`);
+                        else blocks.push('#'.repeat(Number(tag[1])) + ' ' + txt);
+                    }
+                } else if (tag === 'blockquote') {
+                    const txt = inlineNodeToMd(node).trim().split('\n').map(l => '> ' + l).join('\n');
+                    if (txt) blocks.push(txt);
+                } else if (tag === 'ul') {
+                    const items = Array.from(node.children).map(li => '- ' + inlineNodeToMd(li).trim()).filter(Boolean);
+                    if (items.length) blocks.push(items.join('\n'));
+                } else if (tag === 'ol') {
+                    const items = Array.from(node.children).map((li, i) => `${i + 1}. ` + inlineNodeToMd(li).trim()).filter(Boolean);
+                    if (items.length) blocks.push(items.join('\n'));
+                } else if (tag === 'figure') {
+                    const img = node.querySelector('img');
+                    if (img) blocks.push(inlineNodeToMd(img).trim());
+                } else if (tag === 'img') {
+                    blocks.push(inlineNodeToMd(node).trim());
+                } else if (tag === 'hr') {
+                    blocks.push('---');
+                } else {
+                    const txt = inlineNodeToMd(node).trim();
+                    if (txt) {
+                        if (validAlign) blocks.push(`<p style="text-align:${validAlign}">${txt}</p>`);
+                        else blocks.push(txt);
+                    }
+                }
+            });
+            return blocks.join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
+        }
+
+        function renderArtDraftStrip() {
+            if (!artDraftStrip) return;
+            const entries = Array.from(artPendingImages.values());
+            if (!entries.length) {
+                artDraftStrip.classList.add('adm-hidden');
+                artDraftStrip.innerHTML = '';
+                return;
+            }
+            artDraftStrip.classList.remove('adm-hidden');
+            artDraftStrip.innerHTML = entries.map(entry => `
+                <div class="adm-draft-chip">
+                    <img src="${EnienCMS.escapeHtml(entry.previewUrl)}" alt="${EnienCMS.escapeHtml(entry.name)}">
+                    <div class="adm-draft-chip-info">
+                        <div class="adm-draft-chip-name">${EnienCMS.escapeHtml(entry.name)}</div>
+                        <div class="adm-draft-chip-sub">Draft · masuk Drive saat Simpan</div>
+                    </div>
+                    ${entry.kind === 'body' ? `<button type="button" class="adm-btn-sm" data-art-draft-insert="${EnienCMS.escapeHtml(entry.token)}" title="Sisipkan ulang ke teks">+</button>` : ''}
+                    <button type="button" class="adm-btn-sm adm-btn-danger" data-art-draft-del="${EnienCMS.escapeHtml(entry.token)}" title="Hapus draft">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function stageArticleImage(file, kind) {
+            if (!file) return null;
+            const prefix = kind === 'cover' ? 'draft://cover-' : 'draft://img-';
+            const token = prefix + (++artDraftSeq);
+            const cleanName = (file.name || 'gambar').replace(/\.[^.]+$/, '');
+            const previewUrl = URL.createObjectURL(file);
+            artPendingImages.set(token, {
+                token,
+                kind: kind || 'body',
+                file,
+                name: file.name || ('gambar-' + artDraftSeq + '.png'),
+                label: cleanName,
+                previewUrl
+            });
+            renderArtDraftStrip();
+            return token;
+        }
 
         artTitleInput.addEventListener('input', () => {
             if (!document.getElementById('artOriginalId').value) {
@@ -2948,35 +3397,33 @@
         function syncArticleVisualPreview() {
             const preset = artPresetSelect.value;
             artCustomHtmlWrap.classList.toggle('adm-hidden', preset !== 'custom');
-            const html = preset === 'custom'
+            const rawImg = artPresetImg.value;
+            const draftEntry = artPendingImages.get(rawImg.trim());
+            const previewImg = draftEntry ? draftEntry.previewUrl : rawImg;
+            const savedHtml = preset === 'custom'
                 ? artVisualHtml.value
-                : EnienCMS.buildVisualPresetHtml(preset, artPresetLabel.value, artPresetImg.value);
-            if (preset !== 'custom') artVisualHtml.value = html;
-            artVisualPreview.innerHTML = html;
+                : EnienCMS.buildVisualPresetHtml(preset, artPresetLabel.value, rawImg);
+            if (preset !== 'custom') artVisualHtml.value = savedHtml;
+            const previewHtml = preset === 'custom'
+                ? artVisualHtml.value
+                : EnienCMS.buildVisualPresetHtml(preset, artPresetLabel.value, previewImg);
+            artVisualPreview.innerHTML = previewHtml;
         }
         [artPresetSelect, artPresetLabel, artPresetImg, artVisualHtml].forEach(el => {
             el.addEventListener('input', syncArticleVisualPreview);
             el.addEventListener('change', syncArticleVisualPreview);
         });
-        document.getElementById('artImgUpload').addEventListener('change', async (e) => {
+        document.getElementById('artImgUpload').addEventListener('change', (e) => {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            showToast('Mengunggah gambar...');
-            try {
-                const uploaded = await uploadMediaToDrive(file);
-                if (uploaded && uploaded.url) {
-                    artPresetImg.value = uploaded.imageUrl || uploaded.url;
-                    if (artPresetSelect.value !== 'outline' && artPresetSelect.value !== 'image') {
-                        artPresetSelect.value = 'image';
-                    }
-                    syncArticleVisualPreview();
-                    showToast('Gambar artikel siap dipakai!');
-                }
-            } catch (err) {
-                showToast('Upload gagal: ' + err.message);
-            } finally {
-                e.target.value = '';
+            const token = stageArticleImage(file, 'cover');
+            artPresetImg.value = token;
+            if (artPresetSelect.value !== 'outline' && artPresetSelect.value !== 'image') {
+                artPresetSelect.value = 'image';
             }
+            syncArticleVisualPreview();
+            showToast('Cover masuk draft editor (diunggah ke Drive saat Simpan Artikel).');
+            e.target.value = '';
         });
         document.getElementById('artPickDriveImgBtn').addEventListener('click', () => {
             openMediaPicker('image', (item) => {
@@ -2989,61 +3436,278 @@
             });
         });
 
-        function renderStepDrafts() {
-            artStepsRepeater.innerHTML = stepDrafts.map((st, idx) => `
-                <div class="adm-rep-item">
-                    <div class="adm-rep-head">
-                        <span>LANGKAH 0${idx + 1}</span>
-                        <div class="adm-rep-tools">
-                            <button type="button" class="adm-btn-sm" data-step-up="${idx}">↑</button>
-                            <button type="button" class="adm-btn-sm" data-step-down="${idx}">↓</button>
-                            <button type="button" class="adm-btn-sm adm-btn-danger" data-step-del="${idx}">Hapus</button>
-                        </div>
-                    </div>
-                    <div class="adm-field">
-                        <label class="adm-label">Judul Langkah</label>
-                        <input type="text" class="adm-input" data-step-field="title" data-step-idx="${idx}" value="${EnienCMS.escapeHtml(st.title)}">
-                    </div>
-                    <div class="adm-field">
-                        <label class="adm-label">Penjelasan</label>
-                        <textarea class="adm-textarea" style="min-height:60px;" data-step-field="text" data-step-idx="${idx}">${EnienCMS.escapeHtml(st.text)}</textarea>
-                    </div>
-                    <div class="adm-field" style="margin-bottom:0;">
-                        <label class="adm-label">Parameter / Resep (bisa disalin user)</label>
-                        <input type="text" class="adm-input" data-step-field="param" data-step-idx="${idx}" value="${EnienCMS.escapeHtml(st.param)}">
-                    </div>
-                </div>
-            `).join('');
+        function updateArtWordStats() {
+            const text = [
+                document.getElementById('artIntro').value,
+                artRichEditor.innerText || ''
+            ].join(' ').trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const mins = Math.max(1, Math.round(words / 200));
+            if (artWordStats) artWordStats.textContent = `${words} kata · ~${mins} menit baca`;
         }
 
-        artStepsRepeater.addEventListener('input', (e) => {
-            const idx = e.target.getAttribute('data-step-idx');
-            const field = e.target.getAttribute('data-step-field');
-            if (idx !== null && field) stepDrafts[Number(idx)][field] = e.target.value;
-        });
-        artStepsRepeater.addEventListener('click', (e) => {
-            const up = e.target.getAttribute('data-step-up');
-            const down = e.target.getAttribute('data-step-down');
-            const del = e.target.getAttribute('data-step-del');
-            if (up !== null && Number(up) > 0) {
-                const i = Number(up);
-                [stepDrafts[i - 1], stepDrafts[i]] = [stepDrafts[i], stepDrafts[i - 1]];
-                renderStepDrafts();
-            } else if (down !== null && Number(down) < stepDrafts.length - 1) {
-                const i = Number(down);
-                [stepDrafts[i + 1], stepDrafts[i]] = [stepDrafts[i], stepDrafts[i + 1]];
-                renderStepDrafts();
-            } else if (del !== null) {
-                stepDrafts.splice(Number(del), 1);
-                renderStepDrafts();
+        artRichEditor.addEventListener('input', updateArtWordStats);
+        document.getElementById('artIntro').addEventListener('input', updateArtWordStats);
+
+        // ─── Rich Editor Image Resize & Alignment ───
+        const artImgTools = document.getElementById('artImgTools');
+        const artImgWidthRange = document.getElementById('artImgWidthRange');
+        const artImgWidthVal = document.getElementById('artImgWidthVal');
+        let selectedRichImg = null;
+
+        function clearSelectedRichImg() {
+            artRichEditor.querySelectorAll('img.is-selected-img').forEach(im => im.classList.remove('is-selected-img'));
+            selectedRichImg = null;
+            if (artImgTools) artImgTools.classList.add('adm-hidden');
+        }
+
+        function syncImgToolsUI(img) {
+            if (!img || !artImgTools) return;
+            const w = Number(img.getAttribute('data-width')) || 100;
+            const align = img.getAttribute('data-align') || 'center';
+            artImgWidthRange.value = w;
+            artImgWidthVal.textContent = w + '%';
+            artImgTools.querySelectorAll('[data-img-size]').forEach(b => {
+                b.classList.toggle('adm-btn-primary', Number(b.getAttribute('data-img-size')) === w);
+            });
+            artImgTools.querySelectorAll('[data-img-align]').forEach(b => {
+                b.classList.toggle('adm-btn-primary', b.getAttribute('data-img-align') === align);
+            });
+            artImgTools.classList.remove('adm-hidden');
+        }
+
+        function applyRichImgStyle(img, widthPct, align) {
+            if (!img) return;
+            const w = Math.min(100, Math.max(20, Number(widthPct) || 100));
+            const al = ['left', 'center', 'right'].includes(align) ? align : 'center';
+            img.setAttribute('data-width', String(w));
+            img.setAttribute('data-align', al);
+            img.style.width = w + '%';
+            img.classList.remove('adm-img-left', 'adm-img-center', 'adm-img-right');
+            img.classList.add('adm-img-' + al);
+            const fig = img.closest('figure');
+            if (fig) {
+                fig.style.width = w + '%';
+                fig.classList.remove('align-left', 'align-center', 'align-right');
+                fig.classList.add('align-' + al);
+            }
+            syncImgToolsUI(img);
+        }
+
+        artRichEditor.addEventListener('click', (e) => {
+            const img = e.target.closest('img');
+            if (img && artRichEditor.contains(img)) {
+                clearSelectedRichImg();
+                selectedRichImg = img;
+                img.classList.add('is-selected-img');
+                syncImgToolsUI(img);
+            } else {
+                clearSelectedRichImg();
             }
         });
-        document.getElementById('artAddStepBtn').addEventListener('click', () => {
-            stepDrafts.push({ title: '', text: '', param: '' });
-            renderStepDrafts();
+
+        artImgTools.addEventListener('click', (e) => {
+            if (!selectedRichImg) return;
+            const sizeBtn = e.target.closest('[data-img-size]');
+            if (sizeBtn) {
+                applyRichImgStyle(selectedRichImg, sizeBtn.getAttribute('data-img-size'), selectedRichImg.getAttribute('data-align') || 'center');
+                return;
+            }
+            const alignBtn = e.target.closest('[data-img-align]');
+            if (alignBtn) {
+                applyRichImgStyle(selectedRichImg, selectedRichImg.getAttribute('data-width') || 100, alignBtn.getAttribute('data-img-align'));
+                return;
+            }
+            if (e.target.closest('#artImgDeleteBtn')) {
+                const fig = selectedRichImg.closest('figure');
+                if (fig) fig.remove();
+                else selectedRichImg.remove();
+                clearSelectedRichImg();
+                updateArtWordStats();
+            }
+        });
+
+        artImgWidthRange.addEventListener('input', () => {
+            if (!selectedRichImg) return;
+            applyRichImgStyle(selectedRichImg, artImgWidthRange.value, selectedRichImg.getAttribute('data-align') || 'center');
+        });
+
+        function wrapRichSelectionStyle(styleProp, styleVal) {
+            artRichEditor.focus();
+            const sel = window.getSelection();
+            if (!sel || !sel.rangeCount) return;
+            const range = sel.getRangeAt(0);
+            if (!artRichEditor.contains(range.commonAncestorContainer)) return;
+            if (range.collapsed) return;
+            const span = document.createElement('span');
+            span.style[styleProp] = styleVal;
+            try {
+                range.surroundContents(span);
+            } catch (err) {
+                const frag = range.extractContents();
+                span.appendChild(frag);
+                range.insertNode(span);
+            }
+            updateArtWordStats();
+        }
+
+        const artHeadingSelect = document.getElementById('artHeadingSelect');
+        if (artHeadingSelect) {
+            artHeadingSelect.addEventListener('change', () => {
+                const val = artHeadingSelect.value || 'p';
+                artRichEditor.focus();
+                document.execCommand('formatBlock', false, `<${val}>`);
+                updateArtWordStats();
+            });
+        }
+        const artFontSelect = document.getElementById('artFontSelect');
+        if (artFontSelect) {
+            artFontSelect.addEventListener('change', () => {
+                if (artFontSelect.value) wrapRichSelectionStyle('fontFamily', artFontSelect.value);
+                artFontSelect.value = '';
+            });
+        }
+        const artFontSizeSelect = document.getElementById('artFontSizeSelect');
+        if (artFontSizeSelect) {
+            artFontSizeSelect.addEventListener('change', () => {
+                if (artFontSizeSelect.value) wrapRichSelectionStyle('fontSize', artFontSizeSelect.value);
+                artFontSizeSelect.value = '';
+            });
+        }
+
+        artRichEditor.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                insertRichHtmlAtCursor('&nbsp;&nbsp;&nbsp;&nbsp;');
+                updateArtWordStats();
+            }
+        });
+
+        document.querySelectorAll('[data-art-fmt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const fmt = btn.getAttribute('data-art-fmt');
+                artRichEditor.focus();
+                if (fmt === 'bold') document.execCommand('bold', false, null);
+                else if (fmt === 'italic') document.execCommand('italic', false, null);
+                else if (fmt === 'tab') insertRichHtmlAtCursor('&nbsp;&nbsp;&nbsp;&nbsp;');
+                else if (fmt === 'align-left') document.execCommand('justifyLeft', false, null);
+                else if (fmt === 'align-center') document.execCommand('justifyCenter', false, null);
+                else if (fmt === 'align-right') document.execCommand('justifyRight', false, null);
+                else if (fmt === 'align-justify') document.execCommand('justifyFull', false, null);
+                else if (fmt === 'quote') document.execCommand('formatBlock', false, '<blockquote>');
+                else if (fmt === 'list') document.execCommand('insertUnorderedList', false, null);
+                else if (fmt === 'code') {
+                    const sel = window.getSelection();
+                    const txt = (sel && sel.toString()) || 'kode';
+                    insertRichHtmlAtCursor(`<code>${EnienCMS.escapeHtml(txt)}</code>`);
+                }
+                updateArtWordStats();
+            });
+        });
+
+        document.getElementById('artBodyImgUpload').addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            files.forEach(file => {
+                const token = stageArticleImage(file, 'body');
+                const entry = artPendingImages.get(token);
+                if (entry) insertRichImage(entry.previewUrl, entry.label, token);
+            });
+            showToast(`${files.length} gambar tampil di editor (masuk Drive saat Simpan).`);
+            e.target.value = '';
+        });
+
+        artRichEditor.addEventListener('paste', (e) => {
+            const items = Array.from((e.clipboardData && e.clipboardData.items) || []);
+            const imgFiles = items.filter(it => it.type && it.type.startsWith('image/')).map(it => it.getAsFile()).filter(Boolean);
+            if (!imgFiles.length) return;
+            e.preventDefault();
+            imgFiles.forEach(file => {
+                const token = stageArticleImage(file, 'body');
+                const entry = artPendingImages.get(token);
+                if (entry) insertRichImage(entry.previewUrl, entry.label, token);
+            });
+            showToast('Gambar di-paste ke editor (masuk Drive saat Simpan).');
+        });
+
+        artRichEditor.addEventListener('dragover', (e) => {
+            if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                e.preventDefault();
+            }
+        });
+        artRichEditor.addEventListener('drop', (e) => {
+            const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []).filter(f => f.type && f.type.startsWith('image/'));
+            if (!files.length) return;
+            e.preventDefault();
+            files.forEach(file => {
+                const token = stageArticleImage(file, 'body');
+                const entry = artPendingImages.get(token);
+                if (entry) insertRichImage(entry.previewUrl, entry.label, token);
+            });
+            showToast(`${files.length} gambar tampil di editor (masuk Drive saat Simpan).`);
+        });
+
+        if (artDraftStrip) {
+            artDraftStrip.addEventListener('click', (e) => {
+                const insBtn = e.target.closest('[data-art-draft-insert]');
+                if (insBtn) {
+                    const token = insBtn.getAttribute('data-art-draft-insert');
+                    const entry = artPendingImages.get(token);
+                    if (entry) insertRichImage(entry.previewUrl, entry.label, token);
+                    return;
+                }
+                const delBtn = e.target.closest('[data-art-draft-del]');
+                if (delBtn) {
+                    const token = delBtn.getAttribute('data-art-draft-del');
+                    const entry = artPendingImages.get(token);
+                    artRichEditor.querySelectorAll('img[data-draft-token]').forEach(img => {
+                        if (img.getAttribute('data-draft-token') === token) {
+                            const p = img.closest('p');
+                            if (p && p.innerText.trim() === '') p.remove();
+                            else img.remove();
+                        }
+                    });
+                    if (entry) {
+                        try { URL.revokeObjectURL(entry.previewUrl); } catch (_) {}
+                        artPendingImages.delete(token);
+                    }
+                    if (artPresetImg.value.trim() === token) {
+                        artPresetImg.value = 'img/hands_outline_wide.png';
+                        syncArticleVisualPreview();
+                    }
+                    renderArtDraftStrip();
+                    updateArtWordStats();
+                    if (artBodyPreviewMode) {
+                        artContentPreview.innerHTML = `<div class="art-prose" style="margin-bottom:0;">${EnienCMS.renderArticleProse(richEditorToMarkdown(), [], getArticleDraftUrlMap())}</div>`;
+                    }
+                }
+            });
+        }
+
+        document.getElementById('artBodyPickDriveBtn').addEventListener('click', () => {
+            openMediaPicker('image', (item) => {
+                const imgUrl = item.imageUrl || item.url;
+                const label = (item.name || 'Gambar').replace(/\.[^.]+$/, '');
+                insertRichImage(imgUrl, label, '');
+                showToast('Gambar Drive disisipkan ke editor!');
+            });
+        });
+
+        artPreviewBodyBtn.addEventListener('click', () => {
+            artBodyPreviewMode = !artBodyPreviewMode;
+            artPreviewBodyBtn.textContent = artBodyPreviewMode ? 'Kembali Edit Teks' : 'Preview Artikel';
+            if (artBodyPreviewMode) {
+                artContentPreview.innerHTML = `<div class="art-prose" style="margin-bottom:0;">${EnienCMS.renderArticleProse(richEditorToMarkdown(), [], getArticleDraftUrlMap())}</div>`;
+                artRichEditor.classList.add('adm-hidden');
+                artContentPreview.classList.remove('adm-hidden');
+            } else {
+                artContentPreview.classList.add('adm-hidden');
+                artRichEditor.classList.remove('adm-hidden');
+            }
         });
 
         function openArticleModal(item, isDuplicate) {
+            clearArticleDrafts();
             document.getElementById('admArticleModalTitle').textContent = item && !isDuplicate ? 'Edit Artikel' : 'Tambah Artikel Baru';
             document.getElementById('artOriginalId').value = item && !isDuplicate ? item.id : '';
             artTitleInput.value = item ? (isDuplicate ? item.title + ' (Salinan)' : item.title) : '';
@@ -3065,10 +3729,16 @@
             }
             syncArticleVisualPreview();
 
-            stepDrafts = item && Array.isArray(item.steps) && item.steps.length
-                ? EnienCMS.clone(item.steps)
-                : [{ title: 'Siapkan Kanvas & Layer Dasar', text: '', param: '' }];
-            renderStepDrafts();
+            const bodyText = item
+                ? (String(item.content || '').trim() || EnienCMS.articleStepsToMarkdown(item.steps))
+                : '';
+            artContentInput.value = bodyText;
+            artRichEditor.innerHTML = bodyText ? EnienCMS.renderArticleProse(bodyText, []) : '';
+            artBodyPreviewMode = false;
+            artPreviewBodyBtn.textContent = 'Preview Artikel';
+            artRichEditor.classList.remove('adm-hidden');
+            artContentPreview.classList.add('adm-hidden');
+            updateArtWordStats();
             artModal.classList.add('open');
         }
 
@@ -3076,29 +3746,56 @@
             e.preventDefault();
             const cat = document.getElementById('artCategory').value;
             const originalId = document.getElementById('artOriginalId').value.trim();
-            const item = {
-                id: artIdInput.value.trim(),
-                featured: false,
-                category: cat,
-                categoryLabel: EnienCMS.ARTICLE_CATEGORIES[cat] || cat,
-                level: document.getElementById('artLevel').value,
-                readTime: document.getElementById('artReadTime').value.trim(),
-                tools: document.getElementById('artTools').value.trim(),
-                date: document.getElementById('artDate').value.trim(),
-                title: artTitleInput.value.trim(),
-                excerpt: document.getElementById('artExcerpt').value.trim(),
-                intro: document.getElementById('artIntro').value.trim(),
-                visualHtml: artVisualHtml.value.trim(),
-                steps: stepDrafts.filter(s => s.title.trim() || s.text.trim())
-            };
+            let contentVal = richEditorToMarkdown();
+            let coverImgVal = artPresetImg.value.trim();
+            let visualHtmlVal = artVisualHtml.value.trim();
+
+            const usedDraftTokens = Array.from(artPendingImages.keys()).filter(tok =>
+                contentVal.includes(tok) || coverImgVal === tok || visualHtmlVal.includes(tok)
+            );
 
             if (EnienCMS.getGasUrl() && !ensureGasPassword()) return;
 
             const btn = document.getElementById('artSaveBtn');
             btn.disabled = true;
-            btn.textContent = 'Menyimpan...';
+            btn.textContent = usedDraftTokens.length ? 'Mengunggah gambar...' : 'Menyimpan...';
 
             try {
+                for (let i = 0; i < usedDraftTokens.length; i++) {
+                    const tok = usedDraftTokens[i];
+                    const entry = artPendingImages.get(tok);
+                    if (!entry) continue;
+                    showToast(`Mengunggah gambar ${i + 1}/${usedDraftTokens.length} ke Drive...`);
+                    const uploaded = await uploadMediaToDrive(entry.file);
+                    const finalUrl = (uploaded && (uploaded.imageUrl || uploaded.url)) || '';
+                    if (finalUrl) {
+                        contentVal = contentVal.split(tok).join(finalUrl);
+                        if (coverImgVal === tok) coverImgVal = finalUrl;
+                        visualHtmlVal = visualHtmlVal.split(tok).join(finalUrl);
+                    }
+                }
+                artContentInput.value = contentVal;
+                artPresetImg.value = coverImgVal;
+                artVisualHtml.value = visualHtmlVal;
+
+                btn.textContent = 'Menyimpan...';
+                const item = {
+                    id: artIdInput.value.trim(),
+                    featured: false,
+                    category: cat,
+                    categoryLabel: EnienCMS.ARTICLE_CATEGORIES[cat] || cat,
+                    level: document.getElementById('artLevel').value,
+                    readTime: document.getElementById('artReadTime').value.trim(),
+                    tools: document.getElementById('artTools').value.trim(),
+                    date: document.getElementById('artDate').value.trim(),
+                    title: artTitleInput.value.trim(),
+                    excerpt: document.getElementById('artExcerpt').value.trim(),
+                    intro: document.getElementById('artIntro').value.trim(),
+                    visualHtml: visualHtmlVal,
+                    content: contentVal,
+                    steps: []
+                };
+
                 if (EnienCMS.getGasUrl()) {
                     const res = await EnienCMS.gasPost({
                         action: 'upsertArticle',
@@ -3114,6 +3811,7 @@
                     else articles.unshift(item);
                 }
                 EnienCMS.saveLocalArticles(articles);
+                clearArticleDrafts();
                 artModal.classList.remove('open');
                 renderDashboard();
                 showToast('Artikel berhasil disimpan!');
@@ -3127,6 +3825,30 @@
 
         // ─── BEHANCE-STYLE PROJECT EDITOR ───
         const prjModal = document.getElementById('admProjectModal');
+        const prjPendingMedia = new Map();
+        let prjDraftSeq = 0;
+
+        function clearProjectDrafts() {
+            prjPendingMedia.forEach(entry => {
+                if (entry.previewUrl) URL.revokeObjectURL(entry.previewUrl);
+            });
+            prjPendingMedia.clear();
+        }
+
+        function stageProjectMedia(file) {
+            if (!file) return '';
+            const token = 'draft://prj-' + (++prjDraftSeq);
+            const previewUrl = URL.createObjectURL(file);
+            prjPendingMedia.set(token, { token, file, name: file.name || ('media-' + prjDraftSeq), previewUrl });
+            return token;
+        }
+
+        function resolvePrjDisplayUrl(url) {
+            const raw = String(url || '').trim();
+            const entry = prjPendingMedia.get(raw);
+            return entry ? entry.previewUrl : raw;
+        }
+
         const prjForm = document.getElementById('admProjectForm');
         const prjTitleInput = document.getElementById('prjTitle');
         const prjIdInput = document.getElementById('prjId');
@@ -3804,19 +4526,13 @@
             if (mediaUploadIdx !== null) {
                 const file = e.target.files && e.target.files[0];
                 if (!file) return;
-                showToast('Mengunggah media ke Google Drive...');
-                try {
-                    const uploaded = await uploadMediaToDrive(file);
-                    if (uploaded && blockDrafts[Number(mediaUploadIdx)]) {
-                        blockDrafts[Number(mediaUploadIdx)].url = uploaded.embedUrl || uploaded.url;
-                        renderBlockCanvas();
-                        showToast('Media terunggah ke Drive & link terpasang!');
-                    }
-                } catch (err) {
-                    showToast('Upload gagal: ' + err.message);
-                } finally {
-                    e.target.value = '';
+                const token = stageProjectMedia(file);
+                if (token && blockDrafts[Number(mediaUploadIdx)]) {
+                    blockDrafts[Number(mediaUploadIdx)].url = token;
+                    renderBlockCanvas();
+                    showToast('Media masuk draft lokal (diunggah ke Drive saat Simpan Proyek).');
                 }
+                e.target.value = '';
                 return;
             }
             const imgUploadIdx = e.target.getAttribute('data-blk-img-upload');
@@ -4042,6 +4758,33 @@
             btn.textContent = 'Menyimpan...';
 
             try {
+                const uploadedMap = new Map();
+                async function resolveSaveUrl(rawUrl) {
+                    const u = String(rawUrl || '').trim();
+                    if (!u.startsWith('draft://prj-')) return rawUrl;
+                    if (uploadedMap.has(u)) return uploadedMap.get(u);
+                    const entry = prjPendingMedia.get(u);
+                    if (!entry || !entry.file) return rawUrl;
+                    btn.textContent = `Mengunggah ${entry.name}...`;
+                    const up = await uploadMediaToDrive(entry.file);
+                    const finalUrl = (up && (up.embedUrl || up.url)) || rawUrl;
+                    uploadedMap.set(u, finalUrl);
+                    return finalUrl;
+                }
+                item.image = await resolveSaveUrl(item.image);
+                for (let bi = 0; bi < item.blocks.length; bi++) {
+                    const blk = item.blocks[bi];
+                    if (blk && blk.url) blk.url = await resolveSaveUrl(blk.url);
+                    if (blk && Array.isArray(blk.items)) {
+                        for (let gi = 0; gi < blk.items.length; gi++) {
+                            if (blk.items[gi] && blk.items[gi].url) {
+                                blk.items[gi].url = await resolveSaveUrl(blk.items[gi].url);
+                            }
+                        }
+                    }
+                }
+                btn.textContent = 'Menyimpan...';
+
                 if (EnienCMS.getGasUrl()) {
                     const res = await EnienCMS.gasPost({
                         action: 'upsertProject',

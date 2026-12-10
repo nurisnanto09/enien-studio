@@ -18,7 +18,7 @@ const MEDIA_FOLDER_NAME = 'Enien Studio Media';
 
 const ARTICLE_HEADERS = [
   'id', 'featured', 'category', 'categoryLabel', 'level', 'readTime',
-  'tools', 'date', 'title', 'excerpt', 'intro', 'visualHtml', 'steps_json', 'updatedAt'
+  'tools', 'date', 'title', 'excerpt', 'intro', 'visualHtml', 'steps_json', 'updatedAt', 'content'
 ];
 
 const PROJECT_HEADERS = [
@@ -89,7 +89,8 @@ function readArticles_() {
       intro: String(r[10] || ''),
       visualHtml: String(r[11] || ''),
       steps: safeJsonParse_(r[12], []),
-      updatedAt: String(r[13] || '')
+      updatedAt: String(r[13] || ''),
+      content: String(r[14] || '')
     }));
 }
 
@@ -181,7 +182,8 @@ function articleToRow_(item) {
     String(item.intro || ''),
     String(item.visualHtml || ''),
     JSON.stringify(Array.isArray(item.steps) ? item.steps : []),
-    new Date().toISOString()
+    new Date().toISOString(),
+    String(item.content || '')
   ];
 }
 

@@ -500,6 +500,193 @@
         return '';
     }
 
+    function articleStepsToMarkdown(steps) {
+        if (!Array.isArray(steps) || !steps.length) return '';
+        return steps.map(st => {
+            const parts = [];
+            if (st.title) parts.push('## ' + String(st.title).trim());
+            if (st.text) parts.push(String(st.text).trim());
+            if (st.param) parts.push('> **Catatan / Parameter:** `' + String(st.param).trim() + '`');
+            return parts.join('\n\n');
+        }).filter(Boolean).join('\n\n');
+    }
+
+    function formatInlineProse_(escapedText) {
+        return escapedText
+            .replace(/&lt;span style=(?:&quot;|&#39;)([^&]+)(?:&quot;|&#39;)&gt;([\s\S]*?)&lt;\/span&gt;/g, function (_, rawStyle, inner) {
+                const safeProps = [];
+                rawStyle.split(';').forEach(function (decl) {
+                    const idx = decl.indexOf(':');
+                    if (idx === -1) return;
+                    const prop = decl.slice(0, idx).trim().toLowerCase();
+                    const val = decl.slice(idx + 1).trim();
+                    if (prop === 'font-family' && /^[a-zA-Z0-9\s,'"-]+$/.test(val)) {
+                        safeProps.push('font-family:' + val);
+                    } else if (prop === 'font-size' && /^\d{1,2}px$/.test(val)) {
+                        safeProps.push('font-size:' + val);
+                    }
+                });
+                return safeProps.length ? '<span style="' + escapeHtml(safeProps.join(';')) + '">' + inner + '</span>' : inner;
+            })
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, rawUrl) {
+                const decoded = rawUrl.replace(/&amp;/g, '&');
+                const safe = sanitizeUrl(decoded);
+                if (!safe) return label;
+                return '<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+            });
+    }
+
+    function renderArticleProse(rawContent, fallbackSteps, draftMap) {
+        const source = String(rawContent || '').trim() || articleStepsToMarkdown(fallbackSteps);
+        if (!source) return '<p>Belum ada isi artikel.</p>';
+
+        const lines = source.replace(/\r\n/g, '\n').split('\n');
+        const out = [];
+        let listType = '';
+        let listItems = [];
+        let quoteLines = [];
+        let paraLines = [];
+
+        function flushPara() {
+            if (!paraLines.length) return;
+            const html = paraLines.map(l => formatInlineProse_(escapeHtml(l))).join('<br>');
+            out.push('<p>' + html + '</p>');
+            paraLines = [];
+        }
+
+        function flushList() {
+            if (!listItems.length) return;
+            const tag = listType === 'ol' ? 'ol' : 'ul';
+            out.push('<' + tag + '>' + listItems.map(it => '<li>' + formatInlineProse_(escapeHtml(it)) + '</li>').join('') + '</' + tag + '>');
+            listItems = [];
+            listType = '';
+        }
+
+        function flushQuote() {
+            if (!quoteLines.length) return;
+            const html = quoteLines.map(l => formatInlineProse_(escapeHtml(l))).join('<br>');
+            out.push('<blockquote>' + html + '</blockquote>');
+            quoteLines = [];
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            const trimmed = line.trim();
+
+            if (!trimmed) {
+                flushPara();
+                flushList();
+                flushQuote();
+                continue;
+            }
+
+            if (/^---+$/.test(trimmed)) {
+                flushPara();
+                flushList();
+                flushQuote();
+                out.push('<hr>');
+                continue;
+            }
+
+            const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+            if (imgMatch) {
+                flushPara();
+                flushList();
+                flushQuote();
+                const rawImgUrl = String(imgMatch[2] || '').trim();
+                const draftUrl = (draftMap && rawImgUrl.indexOf('draft://') === 0 && draftMap[rawImgUrl]) ? String(draftMap[rawImgUrl]) : '';
+                const isSafeDraft = /^(blob:|data:image\/)/i.test(draftUrl);
+                const safeSrc = isSafeDraft ? draftUrl : sanitizeUrl(rawImgUrl);
+                if (safeSrc) {
+                    const rawMeta = String(imgMatch[1] || '');
+                    let align = 'center';
+                    let widthPct = 100;
+                    const cleanAltParts = [];
+                    rawMeta.split('|').forEach(part => {
+                        const p = part.trim();
+                        if (/^align=(left|center|right)$/i.test(p)) {
+                            align = p.split('=')[1].toLowerCase();
+                        } else if (/^width=(\d{1,3})$/i.test(p)) {
+                            const n = Number(p.split('=')[1]);
+                            if (n >= 15 && n <= 100) widthPct = n;
+                        } else if (p) {
+                            cleanAltParts.push(p);
+                        }
+                    });
+                    const alt = escapeHtml(cleanAltParts.join(' | '));
+                    out.push(
+                        '<figure class="art-prose-fig align-' + align + '" style="width:' + widthPct + '%;max-width:100%;">' +
+                        '<img src="' + escapeHtml(safeSrc) + '" alt="' + alt + '" data-align="' + align + '" data-width="' + widthPct + '" loading="lazy">' +
+                        (alt ? '<figcaption>' + alt + '</figcaption>' : '') +
+                        '</figure>'
+                    );
+                }
+                continue;
+            }
+
+            const alignedMatch = trimmed.match(/^<(p|h[1-6])\s+style=["']text-align:(left|center|right|justify)["']>([\s\S]+)<\/\1>$/i);
+            if (alignedMatch) {
+                flushPara();
+                flushList();
+                flushQuote();
+                const tag = alignedMatch[1].toLowerCase();
+                const align = alignedMatch[2].toLowerCase();
+                out.push('<' + tag + ' style="text-align:' + align + ';">' + formatInlineProse_(escapeHtml(alignedMatch[3])) + '</' + tag + '>');
+                continue;
+            }
+
+            const hMatch = trimmed.match(/^(#{1,6})\s+(.+)$/);
+            if (hMatch) {
+                flushPara();
+                flushList();
+                flushQuote();
+                const tag = 'h' + hMatch[1].length;
+                out.push('<' + tag + '>' + formatInlineProse_(escapeHtml(hMatch[2])) + '</' + tag + '>');
+                continue;
+            }
+
+            const qMatch = trimmed.match(/^>\s?(.*)$/);
+            if (qMatch) {
+                flushPara();
+                flushList();
+                quoteLines.push(qMatch[1]);
+                continue;
+            }
+
+            const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
+            if (ulMatch) {
+                flushPara();
+                flushQuote();
+                if (listType && listType !== 'ul') flushList();
+                listType = 'ul';
+                listItems.push(ulMatch[1]);
+                continue;
+            }
+
+            const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+            if (olMatch) {
+                flushPara();
+                flushQuote();
+                if (listType && listType !== 'ol') flushList();
+                listType = 'ol';
+                listItems.push(olMatch[1]);
+                continue;
+            }
+
+            flushList();
+            flushQuote();
+            paraLines.push(trimmed);
+        }
+
+        flushPara();
+        flushList();
+        flushQuote();
+        return out.join('\n');
+    }
+
     function buildVisualPresetHtml(preset, label, imageUrl) {
         const safeLabel = escapeHtml(label || 'ENIEN');
         const safeImg = sanitizeUrl(imageUrl || 'img/hands_outline_wide.png');
@@ -686,6 +873,8 @@
         setGasUrl,
         escapeHtml,
         sanitizeUrl,
+        articleStepsToMarkdown,
+        renderArticleProse,
         buildVisualPresetHtml,
         getCachedArticles,
         getCachedProjects,
