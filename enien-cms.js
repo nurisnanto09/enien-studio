@@ -5,7 +5,7 @@
 (function (global) {
     // Tempel URL Web App GAS Anda di sini agar semua pengunjung langsung mendapat update terbaru:
     // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw7KEvtkpVcAqohll_P19CEf8nFxIPFcMbi5AOHXfoFD2cCamuMd2eBeJwJw9p-arT2Zg/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjUYLRLfsUgX0qiuWqRm-Ajv7bq0N96YXSNM54lTStLqAzU-lJVZNVTCMqHR_tdu-aKA/exec';
 
     const STORAGE_KEYS = {
         GAS_URL: 'enien-gas-url',
