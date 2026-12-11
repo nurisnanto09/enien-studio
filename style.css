@@ -4827,7 +4827,7 @@ footer {
     display: none;
     justify-content: center;
     overflow-y: auto;
-    padding: 28px 18px 60px;
+    padding: 0 18px 60px;
 }
 
 .art-modal.open {
@@ -4841,7 +4841,8 @@ footer {
     height: fit-content;
     background: var(--bg-secondary);
     border: 1px solid var(--border-hover);
-    border-radius: 20px;
+    border-top: none;
+    border-radius: 0 0 20px 20px;
     overflow: clip;
     box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
 }
