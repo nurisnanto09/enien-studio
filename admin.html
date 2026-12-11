@@ -2601,6 +2601,7 @@
         let projectViewMode = 'list';
         let articleCatFilter = 'all';
         let articleViewMode = 'list';
+        let articleReadsMap = {};
         let stepDrafts = [];
         let highlightDrafts = [];
         let paletteDrafts = [];
@@ -2991,7 +2992,7 @@
                                 <span style="color:var(--text-tertiary);">${EnienCMS.escapeHtml(a.level)} · ${EnienCMS.escapeHtml(a.readTime || 'Artikel')}</span>
                             </div>
                             <h3 class="adm-card-title">${EnienCMS.escapeHtml(a.title)}</h3>
-                            <p class="adm-card-meta">${EnienCMS.escapeHtml(a.tools)} · ${EnienCMS.escapeHtml(a.date)}</p>
+                            <p class="adm-card-meta">${EnienCMS.escapeHtml(a.tools)} · ${EnienCMS.escapeHtml(a.date)} · <span title="Jumlah pembaca" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>${articleReadsMap[a.id] || 0}</span></p>
                             <div class="adm-card-actions">
                                 <button type="button" class="adm-btn-sm adm-btn-primary" data-edit-art="${EnienCMS.escapeHtml(a.id)}">Edit</button>
                                 <button type="button" class="adm-btn-sm" data-dup-art="${EnienCMS.escapeHtml(a.id)}">Duplikat</button>
@@ -3026,7 +3027,7 @@
                                         </div>
                                     </td>
                                     <td><span class="adm-pill">${EnienCMS.escapeHtml(a.categoryLabel)}</span></td>
-                                    <td class="adm-prj-metrics"><strong>${EnienCMS.escapeHtml(a.level || 'Pemula')}</strong><br><span>${EnienCMS.escapeHtml(a.readTime || 'Artikel')}</span></td>
+                                    <td class="adm-prj-metrics"><strong>${EnienCMS.escapeHtml(a.level || 'Pemula')}</strong> · <span title="Jumlah pembaca" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>${articleReadsMap[a.id] || 0}</span><br><span>${EnienCMS.escapeHtml(a.readTime || 'Artikel')}</span></td>
                                     <td><span class="adm-hint">${EnienCMS.escapeHtml(a.date || '-')}</span></td>
                                     <td>
                                         <div class="adm-order-actions" style="justify-content:flex-end;flex-wrap:nowrap;">

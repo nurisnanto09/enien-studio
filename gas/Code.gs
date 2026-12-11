@@ -63,7 +63,9 @@ function getVisitStats_() {
     }
   });
   const topArticles = Object.keys(artMap).map(k => artMap[k]).sort((a, b) => b.reads - a.reads).slice(0, 5);
-  return { totalVisits, todayVisits, articleReads, topArticles };
+  const readsByArticle = {};
+  Object.keys(artMap).forEach(k => { readsByArticle[k] = artMap[k].reads; });
+  return { totalVisits, todayVisits, articleReads, topArticles, readsByArticle };
 }
 
 function getAdminPassword_() {
