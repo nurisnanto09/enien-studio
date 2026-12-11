@@ -5,7 +5,7 @@
 (function (global) {
     // Tempel URL Web App GAS Anda di sini agar semua pengunjung langsung mendapat update terbaru:
     // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjUYLRLfsUgX0qiuWqRm-Ajv7bq0N96YXSNM54lTStLqAzU-lJVZNVTCMqHR_tdu-aKA/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzWF7Z_rFvePXiMQm3C8vhdKCy943a6ZMvid2_-s7p6O10AegVWm4-xVVemt7sKKZ4Qmg/exec';
 
     const STORAGE_KEYS = {
         GAS_URL: 'enien-gas-url',
@@ -862,7 +862,35 @@
         throw new Error((data && data.error) || 'Gagal mengambil data proyek');
     }
 
+    function trackVisit(type, targetId, targetTitle) {
+        try {
+            const base = getGasUrl();
+            if (!base) return;
+            const kind = type === 'article' ? 'article' : 'page';
+            const tid = String(targetId || location.pathname || '/');
+            const key = 'enien_vis_' + kind + '_' + tid;
+            if (sessionStorage.getItem(key)) return;
+            sessionStorage.setItem(key, '1');
+            gasPost({
+                action: 'trackVisit',
+                type: kind,
+                targetId: tid,
+                targetTitle: String(targetTitle || document.title || ''),
+                page: location.pathname || '/'
+            }).catch(function () {});
+        } catch (err) {}
+    }
+
+    if (typeof document !== 'undefined' && !/\/admin(\.html)?$/i.test(location.pathname || '')) {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { trackVisit('page', location.pathname, document.title); });
+        } else {
+            trackVisit('page', location.pathname, document.title);
+        }
+    }
+
     global.EnienCMS = {
+        trackVisit,
         DEFAULT_GAS_URL,
         ARTICLE_CATEGORIES,
         PROJECT_CATEGORIES,

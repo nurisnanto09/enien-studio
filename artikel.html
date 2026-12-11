@@ -201,6 +201,10 @@
                     <button type="button" class="art-tab-btn" data-cat="tekstur">Tekstur &amp; Print</button>
                     <button type="button" class="art-tab-btn" data-cat="ui-web">UI/UX &amp; Web</button>
                     <button type="button" class="art-tab-btn" data-cat="vektor">Vektor &amp; Outline</button>
+            <button type="button" class="art-tab-btn" data-cat="daily">Daily</button>
+            <button type="button" class="art-tab-btn" data-cat="tips">Tips &amp; Trik</button>
+            <button type="button" class="art-tab-btn" data-cat="jurnal">Jurnal</button>
+            <button type="button" class="art-tab-btn" data-cat="insight">Insight</button>
                     <button type="button" class="art-tab-btn" data-cat="saved">Tersimpan</button>
                 </div>
                 <div class="art-search-wrap">
@@ -607,6 +611,7 @@
             if (idx < 0 || idx >= currentList.length) return;
             activeModalIdx = idx;
             const a = currentList[idx];
+            if (window.EnienCMS && EnienCMS.trackVisit) EnienCMS.trackVisit('article', a.id, a.title);
 
             readerCat.textContent = a.categoryLabel;
             readerLevel.textContent = a.level;

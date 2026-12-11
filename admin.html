@@ -1852,6 +1852,11 @@
                                         <div class="adm-stat-value" id="statOrders">0</div>
                                     </div>
                                     <div class="adm-stat-card">
+                                        <div class="adm-stat-label">Pengunjung (Hari Ini / Total)</div>
+                                        <div class="adm-stat-value" id="statVisits">0 / 0</div>
+                                        <div class="adm-hint" id="statArticleReads" style="margin-top:4px;">0 pembaca artikel</div>
+                                    </div>
+                                    <div class="adm-stat-card">
                                         <div class="adm-stat-label">Backend Status</div>
                                         <div class="adm-stat-value" id="statBackend" style="font-size:1.05rem;margin-top:10px;">Lokal</div>
                                     </div>
@@ -1913,6 +1918,10 @@
                                         <button type="button" class="adm-tab-btn" data-art-cat="tekstur">Tekstur &amp; Print</button>
                                         <button type="button" class="adm-tab-btn" data-art-cat="ui-web">UI/UX &amp; Web</button>
                                         <button type="button" class="adm-tab-btn" data-art-cat="vektor">Vektor &amp; Outline</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="daily">Daily</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="tips">Tips &amp; Trik</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="jurnal">Jurnal</button>
+                                        <button type="button" class="adm-tab-btn" data-art-cat="insight">Insight</button>
                                     </div>
                                     <div class="adm-view-switch" id="admArtViewSwitch">
                                         <button type="button" class="adm-view-btn active" data-art-view="list">List</button>
@@ -2106,24 +2115,24 @@
 
                 <aside class="be-ed-sidebar">
                     <div class="be-ed-side-details">
-                        <div class="be-ed-side-title">Cover &amp; Visual Artikel</div>
+                        <div class="be-ed-side-title">Cover Artikel</div>
                         <div class="adm-preview-box" id="artVisualPreview" style="margin-top:0;margin-bottom:10px;"></div>
-                        <div class="adm-field">
+                        <div class="adm-field adm-hidden">
                             <label class="adm-label" for="artPreset">Preset Visual Cover</label>
                             <select id="artPreset" class="adm-select">
+                                <option value="image" selected>Cover Gambar Penuh</option>
                                 <option value="chrome">Chrome Metalik</option>
                                 <option value="halftone">Halftone Retro</option>
                                 <option value="glass">Glassmorphism Card</option>
                                 <option value="noise">Film Grain Noise</option>
                                 <option value="duotone">Duotone Poster</option>
                                 <option value="outline">Outline Glow (Gambar)</option>
-                                <option value="image">Cover Gambar Penuh</option>
                                 <option value="custom">Custom HTML</option>
                             </select>
                         </div>
-                        <div class="adm-field">
+                        <div class="adm-field adm-hidden">
                             <label class="adm-label" for="artPresetLabel">Teks Demo</label>
-                            <input type="text" id="artPresetLabel" class="adm-input" value="CHROME">
+                            <input type="text" id="artPresetLabel" class="adm-input" value="ENIEN">
                         </div>
                         <div class="adm-field">
                             <label class="adm-label" for="artPresetImg">URL Gambar</label>
@@ -2160,6 +2169,10 @@
                                     <option value="tekstur">Tekstur &amp; Print</option>
                                     <option value="ui-web">UI/UX &amp; Web</option>
                                     <option value="vektor">Vektor &amp; Outline</option>
+                                    <option value="daily">Daily</option>
+                                    <option value="tips">Tips &amp; Trik</option>
+                                    <option value="jurnal">Jurnal</option>
+                                    <option value="insight">Insight</option>
                                 </select>
                             </div>
                             <div class="adm-field">
@@ -2610,6 +2623,8 @@
         const statArticles = document.getElementById('statArticles');
         const statProjects = document.getElementById('statProjects');
         const statOrders = document.getElementById('statOrders');
+        const statVisits = document.getElementById('statVisits');
+        const statArticleReads = document.getElementById('statArticleReads');
         const statBackend = document.getElementById('statBackend');
         const searchInput = document.getElementById('admSearchInput');
         const tabBtns = document.querySelectorAll('[data-adm-tab]');

@@ -32,6 +32,40 @@ const ORDER_HEADERS = [
   'price', 'channel', 'status', 'note', 'createdAt', 'updatedAt'
 ];
 
+const VISIT_HEADERS = [
+  'id', 'type', 'targetId', 'targetTitle', 'page', 'visitedAt'
+];
+
+function getVisitStats_() {
+  const sheet = getOrCreateSheet_('Visits', VISIT_HEADERS);
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return { totalVisits: 0, todayVisits: 0, articleReads: 0, topArticles: [] };
+  const rows = sheet.getRange(2, 1, lastRow - 1, VISIT_HEADERS.length).getValues();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  let totalVisits = 0;
+  let todayVisits = 0;
+  let articleReads = 0;
+  const artMap = {};
+  rows.forEach(r => {
+    const type = String(r[1] || 'page');
+    const targetId = String(r[2] || '');
+    const targetTitle = String(r[3] || '');
+    const visitedAt = String(r[5] || '');
+    if (type === 'article') {
+      articleReads++;
+      if (targetId) {
+        if (!artMap[targetId]) artMap[targetId] = { id: targetId, title: targetTitle || targetId, reads: 0 };
+        artMap[targetId].reads++;
+      }
+    } else {
+      totalVisits++;
+      if (visitedAt.slice(0, 10) === todayStr) todayVisits++;
+    }
+  });
+  const topArticles = Object.keys(artMap).map(k => artMap[k]).sort((a, b) => b.reads - a.reads).slice(0, 5);
+  return { totalVisits, todayVisits, articleReads, topArticles };
+}
+
 function getAdminPassword_() {
   const props = PropertiesService.getScriptProperties();
   return props.getProperty('ADMIN_PASSWORD') || DEFAULT_ADMIN_PASSWORD;
@@ -337,6 +371,24 @@ function doPost(e) {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
     const body = JSON.parse(raw);
     const action = body && body.action;
+
+    if (action === 'getVisitStats') {
+      return jsonOutput_({ ok: true, stats: getVisitStats_() });
+    }
+
+    // Public visit & article read tracking (no admin password required)
+    if (action === 'trackVisit') {
+      const sheet = getOrCreateSheet_('Visits', VISIT_HEADERS);
+      sheet.appendRow([
+        'VIS-' + Date.now(),
+        String(body.type || 'page'),
+        String(body.targetId || ''),
+        String(body.targetTitle || ''),
+        String(body.page || ''),
+        new Date().toISOString()
+      ]);
+      return jsonOutput_({ ok: true });
+    }
 
     // Public order submission from Katalog (no admin password required)
     if (action === 'submitOrder') {
