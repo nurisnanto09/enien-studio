@@ -5326,9 +5326,18 @@ footer {
 
 /* Catalog Grid */
 .kat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    display: flex;
     gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-subtle) transparent;
+}
+
+.kat-grid > .kat-card {
+    flex: 0 0 360px;
+    scroll-snap-align: start;
 }
 
 .kat-card {
@@ -5653,12 +5662,6 @@ footer {
     flex: 1;
     min-width: 180px;
     justify-content: center;
-}
-
-@media (max-width: 1024px) {
-    .kat-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 /* Grouped Katalog Sections */
@@ -6060,8 +6063,8 @@ footer {
     .kat-sections {
         gap: 36px;
     }
-    .kat-grid {
-        grid-template-columns: 1fr;
+    .kat-grid > .kat-card {
+        flex: 0 0 300px;
     }
     .kat-form-grid {
         grid-template-columns: 1fr;
